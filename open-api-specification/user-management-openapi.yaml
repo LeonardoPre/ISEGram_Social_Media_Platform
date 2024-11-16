@@ -1,0 +1,291 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: ISEgram | User Management Service
+  description: Gruppe 2
+servers:
+  - url: http://user-management-service.swagger.io/v1
+paths:
+  /accounts:
+    get:
+      summary: List all ISEgram accounts
+      operationId: listAccounts
+      tags:
+        - Accounts
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            maximum: 100
+            format: int32
+      responses:
+        "200":
+          description: A paged array of ISEgram accounts
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Accounts"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      summary: Create an ISEgram account
+      operationId: createAccounts
+      tags:
+        - Accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Account"
+        required: true
+      responses:
+        "201":
+          description: Account successfully created
+        "404":
+          description: Account creation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /accounts/{accountId}:
+    get:
+      summary: Info for a specific account
+      operationId: showAccountById
+      tags:
+        - Accounts
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          description: The id of the account to retrieve
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      summary: Update an existing ISEgram account by ID
+      operationId: updateAccountById
+      tags:
+        - Accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Account"
+        required: true
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          description: The ID of the account to be updated
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Account successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "204":
+          description: Account successfully updated, no content returned
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete an existing ISEgram account by ID
+      operationId: deleteAccountById
+      tags:
+        - Accounts
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          description: The ID of the account to be deleted
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Account successfully deleted, no content returned
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /profiles/{accountId}:
+    get:
+      summary: Info for a specific user profile
+      operationId: showProfileById
+      tags:
+        - Profiles
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          description: The ID of the profile to retrieve
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Profile information for the given account ID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      summary: Update an existing user profile
+      operationId: updateProfileById
+      tags:
+        - Profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Profile"
+        required: true
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          description: The ID of the profile to be updated
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Profile successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        "204":
+          description: Profile successfully updated, no content returned
+        "404":
+          description: Profile not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Account:
+      type: object
+      required:
+        - id
+        - email
+        - username
+      properties:
+        id:
+          type: integer
+          format: int64
+        email:
+          type: string
+        username:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+        status:
+          type: string
+        role:
+          type: string
+    Profile:
+      type: object
+      required:
+        - accountId
+        - username
+        - firstName
+        - lastName
+        - bio
+      properties:
+        accountId:
+          type: string
+        username:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        bio:
+          type: string
+        profilePicture:
+          type: string
+          format: uri
+        website:
+          type: string
+          format: uri
+        location:
+          type: string
+    Accounts:
+      type: array
+      maxItems: 100
+      items:
+        $ref: "#/components/schemas/Account"
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
