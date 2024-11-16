@@ -1,0 +1,108 @@
+openapi: 3.0.0
+info:
+  version: '1.0'
+  title: Authentication
+  description: 'Open-API Specification for User Authentication'
+servers:
+  # Added by API Auto Mocking Plugin
+  - description: SwaggerHub API Auto Mocking
+    url: https://virtserver.swaggerhub.com/PREUSSLEONARDO/modellreal/1.0
+paths: 
+  /login/:
+    post:
+      tags: 
+        - Authentication
+      summary: Logs the user in
+      requestBody:
+        $ref: '#/components/requestBodies/Credentials'
+      responses:
+        202:
+          description: Accepted
+        401:
+          description: Unauthorized
+  
+  /logout/:
+    post:
+      tags: 
+        - Authentication
+      security:
+        - jwt: []
+      summary: Logs the user out
+      responses:
+        200:
+          description: Successfully logged out
+  
+  /register/:
+    post:
+      tags: 
+        - Authentication
+      summary: Registers a new user
+      requestBody:
+        $ref: '#/components/requestBodies/Credentials'
+      responses:
+        201:
+          description: Created
+  
+  /password/reset:
+    post:
+      summary: Reset Password
+      tags: 
+        - Password
+      security:
+        - jwt: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+      responses:
+        200:
+          description: Password reset email sent
+  
+
+  /password/change:
+    post:
+      summary: Change Password
+      tags:
+        - Password
+      security:
+        - jwt: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                currentPassword:
+                  type: string
+                newPassword:
+                  type: string
+      responses:
+        200:
+          description: Password changed successfully
+
+
+
+components:
+  requestBodies:
+    Credentials:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Credentials'
+  schemas:
+    Credentials:
+      type: object
+      properties:
+        username:
+          type: string
+          example: "johndoe"
+        password:
+          type: string
+          format: password
+          example: "encrypted password"
