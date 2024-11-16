@@ -36,6 +36,7 @@ paths:
     post:
       tags: 
         - Authentication
+      summary: Registers a new user
       requestBody:
         $ref: '#/components/requestBodies/Credentials'
       responses:
