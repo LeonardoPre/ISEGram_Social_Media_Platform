@@ -1,0 +1,91 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: ISEgram | Newsfeed Service
+  description: Gruppe 2
+servers:
+  - url: http://user-management-service.swagger.io/v1
+  
+paths:
+  /feed:
+    get:
+      summary: Abrufen des Newsfeeds eines Benutzers
+      description: Liefert den personalisierten Newsfeed eines Benutzers basierend auf seinen Präferenzen und Followern.
+      parameters:
+        - name: Authorization
+          in: header
+          description: JWT für die Authentifizierung. Enthält die UserID im Payload.
+          required: true
+          schema:
+            type: string
+            example: "Bearer eyJhbGciOiJIUzI1NiIsInR..."
+        - name: page
+          in: query
+          description: Die Seite des Feeds, die abgerufen werden soll.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: size
+          in: query
+          description: Die Anzahl der Posts pro Seite.
+          required: false
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
+        - name: sort
+          in: query
+          description: Sortiermethode für den Feed.
+          required: false
+          schema:
+            type: string
+            enum: [mostLiked, mostCommented, chronological]
+            default: chronological
+        - name: filter
+          in: query
+          description: Filterkriterien wie Kategorien oder Hashtags.
+          required: false
+          schema:
+            type: string
+            example: "sports,travel"
+      responses:
+        '200':
+          description: Erfolgreiche Antwort mit einer Liste von Posts.
+          
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+              description: Maximale Anzahl erlaubter Anfragen in einem Zeitfenster
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+              description: Anzahl verbleibender Anfragen im aktuellen Zeitfenster
+            Cache-Control:
+              schema:
+                type: string
+              description: Caching-Direktiven für die Antwort
+              
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                
+                  posts:
+                    type: array
+                    items:
+                      $ref: './post-management-service.yaml#/components/schemas/Post' #Post aus Post-Management Service
+                      
+                  pagination:
+                    type: object
+                    properties:
+                      currentPage:
+                        type: integer
+                      totalPages:
+                        type: integer
+        '401':
+          description: Fehlende oder ungültige Autorisierung.
+        '403':
+          description: Zugriff verweigert.
