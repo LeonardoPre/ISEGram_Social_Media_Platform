@@ -1,0 +1,38 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: ISEgram | Post Management Service
+  description: Gruppe 2
+servers:
+  - url: http://post-management-service.swagger.io/v1
+paths:
+  /posts:
+    get: # Add parameters
+      summary: List all ISEgram posts
+      operationId: listPosts
+      tags:
+        - Posts
+    post: # Add parameters
+      summary: Create an ISEgram post
+      operationId: createPosts
+      tags:
+        - Posts
+  /posts/{id}:
+    get: # Add parameters
+      summary: Info for a specific ISEgram post
+      operationId: showPostById
+      tags:
+        - Posts
+    put: # Add parameters
+      summary: Update an existing ISEgram post by ID
+      operationId: updatePostById
+      tags:
+        - Posts
+    delete: # Add parameters
+      summary: Delete an existing ISEgram post by ID
+      operationId: deletePostById
+      tags:
+        - Posts
+#
+# Missing:
+# Likes, comments, sharing, and interaction metrics.
