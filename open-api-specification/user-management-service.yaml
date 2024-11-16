@@ -65,14 +65,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  /accounts/{accountId}:
+  /accounts/{Id}:
     get:
       summary: Info for a specific account
       operationId: showAccountById
       tags:
         - Accounts
       parameters:
-        - name: accountId
+        - name: id
           in: path
           required: true
           description: The id of the account to retrieve
@@ -103,7 +103,7 @@ paths:
               $ref: "#/components/schemas/Account"
         required: true
       parameters:
-        - name: accountId
+        - name: Id
           in: path
           required: true
           description: The ID of the account to be updated
@@ -136,7 +136,7 @@ paths:
       tags:
         - Accounts
       parameters:
-        - name: accountId
+        - name: Id
           in: path
           required: true
           description: The ID of the account to be deleted
@@ -157,14 +157,73 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  /profiles/{accountId}:
+  /profiles:
+    get:
+      summary: List all ISEgram profiles
+      operationId: listProfiles
+      tags:
+        - Profiles
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            maximum: 100
+            format: int32
+      responses:
+        "200":
+          description: A paged array of ISEgram profiles
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profiles"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      summary: Create an ISEgram profile
+      operationId: createProfiles
+      tags:
+        - Profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Profile"
+        required: true
+      responses:
+        "201":
+          description: Profile successfully created
+        "404":
+          description: Profile creation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /profiles/{Id}:
     get:
       summary: Info for a specific user profile
       operationId: showProfileById
       tags:
         - Profiles
       parameters:
-        - name: accountId
+        - name: Id
           in: path
           required: true
           description: The ID of the profile to retrieve
@@ -172,7 +231,7 @@ paths:
             type: string
       responses:
         "200":
-          description: Profile information for the given account ID
+          description: Profile information for the given profile ID
           content:
             application/json:
               schema:
@@ -195,7 +254,7 @@ paths:
               $ref: "#/components/schemas/Profile"
         required: true
       parameters:
-        - name: accountId
+        - name: Id
           in: path
           required: true
           description: The ID of the profile to be updated
@@ -218,6 +277,145 @@ paths:
                 $ref: "#/components/schemas/Error"
         default:
           description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete an existing user profile
+      operationId: deleteProfileById
+      tags:
+        - Profiles
+      parameters:
+        - name: Id
+          in: path
+          required: true
+          description: The ID of the profile to be deleted
+          schema:
+            type: string
+      responses:
+        "204":
+          description: profile successfully deleted, no content returned
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /profiles/{followerId}/follow/{followeeId}:
+    post:
+      summary: Follow a user
+      operationId: followUser
+      tags:
+        - Profiles
+      parameters:
+        - name: followerId
+          in: path
+          required: true
+          description: The ID of the user who is following
+          schema:
+            type: string
+        - name: followeeId
+          in: path
+          required: true
+          description: The ID of the user to be followed
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User successfully followed
+        "404":
+          description: One or both users not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /profiles/{followerId}/unfollow/{followeeId}:
+    post:
+      summary: Unfollow a user
+      operationId: unfollowUser
+      tags:
+        - Profiles
+      parameters:
+        - name: followerId
+          in: path
+          required: true
+          description: The ID of the user who is unfollowing
+          schema:
+            type: string
+        - name: followeeId
+          in: path
+          required: true
+          description: The ID of the user to be unfollowed
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User successfully unfollowed
+        "404":
+          description: One or both users not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /profiles/{id}/privacy:
+    put:
+      summary: Change privacy settings for the user profile
+      operationId: changePrivacySettings
+      tags:
+        - Profiles
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the profile whose privacy settings are being updated
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Profile"
+        required: true
+      responses:
+        "200":
+          description: Privacy settings successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        "404":
+          description: Profile not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "400":
+          description: Invalid privacy setting value
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
           content:
             application/json:
               schema:
@@ -249,15 +447,14 @@ components:
     Profile:
       type: object
       required:
-        - accountId
+        - id
         - username
-        - firstName
-        - lastName
-        - bio
       properties:
-        accountId:
+        id:
           type: string
         username:
+          type: string
+        accountId:
           type: string
         firstName:
           type: string
@@ -273,11 +470,27 @@ components:
           format: uri
         location:
           type: string
+        followersCount:
+          type: integer
+          format: int64
+        followingCount:
+          type: integer
+          format: int64
+        postsCount:
+          type: integer
+          format: int64
+        privacyStatus:
+          type: string
     Accounts:
       type: array
       maxItems: 100
       items:
         $ref: "#/components/schemas/Account"
+    Profiles:
+      type: array
+      maxItems: 100
+      items:
+        $ref: "#/components/schemas/Profile"
     Error:
       type: object
       required:
