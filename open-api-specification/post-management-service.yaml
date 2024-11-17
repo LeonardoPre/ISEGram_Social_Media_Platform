@@ -485,20 +485,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-
-  # I don't think we need it. These infos are stored directly in the post object (properties "likesCount" and "commentsCount").
-  /posts/{id}/countlikes:
-    get: # Add parameters
-      summary: Likes count for a specific post
-      operationId: likesCountById
-      tags:
-        - Interaction metrics
-  /posts/{id}/countcomments:
-    get: # Add parameters
-      summary: Comments count for a specific post
-      operationId: commentsCountById
-      tags:
-        - Interaction metrics
 components:
   schemas:
     Post:
