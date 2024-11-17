@@ -185,16 +185,84 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
   /posts/{id}/like:
-    post: # Add parameters
+    post:
       summary: Add a like to a specific ISEgram post
       operationId: addLike
       tags:
         - Likes
-    delete: # Add parameters
-      summary: Delete a like from a specific ISEgram post
-      operationId: deleteLike
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to like
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: false
+        description: Optional data for the like operation (e.g., metadata)
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                metadata:
+                  type: string
+                  description: Additional data for the like operation
+      responses:
+        "201":
+          description: Like successfully added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Like"
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Remove a like from a specific ISEgram post
+      operationId: removeLike
       tags:
         - Likes
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to remove the like from
+          schema:
+            type: integer
+            format: int64
+        - name: userId
+          in: query
+          required: true
+          description: The ID of the user removing the like
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "204":
+          description: Like successfully removed, no content returned
+        "404":
+          description: Post or like not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /posts/{id}/comments:
     get: # Add parameters
       summary: List all comments to a specific ISEgram post
