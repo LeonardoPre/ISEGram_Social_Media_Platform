@@ -1,0 +1,168 @@
+openapi: 3.0.3
+info:
+  title: ISEgram | Notification Service  
+  description: Gruppe 2 
+  version: 1.0.11
+servers:
+  - url: http://notification-service.swagger.io/v1
+tags:
+  - name: Notifications
+    description: Notification-operations for a user of ISEgram
+    
+paths:
+  /notifications:
+    get:
+      summary: Get all of a user's notifications
+      description: Returns a list of notifications when a user is logged in
+      operationId: listNotifications
+      tags:
+        - Notifications
+      parameters:
+        - name: userId
+          in: query
+          description: The user Id to receive notifications for
+          required: true
+          schema:
+            type: string
+        - name: type
+          in: query
+          description: Notifications are sorted by their type
+          required: false
+          schema:
+            type: string
+            enum: [like, follow, comment, tag]
+        - name: limit
+          in: query
+          description: Limits the notification number to be displayed
+          required: false
+          schema:
+            type: integer
+            maximum: 100
+      responses:
+        '200':
+          description: Successful operation for notifications' list
+          content:
+            application/json:
+              schema:
+                type: array         
+                items:
+                  $ref: '#/components/schemas/Notifications'
+        '404':
+          description: User not found
+  
+    post:
+      tags:
+        - Notifications
+      summary: Create a new notification 
+      description: Adds a new notification
+      operationId: createNotification
+      requestBody:
+        description: Create a new notification
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewNotification'
+        required: true
+      responses:
+        '201':
+          description: Successful creation of a notification
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notifications'          
+        '400':
+          description: Invalid input
+        '422':
+          description: Validation exception
+  /notifications/{notificationId}:
+    patch:
+      summary: Mark a notification's status as read
+      description: Update the status of a notification to read when a user reads it
+      tags:
+        - Notifications
+      operationId: markNotification
+      parameters:
+        - name: notificationId
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "read"
+      responses:
+        '200':
+          description: Notification's status-update was succesful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notifications'  
+        '400':
+          description: Invalid notification value
+        '404':
+          description: Notification not found
+    delete:
+      tags:
+        - Notifications
+      summary: Deletion of a notification
+      description: Deletes a notification
+      operationId: deleteNotification
+      parameters:
+        - name: notificationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Notification deletion was succesful
+        '400':
+          description: Invalid notification value
+        '404':
+          description: Notification not found
+
+components:
+  schemas:
+    Notifications:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+          example: "8627"
+        type:
+          type: string
+          enum: [like, follow, comment, tag]
+          example: "tag"
+        status:
+          type: string
+          description: Read/Unread
+          example: read
+          enum:
+            - read
+            - unread
+        createdAt:
+          type: string
+          description: Shows the time when a notification is created
+          format: date-time
+        content:
+          type: string
+          description: Notification content
+          format: string
+          
+    NewNotification:
+      type: object
+      required:
+        - userId
+        - type
+        - content
+      properties:
+        userId:
+          type: string
+          example: "12345"
+        type:
+          type: string
+          enum: [like, follow, comment, tag]
+          example: like
+        content:
+          type: string
+          description: Content of the notification
