@@ -9,7 +9,7 @@ servers:
   - description: SwaggerHub API Auto Mocking
     url: https://virtserver.swaggerhub.com/PREUSSLEONARDO/modellreal/1.0
 paths:
-  /login/:
+  /user/login/:
     post:
       tags:
         - Authentication
@@ -22,7 +22,7 @@ paths:
         401:
           description: Unauthorized
 
-  /logout/:
+  /user/logout/:
     post:
       tags:
         - Authentication
@@ -33,7 +33,7 @@ paths:
         200:
           description: Successfully logged out
 
-  /register/:
+  /user/register/:
     post:
       tags:
         - Authentication
