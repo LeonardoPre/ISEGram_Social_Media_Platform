@@ -35,7 +35,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Posts"
         default:
-          description: unexpected error
+          description: Unexpected error
           content:
             application/json:
               schema:
@@ -54,14 +54,14 @@ paths:
       responses:
         "201":
           description: Post successfully created
-        "404":
-          description: Post creation failed
+        "400":
+          description: Invalid input
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
         default:
-          description: unexpected error
+          description: Unexpected error
           content:
             application/json:
               schema:
@@ -78,7 +78,8 @@ paths:
           required: true
           description: The ID of the user for which the posts have to be retrieved
           schema:
-            type: string
+            type: integer
+            format: int64
       responses:
         "200":
           description: Expected response to a valid request
@@ -86,8 +87,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Posts"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         default:
-          description: unexpected error
+          description: Unexpected error
           content:
             application/json:
               schema:
@@ -104,7 +111,8 @@ paths:
           required: true
           description: The ID of the post to retrieve
           schema:
-            type: string
+            type: integer
+            format: int64
       responses:
         "200":
           description: Expected response to a valid request
@@ -112,8 +120,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Post"
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         default:
-          description: unexpected error
+          description: Unexpected error
           content:
             application/json:
               schema:
@@ -123,19 +137,20 @@ paths:
       operationId: updatePostById
       tags:
         - Posts
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to update
+          schema:
+            type: integer
+            format: int64
       requestBody:
         content:
           application/json:
             schema:
               $ref: "#/components/schemas/Post"
         required: true
-      parameters:
-        - name: Id
-          in: path
-          required: true
-          description: The ID of the post to be updated
-          schema:
-            type: string
       responses:
         "200":
           description: Post successfully updated
@@ -143,8 +158,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Post"
-        "204":
-          description: Post successfully updated, no content returned
         "404":
           description: Post not found
           content:
@@ -152,7 +165,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
         default:
-          description: unexpected error
+          description: Unexpected error
           content:
             application/json:
               schema:
@@ -163,12 +176,13 @@ paths:
       tags:
         - Posts
       parameters:
-        - name: Id
+        - name: id
           in: path
           required: true
-          description: The ID of the post to be deleted
+          description: The ID of the post to delete
           schema:
-            type: string
+            type: integer
+            format: int64
       responses:
         "204":
           description: Post successfully deleted, no content returned
@@ -198,17 +212,6 @@ paths:
           schema:
             type: integer
             format: int64
-      requestBody:
-        required: false
-        description: Optional data for the like operation (e.g., metadata)
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                metadata:
-                  type: string
-                  description: Additional data for the like operation
       responses:
         "201":
           description: Like successfully added
@@ -264,27 +267,160 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
   /posts/{id}/comments:
-    get: # Add parameters
-      summary: List all comments to a specific ISEgram post
+    get:
+      summary: List all comments for a specific ISEgram post
       operationId: listComments
       tags:
         - Comments
-    post: # Add parameters
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to retrieve comments for
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          description: Maximum number of comments to return (default 20, max 100)
+          required: false
+          schema:
+            type: integer
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: List of comments retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comments"
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
       summary: Add a comment to a specific ISEgram post
       operationId: createComment
       tags:
         - Comments
-  /posts/{id}/comments/{id}:
-    put: # Add parameters
-      summary: Update an existing comment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to add a comment to
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Comment"
+        required: true
+      responses:
+        "201":
+          description: Comment successfully added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /posts/{id}/comments/{commentId}:
+    put:
+      summary: Update an existing comment on a specific post
       operationId: updateComment
       tags:
         - Comments
-    delete: # Add parameters
-      summary: Delete an existing comment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post that the comment belongs to
+          schema:
+            type: integer
+            format: int64
+        - name: commentId
+          in: path
+          required: true
+          description: The ID of the comment to be updated
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: Updated content for the comment
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - body
+              properties:
+                body:
+                  type: string
+                  description: The updated content of the comment
+      responses:
+        "200":
+          description: Comment successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+        "404":
+          description: Post or comment not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete an existing comment from a specific post
       operationId: deleteComment
       tags:
         - Comments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post that the comment belongs to
+          schema:
+            type: integer
+            format: int64
+        - name: commentId
+          in: path
+          required: true
+          description: The ID of the comment to be deleted
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "204":
+          description: Comment successfully deleted, no content returned
+        "404":
+          description: Post or comment not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /posts/{id}/countlikes:
     get: # Add parameters
       summary: Likes count for a specific post
