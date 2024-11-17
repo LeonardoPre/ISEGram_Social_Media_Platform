@@ -421,6 +421,63 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /posts/{id}/share:
+    post:
+      summary: Share a specific ISEgram post
+      operationId: sharePost
+      tags:
+        - Sharing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to be shared
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: Optional data for sharing the post (e.g., custom message)
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  description: Custom message to include with the share
+      responses:
+        "201":
+          description: Post successfully shared
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shareId:
+                    type: integer
+                    format: int64
+                    description: The ID of the share record
+                  sharedPostId:
+                    type: integer
+                    format: int64
+                    description: The ID of the shared post
+                  sharedBy:
+                    type: integer
+                    format: int64
+                    description: The user ID of the sharer
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 
   # I don't think we need it. These infos are stored directly in the post object (properties "likesCount" and "commentsCount").
   /posts/{id}/countlikes:
@@ -435,10 +492,6 @@ paths:
       operationId: commentsCountById
       tags:
         - Interaction metrics
-#
-# Missing:
-# sharing
-#
 components:
   schemas:
     Post:
