@@ -421,7 +421,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  /posts/{id}/share:
+  /posts/{id}/share/{shareWithId}:
     post:
       summary: Share a specific ISEgram post
       operationId: sharePost
@@ -432,6 +432,13 @@ paths:
           in: path
           required: true
           description: The ID of the post to be shared
+          schema:
+            type: integer
+            format: int64
+        - name: shareWithId
+          in: path
+          required: true
+          description: The ID of user with whom the post it to be shared
           schema:
             type: integer
             format: int64
@@ -513,6 +520,8 @@ components:
           type: string
         updatedAt:
           type: string
+        sharedWith:
+          type: string # Here should be an array of profile objects. Cannot add because profile object is in a separate file
         likesCount:
           type: integer
         commentsCount:
