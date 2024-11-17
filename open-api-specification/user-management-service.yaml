@@ -1,4 +1,4 @@
-# Authors: Ettore
+# Authors: Ettore, Galina
 openapi: 3.0.0
 info:
   version: 1.0.0
@@ -309,6 +309,25 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /profiles/{id}/inbox:
+    get: # Required for ActivityPub. Object format should comply with the ActivityPub specification. Missing: response
+      summary: List all updates in the inbox of this user
+      operationId: listUpdates
+      tags:
+        - Profiles
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the profile whose inbox to be queried
+          schema:
+            type: string
+  /profiles/{id}/outbox:
+    post: # Required for ActivityPub. Object format should comply with the ActivityPub specification. Missing: parameters, response
+      summary: Post relevant user updates (currently posts, followings) here to be picked up by the outbox service
+      operationId: listUpdates
+      tags:
+        - Profiles
   /profiles/{followerId}/follow/{followeeId}:
     post:
       summary: Follow a user
@@ -373,6 +392,58 @@ paths:
                 $ref: "#/components/schemas/Error"
         default:
           description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /profiles/{id}/followers:
+    get: # Required for ActivitPub (also also internally) in order to know whom to update when user posts relevant activities
+      summary: List all followers for a specific profile
+      operationId: listFollowers
+      tags:
+        - Profiles
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the user whose followers to list
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of Profiles who follow the user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profiles"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /profiles/{id}/following:
+    get: # Need to check again why this is needed
+      summary: List all profile a specific profile is following
+      operationId: listFollowees
+      tags:
+        - Profiles
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the user whose followees to list
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of Profiles whom the user is following
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profiles"
+        default:
+          description: unexpected error
           content:
             application/json:
               schema:
@@ -471,9 +542,17 @@ components:
           format: uri
         location:
           type: string
+        followers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Profile"
         followersCount:
           type: integer
           format: int64
+        following:
+          type: array
+          items:
+            $ref: "#/components/schemas/Profile"
         followingCount:
           type: integer
           format: int64
