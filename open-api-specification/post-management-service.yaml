@@ -72,21 +72,97 @@ paths:
       tags:
         - Posts
   /posts/{id}:
-    get: # Add parameters
-      summary: Info for a specific ISEgram post
+    get:
+      summary: Info for a specific ISEgram post by ID
       operationId: showPostById
       tags:
         - Posts
-    put: # Add parameters
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to retrieve
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
       summary: Update an existing ISEgram post by ID
       operationId: updatePostById
       tags:
         - Posts
-    delete: # Add parameters
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Post"
+        required: true
+      parameters:
+        - name: Id
+          in: path
+          required: true
+          description: The ID of the post to be updated
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Post successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+        "204":
+          description: Post successfully updated, no content returned
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
       summary: Delete an existing ISEgram post by ID
       operationId: deletePostById
       tags:
         - Posts
+      parameters:
+        - name: Id
+          in: path
+          required: true
+          description: The ID of the post to be deleted
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Post successfully deleted, no content returned
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /posts/{id}/like:
     post: # Add parameters
       summary: Add a like to a specific ISEgram post
@@ -132,8 +208,10 @@ paths:
       operationId: commentsCountById
       tags:
         - Interaction metrics
+#
 # Missing:
 # sharing
+#
 components:
   schemas:
     Post:
