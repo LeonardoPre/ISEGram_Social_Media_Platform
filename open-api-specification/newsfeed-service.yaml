@@ -5,7 +5,6 @@ info:
   description: Gruppe 2
 servers:
   - url: http://newsfeed-service.swagger.io/v1
-  
 paths:
   /feed:
     get:
@@ -48,19 +47,22 @@ paths:
           schema:
             type: string
             example: "sports,travel"
-      
+
       responses:
-        '200':
-          description: Successful answer with a list of posts.     
+        "200":
+          description: Successful answer with a list of posts.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Feed'
-        '401':
+                $ref: "#/components/schemas/Feed"
+        "401":
           description: Missing or invalid authorization.
-        '403':
+        "403":
           description: Access denied.
-
+    post:
+      # TODO: ...
+    put:
+      # TODO: ...
 
 components:
   schemas:
@@ -91,14 +93,13 @@ components:
           type: integer
         commentsCount:
           type: integer
-
     Feed:
       type: object
       properties:
         posts:
           type: array
           items:
-            $ref: '#/components/schemas/Post'  
+            $ref: "#/components/schemas/Post"
         pagination:
           type: object
           properties:
@@ -108,5 +109,3 @@ components:
               type: integer
             totalPosts:
               type: integer
-
-
