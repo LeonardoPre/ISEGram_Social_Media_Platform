@@ -3,7 +3,6 @@ info:
   version: 1.0.0
   title: ISEgram | Integration Service
   description: Handles integrations with external APIs like Strava and Spotify
-
 servers:
   - url: http://integration-service.swagger.io/v1
   # - url: https://www.strava.com/api/v3    ## for later use to test against Strava API
