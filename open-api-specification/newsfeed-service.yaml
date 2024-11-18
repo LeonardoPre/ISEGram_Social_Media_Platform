@@ -103,6 +103,16 @@ paths:
       responses:
         "200":
           description: Feed updated successfully.
+          content:
+            application/json:
+              schema: 
+                type: object
+                properties:
+                  feedID:
+                    type: string
+                    description: ID of updated Feed
+                     
+
         "400":
           description: Bad request (e.g., invalid request body or invalid feed ID).
         "404":
@@ -112,7 +122,7 @@ paths:
 
   /feed/{feedId}/posts:
     post:
-      summary: Add a post to an existing feed
+      summary: Add a post to an existing Feed
       description: Adds a new post to the specified feed.
       parameters:
         - name: feedId
@@ -129,13 +139,16 @@ paths:
               $ref: "#/components/schemas/Post"
       responses:
         "201":
-          description: Post created successfully.
+          description: Post addded successfully.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Post"
-            
-                 
+                type: object
+                properties:
+                  feedID:
+                    type: string
+                    description: ID of updated Feed
+      
 components:
   schemas:
     Post:
@@ -202,7 +215,19 @@ components:
               type: integer
             totalPosts:
               type: integer
-      
+              
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
+
 
       
 # TODO: components: Error
