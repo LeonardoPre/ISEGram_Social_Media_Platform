@@ -82,9 +82,6 @@ paths:
                     type: string
                     description: Unique ID of created Feed
 
-    put:
-      # TODO: ...
-
 components:
   schemas:
     Post:
