@@ -30,10 +30,10 @@ paths:
           required: false
           schema:
             type: string
-            enum: [like, follow, comment, tag]
+            enum: ["like", "follow", "comment", "tag"]
         - name: limit
           in: query
-          description: Limits the notification number to be displayed
+          description: Limits notification number to be displayed
           required: false
           schema:
             type: integer
@@ -73,21 +73,21 @@ paths:
         '400':
           description: Invalid input
         '422':
-          description: Validation exception
+          description: Validation failed
   /notifications/{notificationId}:
     patch:
       summary: Mark a notification's status as read
       description: Update the status of a notification to read when a user reads it
       tags:
         - Notifications
-      operationId: markNotification
+      operationId: updateNotificationStatus
       parameters:
         - name: notificationId
           in: path
+          description: Id of the notification
           required: true
           schema:
             type: string
-            example: "read"
       responses:
         '200':
           description: Notification's status-update was succesful
@@ -137,9 +137,7 @@ components:
           type: string
           description: Read/Unread
           example: read
-          enum:
-            - read
-            - unread
+          enum: [read, unread]
         createdAt:
           type: string
           description: Shows the time when a notification is created
@@ -158,11 +156,11 @@ components:
       properties:
         userId:
           type: string
-          example: "12345"
+          example: "54321"
         type:
           type: string
-          enum: [like, follow, comment, tag]
-          example: like
+          enum: ["like", "follow", "comment", "tag"]
+          example: "follow"
         content:
           type: string
           description: Content of the notification
