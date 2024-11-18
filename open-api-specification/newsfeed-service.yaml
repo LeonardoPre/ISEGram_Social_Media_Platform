@@ -1,4 +1,4 @@
-# Author: Jeremy
+# Authors: Jeremy
 openapi: 3.0.0
 info:
   version: 1.0.0
@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Feed"      
+              $ref: "#/components/schemas/Feed"
       responses:
         "201":
           description: Feed created successfully.
@@ -109,19 +109,18 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Preferences" # update preferences like sorting-method     
+              $ref: "#/components/schemas/Preferences" # update preferences like sorting-method
       responses:
         "200":
           description: Feed updated successfully.
           content:
             application/json:
-              schema: 
+              schema:
                 type: object
                 properties:
                   feedId:
                     type: string
                     description: ID of updated Feed
-                    
 
         "400":
           description: Bad request (e.g., invalid request body or invalid feedId).
@@ -189,11 +188,11 @@ paths:
         - name: feedId
           in: path
           required: true
-          schema: 
+          schema:
             type: string
       requestBody:
         required: true
-        content: 
+        content:
           application/json:
             schema:
               $ref: "#/components/schemas/extraContent"
@@ -220,7 +219,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error"            
+                $ref: "#/components/schemas/Error"
 components:
   schemas:
     Post:
@@ -278,21 +277,21 @@ components:
       properties:
         id:
           type: string
-          description: Unique Feed-ID 
-        preferences: 
+          description: Unique Feed-ID
+        preferences:
           $ref: "#/components/schemas/Preferences"
         posts:
           type: array
           items:
             $ref: "#/components/schemas/Post" # will probably be changed to ./post-management-service.yaml/components/schemas/Post
           description: List of posts in the feed (can be empty)
-          default: [] 
+          default: []
         extraContent:
           type: array
           items:
             $ref: "#/components/schemas/extraContent"
           description: List of extra Content like ads or polls or other
-          default: []  
+          default: []
         pagination:
           type: object
           properties:
