@@ -10,12 +10,12 @@ paths:
   /feed:
     get:
       summary: retrieve Newsfeed of a User
-      description: Delivers a user's personalized newsfeed based on their preferences and followers.
+      description: Delivers a user's personalized newsfeed based on their preferences (sorting, filter) and followers.
       parameters:
         - name: profileID
           in: query
           required: true
-          description: Profile ID of the user whose news feed should be retrieved.
+          description: Profile ID of the user whose newsfeed should be retrieved.
           schema:
             type: string
         - name: page
@@ -61,8 +61,26 @@ paths:
         "403":
           description: Access denied.
     post:
-      # TODO: ...
       summary: Create a new Feed with a list of Posts
+      description: Generates a new feed by applying sorting and filtering to the provided list of posts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Feed"
+      
+      responses:
+        "201":
+          description: Feed created successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  feedId:
+                    type: string
+                    description: Unique ID of created Feed
 
     put:
       # TODO: ...
@@ -104,7 +122,7 @@ components:
       properties:
         id:
           type: string
-          description: Unique Feed-ID
+          description: Unique Feed-ID 
         posts:
           type: array
           items:
