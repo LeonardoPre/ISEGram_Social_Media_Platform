@@ -310,7 +310,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
   /profiles/{id}/inbox:
-    get: # TODO: Required for ActivityPub. Object format should comply with the ActivityPub specification. Missing: response
+    get:
       summary: List all updates in the inbox of this user
       operationId: listUpdates
       tags:
@@ -323,7 +323,7 @@ paths:
           schema:
             type: string
   /profiles/{id}/outbox:
-    post: # TODO: Required for ActivityPub. Object format should comply with the ActivityPub specification. Missing: parameters, response
+    post:
       summary: Post relevant user updates (currently posts, followings) here to be picked up by the outbox service
       operationId: listUpdates
       tags:
