@@ -48,7 +48,6 @@ paths:
           schema:
             type: string
             example: "sports,travel"
-
       responses:
         "200":
           description: Successful answer with a list of relevant posts.
@@ -68,8 +67,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-
-
     post:
       summary: Create a new Feed with a list of Posts
       description: Generates a new feed by applying sorting and filtering to the provided list of posts
@@ -78,8 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Feed"
-      
+              $ref: "#/components/schemas/Feed"      
       responses:
         "201":
           description: Feed created successfully.
@@ -97,7 +93,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-
   /feed/{feedId}/preferences:
     put:
       summary: Update existing Feed preferences
@@ -114,8 +109,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Preferences" # update preferences like sorting-method
-      
+              $ref: "#/components/schemas/Preferences" # update preferences like sorting-method     
       responses:
         "200":
           description: Feed updated successfully.
@@ -127,7 +121,7 @@ paths:
                   feedId:
                     type: string
                     description: ID of updated Feed
-                     
+                    
 
         "400":
           description: Bad request (e.g., invalid request body or invalid feedId).
@@ -147,7 +141,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-
   /feed/{feedId}/posts:
     post:
       summary: Add a post to an existing Feed
@@ -188,7 +181,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-
   /feed/{feedId}/extraContent:
     post:
       summary: Add extra content to an existing feed.
@@ -292,7 +284,7 @@ components:
         posts:
           type: array
           items:
-            $ref: "#/components/schemas/Post"
+            $ref: "#/components/schemas/Post" # will probably be changed to ./post-management-service.yaml/components/schemas/Post
           description: List of posts in the feed (can be empty)
           default: [] 
         extraContent:
@@ -328,6 +320,5 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-
 security:
   - bearerAuth: []
