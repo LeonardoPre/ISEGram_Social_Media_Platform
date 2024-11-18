@@ -35,7 +35,7 @@ paths:
       tags:
         - Authentication
       security:
-        - jwt: []
+        - bearerAuth: []
       summary: Logs the user out
       responses:
         200:
@@ -58,7 +58,7 @@ paths:
       tags:
         - Password
       security:
-        - jwt: []
+        - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -78,7 +78,7 @@ paths:
       tags:
         - Password
       security:
-        - jwt: []
+        - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -113,7 +113,7 @@ components:
           format: password
           example: "encrypted password"
   securitySchemes:
-    jwt:
+    bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
