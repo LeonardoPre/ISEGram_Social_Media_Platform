@@ -85,7 +85,7 @@ paths:
   /feed/{feedID}/update:
     put:
       summary: Update existing Feed
-      description: Updates specific properties of a feed with its ID
+      description: Updates specific properties like preferences of a feed with its ID
       parameters:
         - name: feedID
           in: path
@@ -97,11 +97,20 @@ paths:
         required: true
         content:
           application/json:
-            schemas:
-              type: object
-              properties:
-                sort:
-                  type: string
+            schema:
+              $ref: "#/components/schemas/preferences"
+      
+      responses:
+        "200":
+          description: Feed updated successfully.
+        "400":
+          description: Bad request (e.g., invalid request body or invalid feed ID).
+        "404":
+          description: Feed not found.
+        "403":
+          description: Access denied (user not authorized to update the feed).
+
+            
                  
 components:
   schemas:
@@ -133,6 +142,17 @@ components:
         commentsCount:
           type: integer
 
+    Preferences:
+      type: object
+      properties:
+        sort:
+          type: string
+          enum: [chronological, mostLiked, mostCommented, mostShared]
+          default: chronological
+        filter:
+          type: string
+          example: "sports, travel"
+
     Feed:
       type: object
       required:
@@ -159,15 +179,6 @@ components:
             totalPosts:
               type: integer
       
-    Preferences:
-      type: object
-      properties:
-        sort:
-          type: string
-          enum: [chronological, mostLiked, mostCommented, mostShared]
-          default: chronological
-        filter:
-          type: string
-          example: "sports, travel"
+
       
 # TODO: components: Error
