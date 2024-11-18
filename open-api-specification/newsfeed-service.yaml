@@ -1,3 +1,4 @@
+# Author: Jeremy
 openapi: 3.0.0
 info:
   version: 1.0.0
@@ -50,7 +51,7 @@ paths:
 
       responses:
         "200":
-          description: Successful answer with a list of posts.
+          description: Successful answer with a list of relevant posts.
           content:
             application/json:
               schema:
@@ -61,6 +62,8 @@ paths:
           description: Access denied.
     post:
       # TODO: ...
+      summary: Create a new Feed with a list of Posts
+
     put:
       # TODO: ...
 
@@ -93,9 +96,15 @@ components:
           type: integer
         commentsCount:
           type: integer
+
     Feed:
       type: object
+      required:
+        - id
       properties:
+        id:
+          type: string
+          description: Unique Feed-ID
         posts:
           type: array
           items:
@@ -109,3 +118,5 @@ components:
               type: integer
             totalPosts:
               type: integer
+              
+# TODO: components: Error
