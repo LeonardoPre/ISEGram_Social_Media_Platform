@@ -40,6 +40,8 @@ paths:
       responses:
         200:
           description: Successfully logged out
+        401:
+          $ref: '#/components/responses/UnauthorizedError'
 
   /user/register/:
     post:
@@ -71,6 +73,8 @@ paths:
       responses:
         200:
           description: Password reset email sent
+        401:
+          $ref: '#/components/responses/UnauthorizedError'
 
   /password/change:
     post:
@@ -93,6 +97,8 @@ paths:
       responses:
         200:
           description: Password changed successfully
+        401:
+          $ref: '#/components/responses/UnauthorizedError'
 
 components:
   requestBodies:
@@ -117,3 +123,6 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+  responses:
+    UnauthorizedError:
+      description: Access token is missing or invalid
