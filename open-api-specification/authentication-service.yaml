@@ -2,12 +2,12 @@
 openapi: 3.0.0
 info:
   version: "1.0"
-  title: Authentication
-  description: "Open-API Specification for User Authentication"
+  title: ISEgram | Authentication Service
+  description: Gruppe 2
 servers:
   # Added by API Auto Mocking Plugin
   - description: SwaggerHub API Auto Mocking
-    url: https://virtserver.swaggerhub.com/PREUSSLEONARDO/modellreal/1.0
+    url: http://authentication-service.swagger.io/v1
 paths:
   /user/login/:
     post:
@@ -29,7 +29,6 @@ paths:
                     description: JWT token
         401:
           description: Unauthorized
-
   /user/logout/:
     post:
       tags:
@@ -41,8 +40,7 @@ paths:
         200:
           description: Successfully logged out
         401:
-          $ref: '#/components/responses/UnauthorizedError'
-
+          $ref: "#/components/responses/UnauthorizedError"
   /user/register/:
     post:
       tags:
@@ -53,7 +51,6 @@ paths:
       responses:
         201:
           description: Created
-
   /password/reset:
     post:
       summary: Reset Password
@@ -74,8 +71,7 @@ paths:
         200:
           description: Password reset email sent
         401:
-          $ref: '#/components/responses/UnauthorizedError'
-
+          $ref: "#/components/responses/UnauthorizedError"
   /password/change:
     post:
       summary: Change Password
@@ -98,8 +94,7 @@ paths:
         200:
           description: Password changed successfully
         401:
-          $ref: '#/components/responses/UnauthorizedError'
-
+          $ref: "#/components/responses/UnauthorizedError"
 components:
   requestBodies:
     Credentials:
