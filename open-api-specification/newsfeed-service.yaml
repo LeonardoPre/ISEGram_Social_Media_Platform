@@ -58,8 +58,18 @@ paths:
                 $ref: "#/components/schemas/Feed"
         "401":
           description: Missing or invalid authorization.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "403":
           description: Access denied.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+
     post:
       summary: Create a new Feed with a list of Posts
       description: Generates a new feed by applying sorting and filtering to the provided list of posts
@@ -81,6 +91,12 @@ paths:
                   feedId:
                     type: string
                     description: Unique ID of created Feed
+        "400":
+          description: Bad request (e.g., invalid request body).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 
   /feed/{feedID}/preferences:
     put:
@@ -114,11 +130,23 @@ paths:
                      
 
         "400":
-          description: Bad request (e.g., invalid request body or invalid feed ID).
-        "404":
-          description: Feed not found.
+          description: Bad request (e.g., invalid request body or invalid FeedID).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "403":
           description: Access denied (user not authorized to update the feed).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Feed not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 
   /feed/{feedId}/posts:
     post:
@@ -148,7 +176,19 @@ paths:
                   feedID:
                     type: string
                     description: ID of updated Feed
-      
+        "400":
+          description: Bad request (e.g., invalid request body or invalid feed ID).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Access denied (user not authorized to add post).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+                        
 components:
   schemas:
     Post:
@@ -215,7 +255,7 @@ components:
               type: integer
             totalPosts:
               type: integer
-              
+
     Error:
       type: object
       required:
