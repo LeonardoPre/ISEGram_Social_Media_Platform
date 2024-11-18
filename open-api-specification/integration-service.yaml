@@ -1,0 +1,167 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: ISEgram | Integration Service
+  description: Handles integrations with external APIs like Strava and Spotify
+
+servers:
+  - url: http://integration-service.swagger.io/v1
+  # - url: https://www.strava.com/api/v3    ## for later use to test against Strava API
+
+paths:
+  /integration/athlete:
+    get:
+      tags:
+        - Athletes
+      summary: Get Authenticated Athlete
+      description: Returns the currently authenticated athlete.
+      operationId: getLoggedInAthlete
+      security:
+        - OAuth2: [profile:read_all]
+      responses:
+        '200':
+          description: Profile information for the authenticated athlete.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetailedAthlete'
+        '401':
+          description: Unauthorized. Invalid or expired token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /integration/athlete/activities:
+    get:
+      tags:
+        - Activities
+      summary: List Athlete Activities
+      description: Returns the activities of the authenticated athlete. Requires `activity:read` scope.
+      operationId: getLoggedInAthleteActivities
+      security:
+        - OAuth2: [activity:read]
+      parameters:
+        - name: before
+          in: query
+          description: Filter activities before this epoch timestamp.
+          schema:
+            type: integer
+        - name: after
+          in: query
+          description: Filter activities after this epoch timestamp.
+          schema:
+            type: integer
+        - name: page
+          in: query
+          description: Page number. Defaults to 1.
+          schema:
+            type: integer
+        - name: per_page
+          in: query
+          description: Number of items per page. Defaults to 30.
+          schema:
+            type: integer
+            default: 30
+      responses:
+        '200':
+          description: List of the authenticated athlete's activities.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SummaryActivity'
+        '401':
+          description: Unauthorized. Invalid or expired token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  securitySchemes:
+    OAuth2:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://www.strava.com/oauth/authorize
+          tokenUrl: https://www.strava.com/oauth/token
+          scopes:
+            read: Read public data
+            profile:read_all: Read detailed profile data
+            activity:read: Read user activities
+            activity:read_all: Read all user activities, including private
+
+  schemas:
+    DetailedAthlete:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        firstname:
+          type: string
+        lastname:
+          type: string
+
+    SummaryActivity:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        distance:
+          type: number
+          format: float
+        moving_time:
+          type: integer
+        elapsed_time:
+          type: integer
+        total_elevation_gain:
+          type: number
+        type:
+          type: string
+        sport_type:
+          type: string
+        start_date:
+          type: string
+          format: date-time
+        average_speed:
+          type: number
+          format: float
+        max_speed:
+          type: number
+          format: float
+        average_heartrate:
+          type: number
+          format: float
+        max_heartrate:
+          type: number
+          format: float
+
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
