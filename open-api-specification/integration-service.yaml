@@ -1,0 +1,188 @@
+
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: ISEgram | Integration Service
+  description: Handles integrations with external APIs like Strava and Spotify
+servers:
+  - url: http://integration-service.swagger.io/v1
+paths:
+  /integrations/strava/connect:
+    post:
+      summary: Connect a user's Strava account
+      operationId: connectStrava
+      tags:
+        - Strava
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StravaConnectRequest"
+        required: true
+      responses:
+        "200":
+          description: Strava account successfully connected
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /integrations/strava/activities:
+    get:
+      summary: Get Strava activities for a user
+      operationId: getStravaActivities
+      tags:
+        - Strava
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          description: The ID of the user to retrieve activities for
+          schema:
+            type: string
+      responses:
+        "200":
+          description: A list of Strava activities
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StravaActivities"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /integrations/spotify/connect:
+    post:
+      summary: Connect a user's Spotify account
+      operationId: connectSpotify
+      tags:
+        - Spotify
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SpotifyConnectRequest"
+        required: true
+      responses:
+        "200":
+          description: Spotify account successfully connected
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /integrations/spotify/tracks:
+    get:
+      summary: Get Spotify tracks for a user
+      operationId: getSpotifyTracks
+      tags:
+        - Spotify
+      parameters:
+        - name: userId
+          in: query
+          required: true
+          description: The ID of the user to retrieve tracks for
+          schema:
+            type: string
+      responses:
+        "200":
+          description: A list of Spotify tracks
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SpotifyTracks"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    StravaConnectRequest:
+      type: object
+      properties:
+        userId:
+          type: string
+        accessToken:
+          type: string
+    StravaActivities:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          name:
+            type: string
+          distance:
+            type: number
+          movingTime:
+            type: number
+          elapsedTime:
+            type: number
+          totalElevationGain:
+            type: number
+          type:
+            type: string
+          startDate:
+            type: string
+            format: date-time
+    SpotifyConnectRequest:
+      type: object
+      properties:
+        userId:
+          type: string
+        accessToken:
+          type: string
+    SpotifyTracks:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          name:
+            type: string
+          artist:
+            type: string
+          album:
+            type: string
+          durationMs:
+            type: number
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
