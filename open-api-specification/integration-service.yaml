@@ -7,7 +7,6 @@ info:
 servers:
   - url: http://integration-service.swagger.io/v1
   # - url: https://www.strava.com/api/v3    ## for later use to test against Strava API
-
 paths:
   /integration/athlete:
     get:
@@ -19,25 +18,24 @@ paths:
       security:
         - OAuth2: [profile:read_all]
       responses:
-        '200':
+        "200":
           description: Profile information for the authenticated athlete.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DetailedAthlete'
-        '401':
+                $ref: "#/components/schemas/DetailedAthlete"
+        "401":
           description: Unauthorized. Invalid or expired token.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
-        '500':
+                $ref: "#/components/schemas/Error"
+        "500":
           description: Server error.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
-
+                $ref: "#/components/schemas/Error"
   /integration/athlete/activities:
     get:
       tags:
@@ -70,27 +68,26 @@ paths:
             type: integer
             default: 30
       responses:
-        '200':
+        "200":
           description: List of the authenticated athlete's activities.
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/SummaryActivity'
-        '401':
+                  $ref: "#/components/schemas/SummaryActivity"
+        "401":
           description: Unauthorized. Invalid or expired token.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
-        '500':
+                $ref: "#/components/schemas/Error"
+        "500":
           description: Server error.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
-
+                $ref: "#/components/schemas/Error"
 components:
   securitySchemes:
     OAuth2:
@@ -104,7 +101,6 @@ components:
             profile:read_all: Read detailed profile data
             activity:read: Read user activities
             activity:read_all: Read all user activities, including private
-
   schemas:
     DetailedAthlete:
       type: object
