@@ -81,7 +81,28 @@ paths:
                   feedId:
                     type: string
                     description: Unique ID of created Feed
-
+    #TODO: added feed/{feedID}/update to change a Users feed (if ever needed)
+  /feed/{feedID}/update:
+    put:
+      summary: Update existing Feed
+      description: Updates specific properties of a feed with its ID
+      parameters:
+        - name: feedID
+          in: path
+          required: true
+          description: Unique ID of feed to update.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schemas:
+              type: object
+              properties:
+                sort:
+                  type: string
+                 
 components:
   schemas:
     Post:
@@ -120,6 +141,8 @@ components:
         id:
           type: string
           description: Unique Feed-ID 
+        preferences: 
+          $ref: "#/components/schemas/preferences"
         posts:
           type: array
           items:
@@ -135,5 +158,16 @@ components:
               type: integer
             totalPosts:
               type: integer
-              
+      
+    Preferences:
+      type: object
+      properties:
+        sort:
+          type: string
+          enum: [chronological, mostLiked, mostCommented, mostShared]
+          default: chronological
+        filter:
+          type: string
+          example: "sports, travel"
+      
 # TODO: components: Error
