@@ -109,6 +109,8 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Post"
+          description: List of posts in the feed (can be empty)
+          default: [] 
         pagination:
           type: object
           properties:
