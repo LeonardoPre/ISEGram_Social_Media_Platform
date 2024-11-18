@@ -2,14 +2,14 @@
 openapi: 3.0.0
 info:
   version: "1.0"
-  title: Authentication
-  description: "Open-API Specification for User Authentication"
+  title: ISEgram | Authentication Service
+  description: Gruppe 2
 servers:
   # Added by API Auto Mocking Plugin
   - description: SwaggerHub API Auto Mocking
-    url: https://virtserver.swaggerhub.com/PREUSSLEONARDO/modellreal/1.0
+    url: http://authentication-service.swagger.io/v1
 paths:
-  /login/:
+  /user/login/:
     post:
       tags:
         - Authentication
@@ -19,21 +19,29 @@ paths:
       responses:
         202:
           description: Accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    description: JWT token
         401:
           description: Unauthorized
-
-  /logout/:
+  /user/logout/:
     post:
       tags:
         - Authentication
       security:
-        - jwt: []
+        - bearerAuth: []
       summary: Logs the user out
       responses:
         200:
           description: Successfully logged out
-
-  /register/:
+        401:
+          $ref: "#/components/responses/UnauthorizedError"
+  /user/register/:
     post:
       tags:
         - Authentication
@@ -43,14 +51,13 @@ paths:
       responses:
         201:
           description: Created
-
   /password/reset:
     post:
       summary: Reset Password
       tags:
         - Password
       security:
-        - jwt: []
+        - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -63,14 +70,15 @@ paths:
       responses:
         200:
           description: Password reset email sent
-
+        401:
+          $ref: "#/components/responses/UnauthorizedError"
   /password/change:
     post:
       summary: Change Password
       tags:
         - Password
       security:
-        - jwt: []
+        - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -85,7 +93,8 @@ paths:
       responses:
         200:
           description: Password changed successfully
-
+        401:
+          $ref: "#/components/responses/UnauthorizedError"
 components:
   requestBodies:
     Credentials:
@@ -104,3 +113,11 @@ components:
           type: string
           format: password
           example: "encrypted password"
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    UnauthorizedError:
+      description: Access token is missing or invalid
