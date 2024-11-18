@@ -1,185 +1,164 @@
-
 openapi: 3.0.0
 info:
   version: 1.0.0
   title: ISEgram | Integration Service
   description: Handles integrations with external APIs like Strava and Spotify
+
 servers:
   - url: http://integration-service.swagger.io/v1
+  # - url: https://www.strava.com/api/v3    ## for later use to test against Strava API
+
 paths:
-  /integrations/strava/connect:
-    post:
-      summary: Connect a user's Strava account
-      operationId: connectStrava
-      tags:
-        - Strava
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/StravaConnectRequest"
-        required: true
-      responses:
-        "200":
-          description: Strava account successfully connected
-        "400":
-          description: Invalid request
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-        default:
-          description: unexpected error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /integrations/strava/activities:
+  /integration/athlete:
     get:
-      summary: Get Strava activities for a user
-      operationId: getStravaActivities
       tags:
-        - Strava
-      parameters:
-        - name: userId
-          in: query
-          required: true
-          description: The ID of the user to retrieve activities for
-          schema:
-            type: string
+        - Athletes
+      summary: Get Authenticated Athlete
+      description: Returns the currently authenticated athlete.
+      operationId: getLoggedInAthlete
+      security:
+        - OAuth2: [profile:read_all]
       responses:
-        "200":
-          description: A list of Strava activities
+        '200':
+          description: Profile information for the authenticated athlete.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/StravaActivities"
-        "404":
-          description: User not found
+                $ref: '#/components/schemas/DetailedAthlete'
+        '401':
+          description: Unauthorized. Invalid or expired token.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error"
-        default:
-          description: unexpected error
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error"
-  /integrations/spotify/connect:
-    post:
-      summary: Connect a user's Spotify account
-      operationId: connectSpotify
-      tags:
-        - Spotify
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/SpotifyConnectRequest"
-        required: true
-      responses:
-        "200":
-          description: Spotify account successfully connected
-        "400":
-          description: Invalid request
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-        default:
-          description: unexpected error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /integrations/spotify/tracks:
+                $ref: '#/components/schemas/Error'
+
+  /integration/athlete/activities:
     get:
-      summary: Get Spotify tracks for a user
-      operationId: getSpotifyTracks
       tags:
-        - Spotify
+        - Activities
+      summary: List Athlete Activities
+      description: Returns the activities of the authenticated athlete. Requires `activity:read` scope.
+      operationId: getLoggedInAthleteActivities
+      security:
+        - OAuth2: [activity:read]
       parameters:
-        - name: userId
+        - name: before
           in: query
-          required: true
-          description: The ID of the user to retrieve tracks for
+          description: Filter activities before this epoch timestamp.
           schema:
-            type: string
+            type: integer
+        - name: after
+          in: query
+          description: Filter activities after this epoch timestamp.
+          schema:
+            type: integer
+        - name: page
+          in: query
+          description: Page number. Defaults to 1.
+          schema:
+            type: integer
+        - name: per_page
+          in: query
+          description: Number of items per page. Defaults to 30.
+          schema:
+            type: integer
+            default: 30
       responses:
-        "200":
-          description: A list of Spotify tracks
+        '200':
+          description: List of the authenticated athlete's activities.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SpotifyTracks"
-        "404":
-          description: User not found
+                type: array
+                items:
+                  $ref: '#/components/schemas/SummaryActivity'
+        '401':
+          description: Unauthorized. Invalid or expired token.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error"
-        default:
-          description: unexpected error
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Error"
+                $ref: '#/components/schemas/Error'
+
 components:
+  securitySchemes:
+    OAuth2:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://www.strava.com/oauth/authorize
+          tokenUrl: https://www.strava.com/oauth/token
+          scopes:
+            read: Read public data
+            profile:read_all: Read detailed profile data
+            activity:read: Read user activities
+            activity:read_all: Read all user activities, including private
+
   schemas:
-    StravaConnectRequest:
+    DetailedAthlete:
       type: object
       properties:
-        userId:
+        id:
+          type: integer
+        username:
           type: string
-        accessToken:
+        firstname:
           type: string
-    StravaActivities:
-      type: array
-      items:
-        type: object
-        properties:
-          id:
-            type: string
-          name:
-            type: string
-          distance:
-            type: number
-          movingTime:
-            type: number
-          elapsedTime:
-            type: number
-          totalElevationGain:
-            type: number
-          type:
-            type: string
-          startDate:
-            type: string
-            format: date-time
-    SpotifyConnectRequest:
+        lastname:
+          type: string
+
+    SummaryActivity:
       type: object
       properties:
-        userId:
+        id:
+          type: integer
+        name:
           type: string
-        accessToken:
+        distance:
+          type: number
+          format: float
+        moving_time:
+          type: integer
+        elapsed_time:
+          type: integer
+        total_elevation_gain:
+          type: number
+        type:
           type: string
-    SpotifyTracks:
-      type: array
-      items:
-        type: object
-        properties:
-          id:
-            type: string
-          name:
-            type: string
-          artist:
-            type: string
-          album:
-            type: string
-          durationMs:
-            type: number
+        sport_type:
+          type: string
+        start_date:
+          type: string
+          format: date-time
+        average_speed:
+          type: number
+          format: float
+        max_speed:
+          type: number
+          format: float
+        average_heartrate:
+          type: number
+          format: float
+        max_heartrate:
+          type: number
+          format: float
+
     Error:
       type: object
+      required:
+        - code
+        - message
       properties:
         code:
           type: integer
