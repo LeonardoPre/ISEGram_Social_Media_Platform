@@ -81,7 +81,7 @@ paths:
                   feedId:
                     type: string
                     description: Unique ID of created Feed
-    #TODO: added feed/{feedID}/update to change a Users feed (if ever needed)
+
   /feed/{feedID}/update:
     put:
       summary: Update existing Feed
@@ -142,7 +142,7 @@ components:
           type: string
           description: Unique Feed-ID 
         preferences: 
-          $ref: "#/components/schemas/preferences"
+          $ref: "#/components/schemas/Preferences"
         posts:
           type: array
           items:
