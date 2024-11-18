@@ -98,12 +98,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
-  /feed/{feedID}/preferences:
+  /feed/{feedId}/preferences:
     put:
       summary: Update existing Feed preferences
       description: Updates specific properties like preferences of a feed with its ID
       parameters:
-        - name: feedID
+        - name: feedId
           in: path
           required: true
           description: Unique ID of feed to update.
@@ -124,13 +124,13 @@ paths:
               schema: 
                 type: object
                 properties:
-                  feedID:
+                  feedId:
                     type: string
                     description: ID of updated Feed
                      
 
         "400":
-          description: Bad request (e.g., invalid request body or invalid FeedID).
+          description: Bad request (e.g., invalid request body or invalid feedId).
           content:
             application/json:
               schema:
@@ -148,7 +148,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
-  /feed/{feedID}/posts:
+  /feed/{feedId}/posts:
     post:
       summary: Add a post to an existing Feed
       description: Adds a new post to the specified feed.
@@ -173,7 +173,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  feedID:
+                  feedId:
                     type: string
                     description: ID of updated Feed
         "400":
@@ -189,12 +189,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
-  /feed/{feedID}/extraContent:
+  /feed/{feedId}/extraContent:
     post:
       summary: Add extra content to an existing feed.
       description: Adds a new piece of extra content (like advertisements or opinion polls) to the specified Feed.
       parameters:
-        - name: feedID
+        - name: feedId
           in: path
           required: true
           schema: 
@@ -213,10 +213,10 @@ paths:
               schema:
                 type: object
                 properties:
-                  feedID:
+                  feedId:
                     type: string
                     description: ID of the updated feed
-                    
+
         "400":
           description: Bad request (e.g., invalid request body or invalid feed ID).
           content:
@@ -322,7 +322,3 @@ components:
           format: int32
         message:
           type: string
-
-
-      
-# TODO: components: Error
