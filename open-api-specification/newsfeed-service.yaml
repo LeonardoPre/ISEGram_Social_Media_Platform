@@ -82,9 +82,9 @@ paths:
                     type: string
                     description: Unique ID of created Feed
 
-  /feed/{feedID}/update:
+  /feed/{feedID}/preferences:
     put:
-      summary: Update existing Feed
+      summary: Update existing Feed preferences
       description: Updates specific properties like preferences of a feed with its ID
       parameters:
         - name: feedID
@@ -98,7 +98,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/preferences"
+              $ref: "#/components/schemas/Preferences" # update preferences like sorting-method
       
       responses:
         "200":
@@ -110,6 +110,30 @@ paths:
         "403":
           description: Access denied (user not authorized to update the feed).
 
+/feed/{feedId}/posts:
+  post:
+    summary: Add a post to an existing feed
+    description: Adds a new post to the specified feed.
+    parameters:
+      - name: feedId
+        in: path
+        required: true
+        description: Unique ID of the feed to add the post to.
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Post"
+    responses:
+      "201":
+        description: Post created successfully.
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Post"
             
                  
 components:
