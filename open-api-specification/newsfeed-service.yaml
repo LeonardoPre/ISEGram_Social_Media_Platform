@@ -218,6 +218,15 @@ components:
           type: integer
         commentsCount:
           type: integer
+          
+    extraContent:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [advertisement, opinionPoll, image, ...]
+        data:
+          type: object
 
     Preferences:
       type: object
@@ -246,6 +255,10 @@ components:
             $ref: "#/components/schemas/Post"
           description: List of posts in the feed (can be empty)
           default: [] 
+        extraContent:
+          type: array
+          items:
+            $ref: "#/components/schemas/extraContent"
         pagination:
           type: object
           properties:
