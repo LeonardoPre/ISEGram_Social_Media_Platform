@@ -1,3 +1,5 @@
 .gitlab
 
 .DS_Store
+
+.vscode
