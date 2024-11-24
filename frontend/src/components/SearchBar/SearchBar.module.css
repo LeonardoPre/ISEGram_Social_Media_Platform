@@ -1,0 +1,16 @@
+.input {
+  border: transparent;
+  border-radius: 1rem;
+  padding: 0.5rem;
+  background-color: var(--color-light);
+}
+
+input:focus {
+  outline: 2px solid var(--color-contrast);
+}
+
+input::placeholder {
+  color: var(--color-dark-0);
+  font-style: italic;
+  opacity: 0.8;
+}
