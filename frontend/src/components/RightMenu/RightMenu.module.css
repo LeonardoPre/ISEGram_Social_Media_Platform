@@ -1,0 +1,9 @@
+.rightMenu {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  margin: 0.5rem;
+  background-color: var(--color-dark-1);
+  color: var(--color-text);
+  border-radius: 0.5rem;
+}
