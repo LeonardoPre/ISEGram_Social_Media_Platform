@@ -1,36 +1,23 @@
+:root {
+  --color-dark-0: #341b97;
+  --color-dark-1: #4f29a7;
+  --color-contrast: #bed668;
+  --color-light: #d5d9f2;
+  --color-text: #d0e293;
+}
+
 * {
   margin: 0;
   padding: 0;
+  box-sizing: inherit;
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
 }
 
-#root {
+html {
+  box-sizing: border-box;
+}
+
+body {
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #121212;
-}
-
-/* TODO: to be removed */
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-
-button:hover {
-  border-color: white;
+  background-color: var(--color-dark-0);
 }
