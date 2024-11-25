@@ -1,9 +1,17 @@
 .leftMenu {
+  /* Layout properties */
   display: flex;
   justify-content: center;
+
+  /* Spacing */
   padding: 1rem;
   margin: 0.5rem;
-  background-color: var(--color-dark-1);
-  color: var(--color-text);
+
+  /* Box model */
   border-radius: 0.5rem;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+
+  /* Colors and background */
+  background-color: var(--color-background-100);
+  color: var(--color-text-dark);
 }
