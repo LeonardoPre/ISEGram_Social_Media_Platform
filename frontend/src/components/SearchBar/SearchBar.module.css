@@ -1,16 +1,37 @@
 .input {
+  /* Layout */
+  justify-self: center;
+
+  /* Spacing */
+  padding: 0.8rem;
+
+  /* Box model */
+  width: 85%;
+  height: 100%;
   border: transparent;
   border-radius: 1rem;
-  padding: 0.5rem;
-  background-color: var(--color-light);
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+
+  /* Colors and Background */
+  background-color: var(--color-contrast-50);
 }
 
-input:focus {
-  outline: 2px solid var(--color-contrast);
+.input:focus {
+  /* Visual states */
+  outline: none;
+  box-shadow:
+    rgba(50, 50, 93, 0.25) 0px 6px 12px -2px,
+    rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+
+  /* Interaction effects */
+  transform: translateY(-1px);
+  transition:
+    transform 0.5s,
+    box-shadow 0.5s;
 }
 
-input::placeholder {
-  color: var(--color-dark-0);
+.input::placeholder {
+  /* Typography */
   font-style: italic;
   opacity: 0.8;
 }

@@ -1,0 +1,47 @@
+.button {
+  /* Layout */
+  justify-self: center;
+  white-space: nowrap;
+  text-align: center;
+
+  /* Spacing */
+  padding: 0.5rem;
+
+  /* Box model */
+  width: 80%;
+  height: 100%;
+  border: transparent;
+  border-radius: 1rem;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+
+  /* Colors and Background */
+  background-color: var(--color-contrast-600);
+  color: var(--color-text-light);
+
+  /* Typography */
+  font-weight: bold;
+
+  /* Interactivity */
+  cursor: pointer;
+}
+
+.button:active {
+  transform: scale(0.99);
+}
+
+.button:hover {
+  background-color: var(--color-contrast-700);
+  transition: background-color 0.5s;
+}
+
+.content {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  font-size: large;
+}

@@ -1,9 +1,16 @@
 :root {
+  --color-background-50: #fafafa;
+  --color-background-100: #f5f5f5;
+
   --color-dark-0: #341b97;
   --color-dark-1: #4f29a7;
-  --color-contrast: #bed668;
-  --color-light: #d5d9f2;
-  --color-text: #d0e293;
+
+  --color-contrast-50: #f3e5f5;
+  --color-contrast-600: #8e24aa;
+  --color-contrast-700: #7b1fa2;
+
+  --color-text-dark: #1d1c1a;
+  --color-text-light: #ffffff;
 }
 
 * {
@@ -19,5 +26,5 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: var(--color-dark-0);
+  background-color: var(--color-background-50);
 }
