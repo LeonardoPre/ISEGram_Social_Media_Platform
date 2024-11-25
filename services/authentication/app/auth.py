@@ -1,8 +1,8 @@
 import datetime
 
 from flask import Flask, jsonify, request
-from model.db_handler import CredentialsDB
-from model.pw_hash import get_password_hash, verify_password
+from utils.db_handler import CredentialsDB
+from utils.pw_hash import get_password_hash, verify_password
 
 
 
