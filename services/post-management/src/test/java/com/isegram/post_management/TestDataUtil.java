@@ -1,13 +1,13 @@
 package com.isegram.post_management;
 
-import com.isegram.post_management.domain.Post;
+import com.isegram.post_management.domain.entities.PostEntity;
 
 public final class TestDataUtil {
     private TestDataUtil(){
     }
 
-    public static Post createTestPost() {
-        return Post.builder()
+    public static PostEntity createTestPost() {
+        return PostEntity.builder()
                 .id(1L)
                 .user_id(1L)
                 .body("This is the first test post!")
