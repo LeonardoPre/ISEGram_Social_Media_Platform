@@ -11,4 +11,6 @@ public interface PostService {
     List<PostEntity> findAll();
 
     Optional<PostEntity> findOne(Long id);
+
+    boolean isExist(Long id);
 }

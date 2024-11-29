@@ -37,4 +37,9 @@ public class PostServiceImpl implements PostService {
     public Optional<PostEntity> findOne(Long id) {
         return postRepository.findById(id);
     }
+
+    @Override
+    public boolean isExist(Long id){
+        return postRepository.existsById(id);
+    }
 }

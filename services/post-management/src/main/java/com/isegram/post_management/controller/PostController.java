@@ -50,7 +50,16 @@ public class PostController {
 
     @PutMapping(path = "/posts/{id}")
     public ResponseEntity<PostDto> updatePost(@PathVariable("id") Long id, @RequestBody PostDto postDto) {
+        if(!postService.isExist(id)) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
 
+        postDto.setId(id);
+        PostEntity postEntity = postMapper.mapFrom(postDto);
+        PostEntity savedAuthorEntity = postService.save(postEntity);
+        return new ResponseEntity<>(
+                postMapper.mapTo(savedAuthorEntity),
+                HttpStatus.OK);
     }
 
 }
