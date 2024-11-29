@@ -47,4 +47,9 @@ public class PostServiceImpl implements PostService {
     public void delete(Long id) {
         postRepository.deleteById(id);
     }
+
+    @Override
+    public List<PostEntity> findUserPosts(Long userId) {
+        return postRepository.findPostsOfASpecificUser(userId);
+    }
 }

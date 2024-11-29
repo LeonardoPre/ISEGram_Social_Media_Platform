@@ -33,19 +33,28 @@ public class PostController {
 
     @GetMapping(path = "/posts")
     public List<PostDto> listPosts() {
-        List<PostEntity> authors = postService.findAll();
-        return authors.stream()
+        List<PostEntity> posts = postService.findAll();
+        return posts.stream()
                 .map(postMapper::mapTo)
                 .collect(Collectors.toList());
     }
 
     @GetMapping(path = "/posts/{id}")
     public ResponseEntity<PostDto> getPost(@PathVariable("id") Long id) {
-        Optional<PostEntity> foundAuthor = postService.findOne(id);
-        return foundAuthor.map(authorEntity -> {
-            PostDto authorDto = postMapper.mapTo(authorEntity);
-            return new ResponseEntity<>(authorDto, HttpStatus.OK);
+        Optional<PostEntity> foundPost = postService.findOne(id);
+        return foundPost.map(postEntity -> {
+            PostDto postDto = postMapper.mapTo(postEntity);
+            return new ResponseEntity<>(postDto, HttpStatus.OK);
         }).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
+    }
+
+    @GetMapping(path = "/posts/user/{user_id}")
+    public ResponseEntity<List<PostDto>> getPostsByUser(@PathVariable("user_id") Long user_id) {
+        List<PostEntity> userPosts = postService.findUserPosts(user_id);
+        if(userPosts.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(userPosts.stream().map(postMapper::mapTo).collect(Collectors.toList()), HttpStatus.OK);
     }
 
     @PutMapping(path = "/posts/{id}")
@@ -56,14 +65,14 @@ public class PostController {
 
         postDto.setId(id);
         PostEntity postEntity = postMapper.mapFrom(postDto);
-        PostEntity savedAuthorEntity = postService.save(postEntity);
+        PostEntity savedPostEntity = postService.save(postEntity);
         return new ResponseEntity<>(
-                postMapper.mapTo(savedAuthorEntity),
+                postMapper.mapTo(savedPostEntity),
                 HttpStatus.OK);
     }
 
     @DeleteMapping(path = "/posts/{id}")
-    public ResponseEntity deleteAuthor(@PathVariable("id") Long id) {
+    public ResponseEntity deletePost(@PathVariable("id") Long id) {
         postService.delete(id);
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }

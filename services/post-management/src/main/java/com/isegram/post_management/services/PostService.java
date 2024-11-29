@@ -15,4 +15,6 @@ public interface PostService {
     boolean isExist(Long id);
 
     void delete(Long id);
+
+    List<PostEntity> findUserPosts(Long userId);
 }
