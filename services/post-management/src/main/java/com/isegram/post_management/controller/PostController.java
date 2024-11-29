@@ -62,4 +62,10 @@ public class PostController {
                 HttpStatus.OK);
     }
 
+    @DeleteMapping(path = "/posts/{id}")
+    public ResponseEntity deleteAuthor(@PathVariable("id") Long id) {
+        postService.delete(id);
+        return new ResponseEntity(HttpStatus.NO_CONTENT);
+    }
+
 }

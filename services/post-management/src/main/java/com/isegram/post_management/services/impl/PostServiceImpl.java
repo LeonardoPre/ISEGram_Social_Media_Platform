@@ -42,4 +42,9 @@ public class PostServiceImpl implements PostService {
     public boolean isExist(Long id){
         return postRepository.existsById(id);
     }
+
+    @Override
+    public void delete(Long id) {
+        postRepository.deleteById(id);
+    }
 }

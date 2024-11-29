@@ -13,4 +13,6 @@ public interface PostService {
     Optional<PostEntity> findOne(Long id);
 
     boolean isExist(Long id);
+
+    void delete(Long id);
 }
