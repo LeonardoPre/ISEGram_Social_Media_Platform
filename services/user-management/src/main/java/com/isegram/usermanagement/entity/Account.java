@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -19,6 +20,9 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "account_id")
     private int id;
+
+    @OneToOne(mappedBy = "account")
+    private Profile profile;
 
     @Column(name = "username", nullable = false)
     @NotBlank(message = "Username is required")
@@ -34,11 +38,8 @@ public class Account {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    @Column(name = "privacy_status")
-    private String privacyStatus;
-
     @Column(name = "role")
-    private String role;
+    private String role = "USER";
 
     public int getId() {
         return id;
@@ -58,10 +59,6 @@ public class Account {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
-    }
-
-    public String getPrivacyStatus() {
-        return privacyStatus;
     }
 
     public String getRole() {
@@ -86,10 +83,6 @@ public class Account {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
-    }
-
-    public void setPrivacyStatus(String privacyStatus) {
-        this.privacyStatus = privacyStatus;
     }
 
     public void setRole(String role) {

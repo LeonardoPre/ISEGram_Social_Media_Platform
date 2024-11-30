@@ -14,8 +14,6 @@ public class AccountResponse {
 
     private LocalDateTime updatedAt;
 
-    private String privacyStatus;
-
     private String role;
 
     public int getId() {
@@ -36,10 +34,6 @@ public class AccountResponse {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
-    }
-
-    public String getPrivacyStatus() {
-        return privacyStatus;
     }
 
     public String getRole() {
@@ -64,10 +58,6 @@ public class AccountResponse {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
-    }
-
-    public void setPrivacyStatus(String privacyStatus) {
-        this.privacyStatus = privacyStatus;
     }
 
     public void setRole(String role) {

@@ -70,6 +70,7 @@ public class AccountService {
 
         existingAccount.setUsername(newAccountDetails.getUsername());
         existingAccount.setEmail(newAccountDetails.getEmail());
+        existingAccount.setRole(newAccountDetails.getRole());
         existingAccount.setUpdatedAt(LocalDateTime.now());
 
         Account updatedAccount = accountRepository.save(existingAccount);
