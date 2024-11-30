@@ -64,6 +64,7 @@ public class ProfileController {
     // ...
 
     // Delete a single profile by ID
+    // -- RESOLVE POSSIBLE DELETE BUG --
 
     @DeleteMapping("/profiles/{id}")
     public ResponseEntity<String> deleteProfileById(@PathVariable("id") int id) {
