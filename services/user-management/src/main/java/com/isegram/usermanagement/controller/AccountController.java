@@ -71,7 +71,7 @@ public class AccountController {
 
     // Update an account by ID
 
-    @PutMapping("accounts/{id}")
+    @PutMapping("/accounts/{id}")
     public ResponseEntity<AccountResponse> updateAccountById(
             @Valid @RequestBody Account accountDetails,
             @PathVariable int id) {
