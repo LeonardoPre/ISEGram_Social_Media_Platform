@@ -4,7 +4,7 @@ import Feed from '../components/Feed/Feed';
 import styles from './App.module.css';
 
 export default function App() {
-  // Add Router for different pages
+  // TODO: Add Router for different pages
 
   return (
     <div className={styles.app}>
