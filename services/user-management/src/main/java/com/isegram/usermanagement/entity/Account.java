@@ -39,7 +39,7 @@ public class Account {
     private LocalDateTime updatedAt;
 
     @Column(name = "role")
-    private String role;
+    private String role = "USER";
 
     public int getId() {
         return id;
