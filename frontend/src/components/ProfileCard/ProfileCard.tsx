@@ -7,10 +7,28 @@ export default function ProfileCard() {
       <div className={styles.imgWrapper}>
         <img className={styles.profileImage} src={profilePic} alt="Profile Pic" />
       </div>
+
       <div className={styles.infoWrapper}>
-        <p className={styles.info}>Max</p>
-        <p className={styles.info}>Mustermann</p>
-        <p className={styles.info}>Berlin</p>
+        <p className={styles.name}>
+          <span>Max</span>
+          <span>Mustermann</span>
+        </p>
+        <div className={styles.details}>
+          <dl>
+            <div className={styles.detailItem}>
+              <dd>20</dd>
+              <dt>Followers</dt>
+            </div>
+            <div className={styles.detailItem}>
+              <dd>25</dd>
+              <dt>Following</dt>
+            </div>
+            <div className={styles.detailItem}>
+              <dd>5</dd>
+              <dt>Posts</dt>
+            </div>
+          </dl>
+        </div>
       </div>
     </div>
   );
