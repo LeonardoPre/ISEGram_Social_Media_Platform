@@ -10,7 +10,9 @@
   align-items: center;
   height: 200px;
   width: 200px;
+  border: 2px solid;
   border-radius: 50%;
+  border-color: var(--color-contrast-700);
   overflow: hidden;
 }
 
@@ -22,10 +24,32 @@
 
 .infoWrapper {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   gap: 1rem;
 }
 
-.info {
-  font-weight: bolder;
+.name {
+  display: flex;
+  justify-content: center;
+
+  gap: 0.5rem;
+
+  font-weight: bold;
+}
+
+.details dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columns */
+  text-align: center;
+  gap: 1rem;
+}
+
+.detailItem dt {
+  color: var(--color-text-500);
+}
+
+.detailItem dd {
+  font-weight: bold;
+  margin-bottom: 0.3rem;
 }
