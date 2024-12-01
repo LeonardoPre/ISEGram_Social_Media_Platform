@@ -6,7 +6,7 @@ import styles from './Homepage.module.css';
 
 export function Homepage() {
   return (
-    <div className={styles.app}>
+    <div className={styles.homepage}>
       <LeftMenu />
       <Feed />
       <RightMenu />
