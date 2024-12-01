@@ -1,6 +1,10 @@
 import LoginForm from '../../components/LoginForm/LoginForm';
-import React from 'react';
-
+import styles from './Login.module.css';
 export const Login = () => {
-  return <LoginForm name="ISEgram" />;
+  return (
+    <>
+      <h1 className={styles.heading}>ISEgram</h1>
+      <LoginForm />;
+    </>
+  );
 };

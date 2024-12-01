@@ -4,13 +4,22 @@ type Props = {
   id: string;
   label: string;
   placeholder: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
-export function PasswordInput({ id, label, placeholder }: Props) {
+export function PasswordInput({ id, label, placeholder, value, onChange }: Props) {
   return (
     <div className="form-group">
       <label htmlFor={id}>{label}</label>
-      <input type="password" className="form-control" id={id} placeholder={placeholder} />
+      <input
+        type="password"
+        className="form-control"
+        id={id}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+      />
     </div>
   );
 }
