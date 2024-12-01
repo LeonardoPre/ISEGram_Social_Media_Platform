@@ -1,6 +1,13 @@
 import profilePic from '../../assets/profile-pic.png';
 import styles from './ProfileCard.module.css';
 
+const username = 'max_mustermann';
+const firstName = 'Max';
+const lastName = 'Mustermann';
+const numFollowers = '100';
+const numFollowing = '200';
+const numPosts = '27';
+
 export default function ProfileCard() {
   return (
     <div className={styles.profileCard}>
@@ -10,21 +17,24 @@ export default function ProfileCard() {
 
       <div className={styles.infoWrapper}>
         <p className={styles.name}>
-          <span>Max</span>
-          <span>Mustermann</span>
+          <span>{firstName}</span>
+          <span>{lastName}</span>
         </p>
+
+        <p className={styles.username}>{`@${username}`}</p>
+
         <div className={styles.details}>
           <dl>
             <div className={styles.detailItem}>
-              <dd>20</dd>
+              <dd>{numFollowers}</dd>
               <dt>Followers</dt>
             </div>
             <div className={styles.detailItem}>
-              <dd>25</dd>
+              <dd>{numFollowing}</dd>
               <dt>Following</dt>
             </div>
             <div className={styles.detailItem}>
-              <dd>5</dd>
+              <dd>{numPosts}</dd>
               <dt>Posts</dt>
             </div>
           </dl>
