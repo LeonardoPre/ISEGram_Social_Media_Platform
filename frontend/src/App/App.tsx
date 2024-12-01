@@ -1,16 +1,14 @@
-import LeftMenu from '../components/LeftMenu/LeftMenu';
-import RightMenu from '../components/RightMenu/RightMenu';
-import Feed from '../components/Feed/Feed';
-import styles from './App.module.css';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Profile, Homepage, PageNotFound } from '../pages';
 
 export default function App() {
-  // TODO: Add Router for different pages
-
   return (
-    <div className={styles.app}>
-      <LeftMenu />
-      <Feed />
-      <RightMenu />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Homepage />}></Route>
+        <Route path="/profile" element={<Profile />}></Route>
+        <Route path="/*" element={<PageNotFound />}></Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
