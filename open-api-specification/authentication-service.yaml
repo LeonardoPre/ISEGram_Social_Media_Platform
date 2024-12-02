@@ -88,7 +88,7 @@ paths:
             schema:
               type: object
               properties:
-                username:
+                email:
                   type: string
                 currentPassword:
                   type: string
@@ -110,9 +110,9 @@ components:
     Credentials:
       type: object
       properties:
-        username:
+        email:
           type: string
-          example: "johndoe"
+          example: "example@email.com"
         password:
           type: string
           format: password

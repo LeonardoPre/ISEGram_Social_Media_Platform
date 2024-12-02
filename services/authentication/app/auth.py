@@ -1,4 +1,5 @@
 import datetime
+import re
 
 from flask import Flask, jsonify, request
 from utils.db_handler import CredentialsDB
@@ -14,14 +15,14 @@ def login():
     """
     Handle user login.
 
-    Expects JSON payload with 'username' and 'password'.
+    Expects JSON payload with 'email' and 'password'.
     
     Returns:
         Response: JSON response with a success message if credentials are valid, otherwise an error message.
     """
-    username = request.json.get('username')
+    email = request.json.get('email')
     password = request.json.get('password')
-    user = db.get(username)
+    user = db.get(email)
     if user is None:
         return jsonify({'error': 'Unauthorized'}), 401
     
@@ -36,20 +37,26 @@ def register():
     """
     Handle user registration.
 
-    Expects JSON payload with 'username' and 'password'.
+    Expects JSON payload with 'email' and 'password'.
     
     Returns:
         Response: JSON response with a success message if the account is created, otherwise an error message.
     """
-    username = request.json.get('username')
+    email = request.json.get('email')
     password = request.json.get('password')
+
+    if email is None or password is None:
+        return jsonify({'error': 'email and password are required'}), 400
+
+    if re.match(r"[^@]+@[^@]+\.[^@]+", email) is None:
+        return jsonify({'error': 'invalid email'}), 400
     
-    if db.get(username) is not None:
-        return jsonify({'error': 'Username already exists'}), 400
+    if db.get(email) is not None:
+        return jsonify({'error': 'email already exists'}), 400
     
     created_at = datetime.datetime.now().strftime('%m/%d/%Y')
     password_hash = get_password_hash(password)
-    db.add(username, password_hash, created_at)
+    db.add(email, password_hash, created_at)
     return jsonify({'message': 'Account Created'}), 201
 
 @app.route('/password/reset', methods=['POST'])
@@ -69,15 +76,15 @@ def change_password():
     """
     Handle password change.
 
-    Expects JSON payload with 'username', 'password', and 'newPassword'.
+    Expects JSON payload with 'email', 'password', and 'newPassword'.
     
     Returns:
         Response: JSON response with a success message if the password is changed, otherwise an error message.
     """
-    username = request.json.get('username')
+    email = request.json.get('email')
     password = request.json.get('password')
     new_password = request.json.get('newPassword')
-    user = db.get(username)
+    user = db.get(email)
     
     if user is None:
         return jsonify({'error': 'Unauthorized'}), 401
@@ -86,10 +93,10 @@ def change_password():
         return jsonify({'error': 'Unauthorized'}), 401
     
     new_password_hash = get_password_hash(new_password)
-    db.delete(username)
-    db.add(username, new_password_hash, user['created_at'])
+    db.delete(email)
+    db.add(email, new_password_hash, user['created_at'])
     return jsonify({'message': 'Password changed successfully'}), 200
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()
