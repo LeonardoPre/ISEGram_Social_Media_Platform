@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { EmailInput } from './EmailInput';
-import { PasswordInput } from './PasswordInput';
-import { Button } from './FormButton';
+import { Link } from 'react-router-dom';
+import { EmailInput } from '../InputCredentials/EmailInput';
+import { PasswordInput } from '../InputCredentials/PasswordInput';
+import { Button } from '../InputCredentials/FormButton';
 import styles from './LoginForm.module.css';
 
 export default function LoginForm() {
@@ -59,7 +60,9 @@ export default function LoginForm() {
         />
         <div className={styles.buttonContainer}>
           <Button label="Submit" type="submit" className={`${styles.submit} btn btn-primary`} />
-          <Button label="Create New Account" type="button" className="btn btn-secondary" />
+          <Link to="/register" className={`${styles.linkButton} btn btn-secondary`}>
+            Create New Account
+          </Link>
         </div>
       </form>
     </div>

@@ -1,5 +1,6 @@
-import LoginForm from '../../components/LoginForm/LoginForm';
+import LoginForm from '../../components/UserForm/LoginForm';
 import styles from './Login.module.css';
+
 export const Login = () => {
   return (
     <>
