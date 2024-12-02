@@ -1,0 +1,35 @@
+.feed {
+  display: flex;
+  flex-direction: column;
+  margin: 0.5rem 0;
+  border-radius: 0.5rem;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  background-color: var(--color-background-100);
+  color: var(--color-text-dark);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+}
+
+.content {
+  display: flex;
+  justify-content: center;
+}
+
+.divider {
+  height: 2px;
+  border: none;
+  margin: 16px 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(52, 27, 151, 1) 0%,
+    rgba(149, 11, 210, 1) 42%,
+    rgba(213, 0, 249, 1) 68%
+  );
+}

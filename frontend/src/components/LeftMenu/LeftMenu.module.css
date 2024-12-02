@@ -1,0 +1,12 @@
+.leftMenu {
+  /* Spacing */
+  margin: 0.5rem;
+
+  /* Box model */
+  border-radius: 0.5rem;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+
+  /* Colors and background */
+  background-color: var(--color-background-100);
+  color: var(--color-text-dark);
+}

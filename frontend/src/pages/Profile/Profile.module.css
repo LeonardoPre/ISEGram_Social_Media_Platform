@@ -1,0 +1,12 @@
+.profile {
+  margin: 5rem 20rem;
+}
+
+.profileDetails {
+  display: flex;
+  /* align-items: center; */
+  justify-content: center;
+  border: solid 2px;
+  border-radius: 10px;
+  height: 300px;
+}
