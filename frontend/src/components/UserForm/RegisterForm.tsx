@@ -1,18 +1,30 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../InputCredentials/FormButton';
 import styles from './RegisterForm.module.css';
+import { Link } from 'react-router-dom';
 
-export default function RegisterForm() {
+type Props = {
+  serviceUrl: string;
+};
+
+export default function RegisterForm({ serviceUrl }: Props) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  const [submitClicked, setSubmitClicked] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
 
-  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setEmail(e.target.value);
+  const [tempEmail, setTempEmail] = useState('');
+  const [tempPassword, setTempPassword] = useState('');
+  const [tempConfirmPassword, setTempConfirmPassword] = useState('');
+
+  const resource = serviceUrl + '/user/register';
+
+  const handleTempEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTempEmail(e.target.value);
     if (!validateEmail(e.target.value)) {
       setEmailError('Invalid email address');
     } else {
@@ -20,12 +32,12 @@ export default function RegisterForm() {
     }
   };
 
-  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPassword(e.target.value);
+  const handleTempPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTempPassword(e.target.value);
   };
 
-  const handleConfirmPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setConfirmPassword(e.target.value);
+  const handleTempConfirmPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTempConfirmPassword(e.target.value);
   };
 
   const validateEmail = (email: string) => {
@@ -35,19 +47,42 @@ export default function RegisterForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validateEmail(email)) {
+    if (!validateEmail(tempEmail)) {
       setEmailError('Invalid email address');
       return;
     }
-    if (password !== confirmPassword) {
+    if (tempPassword !== tempConfirmPassword) {
       setPasswordError('Passwords do not match');
       return;
+    } else {
+      setPasswordError('');
     }
-
-    //TODO useEffect to call API
-    console.log('Email:', email);
-    console.log('Password:', password);
+    setEmail(tempEmail);
+    setPassword(tempPassword);
+    setSubmitClicked(true);
   };
+
+  useEffect(() => {
+    if (submitClicked) {
+      fetch(resource, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          console.log(data);
+          setSuccessMessage('Registration successful!');
+        })
+        .catch((error) => console.error('Error:', error))
+        .finally(() => setSubmitClicked(false));
+    }
+  }, [submitClicked, email, password, resource]);
 
   return (
     <div className={styles.card}>
@@ -57,27 +92,31 @@ export default function RegisterForm() {
           id="emailForm"
           label="Email address"
           placeholder="Enter email"
-          value={email}
-          onChange={handleEmailChange}
+          value={tempEmail}
+          onChange={handleTempEmailChange}
         />
         {emailError && <div className={styles.error}>{emailError}</div>}
         <PasswordInput
           id="passwordForm"
           label="Password"
           placeholder="Password"
-          value={password}
-          onChange={handlePasswordChange}
+          value={tempPassword}
+          onChange={handleTempPasswordChange}
         />
         <PasswordInput
           id="confirmPasswordForm"
           label="Confirm Password"
           placeholder="Confirm Password"
-          value={confirmPassword}
-          onChange={handleConfirmPasswordChange}
+          value={tempConfirmPassword}
+          onChange={handleTempConfirmPasswordChange}
         />
         {passwordError && <div className={styles.error}>{passwordError}</div>}
+        {successMessage && <div className={styles.success}>{successMessage}</div>}
         <div className={styles.buttonContainer}>
           <Button label="Register" type="submit" className={`${styles.submit} btn btn-primary`} />
+          <Link to="/login" className={`${styles.link} link-opacity-75-hover`}>
+            Already have an account? Login
+          </Link>
         </div>
       </form>
     </div>

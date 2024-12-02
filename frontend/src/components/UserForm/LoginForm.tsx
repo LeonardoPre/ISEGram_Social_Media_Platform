@@ -18,6 +18,8 @@ export default function LoginForm({ serviceUrl }: Props) {
   const [tempEmail, setTempEmail] = useState('');
   const [tempPassword, setTempPassword] = useState('');
 
+  const resource = serviceUrl + '/user/login';
+
   const handleTempEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTempEmail(e.target.value);
     if (!validateEmail(e.target.value)) {
@@ -49,14 +51,14 @@ export default function LoginForm({ serviceUrl }: Props) {
 
   useEffect(() => {
     if (submitClicked) {
-      fetch(serviceUrl, {
+      fetch(resource, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ email, password }),
       })
         .then((response) => response.json())
         .then((data) => console.log(data))
-        .catch((error) => console.error('Error:', error))
+        .catch((error) => console.error('error:', error))
         .finally(() => setSubmitClicked(false));
     }
   }, [submitClicked, email, password, serviceUrl]);
