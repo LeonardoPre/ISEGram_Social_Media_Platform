@@ -13,7 +13,7 @@ app = Flask(__name__)
 
 #NOTE: NOT SAFE TODO: change this later to only allow requests from the frontend
 CORS(app)
-
+app.config['CORS_HEADERS'] = 'Content-Type'
 
 db = CredentialsDB()
 
