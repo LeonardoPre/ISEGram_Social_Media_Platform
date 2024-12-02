@@ -1,11 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../InputCredentials/FormButton';
 import styles from './LoginForm.module.css';
 
-export default function LoginForm() {
+type Props = {
+  serviceUrl: string;
+};
+
+export default function LoginForm({ serviceUrl }: Props) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -36,8 +40,16 @@ export default function LoginForm() {
     }
 
     //TODO useEffect to call API
-    console.log('Email:', email);
-    console.log('Password:', password);
+    useEffect(() => {
+      fetch(serviceUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+        .then((response) => response.json())
+        .then((data) => console.log(data))
+        .catch((error) => console.error('Error:', error));
+    }, [password, email]);
   };
 
   return (
