@@ -5,7 +5,7 @@ export const Login = () => {
   return (
     <>
       <h1 className={styles.heading}>ISEgram</h1>
-      <LoginForm />;
+      <LoginForm serviceUrl="http://172.17.0.1:5000" />;
     </>
   );
 };

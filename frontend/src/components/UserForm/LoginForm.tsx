@@ -13,9 +13,13 @@ export default function LoginForm({ serviceUrl }: Props) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
+  const [submitClicked, setSubmitClicked] = useState(false);
 
-  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setEmail(e.target.value);
+  const [tempEmail, setTempEmail] = useState('');
+  const [tempPassword, setTempPassword] = useState('');
+
+  const handleTempEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTempEmail(e.target.value);
     if (!validateEmail(e.target.value)) {
       setEmailError('Invalid email address');
     } else {
@@ -23,8 +27,8 @@ export default function LoginForm({ serviceUrl }: Props) {
     }
   };
 
-  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPassword(e.target.value);
+  const handleTempPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTempPassword(e.target.value);
   };
 
   const validateEmail = (email: string) => {
@@ -34,13 +38,17 @@ export default function LoginForm({ serviceUrl }: Props) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validateEmail(email)) {
+    if (!validateEmail(tempEmail)) {
       setEmailError('Invalid email address');
       return;
     }
+    setEmail(tempEmail);
+    setPassword(tempPassword);
+    setSubmitClicked(true);
+  };
 
-    //TODO useEffect to call API
-    useEffect(() => {
+  useEffect(() => {
+    if (submitClicked) {
       fetch(serviceUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -48,9 +56,10 @@ export default function LoginForm({ serviceUrl }: Props) {
       })
         .then((response) => response.json())
         .then((data) => console.log(data))
-        .catch((error) => console.error('Error:', error));
-    }, [password, email]);
-  };
+        .catch((error) => console.error('Error:', error))
+        .finally(() => setSubmitClicked(false));
+    }
+  }, [submitClicked, email, password, serviceUrl]);
 
   return (
     <div className={styles.card}>
@@ -59,16 +68,16 @@ export default function LoginForm({ serviceUrl }: Props) {
           id="emailForm"
           label="Email address"
           placeholder="Enter email"
-          value={email}
-          onChange={handleEmailChange}
+          value={tempEmail}
+          onChange={handleTempEmailChange}
         />
         {emailError && <div className={styles.error}>{emailError}</div>}
         <PasswordInput
           id="passwordForm"
           label="Password"
           placeholder="Password"
-          value={password}
-          onChange={handlePasswordChange}
+          value={tempPassword}
+          onChange={handleTempPasswordChange}
         />
         <div className={styles.buttonContainer}>
           <Button label="Submit" type="submit" className={`${styles.submit} btn btn-primary`} />
