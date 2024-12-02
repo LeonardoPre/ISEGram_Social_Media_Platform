@@ -2,12 +2,19 @@ import datetime
 import re
 
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 from utils.db_handler import CredentialsDB
 from utils.pw_hash import get_password_hash, verify_password
 
 
 
+
 app = Flask(__name__)
+
+#NOTE: NOT SAFE TODO: change this later to only allow requests from the frontend
+CORS(app)
+app.config['CORS_HEADERS'] = 'Content-Type'
+
 db = CredentialsDB()
 
 @app.route('/user/login', methods=['POST'])
