@@ -2,17 +2,29 @@ import { IoAdd } from 'react-icons/io5';
 import { IoIosSearch } from 'react-icons/io';
 import SearchBar from '../SearchBar/SearchBar';
 import Button from '../Button/Button';
+import { FeedPost } from '../FeedPost/FeedPost';
 import styles from './Feed.module.css';
+
+// Dummy data
+import { dummyPosts } from '../../assets/dummyData';
 
 export default function Feed() {
   return (
     <div className={styles.feed}>
       <header className={styles.header}>
+        {/*
+         * 1. Build reusable Button component.
+         * 2. Update design of header.
+         */}
         <Button icon={IoAdd}> New Post </Button>
         <SearchBar icon={IoIosSearch} />
       </header>
       <hr className={styles.divider} />
-      <div className={styles.content}>Content</div>
+      <div className={styles.content}>
+        {dummyPosts.map((post, i) => (
+          <FeedPost key={i} data={post} />
+        ))}
+      </div>
     </div>
   );
 }
