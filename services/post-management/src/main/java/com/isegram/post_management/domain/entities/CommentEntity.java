@@ -1,10 +1,7 @@
 package com.isegram.post_management.domain.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Data
 @AllArgsConstructor
@@ -19,8 +16,8 @@ public class CommentEntity {
     private Long id;
 
     @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "post_id")
-    private PostEntity post;
+    @JoinColumn(name = "post_id", nullable = false)
+    private PostEntity postEntity;
 
     private Long user_id;
 
@@ -29,4 +26,5 @@ public class CommentEntity {
     private String created_at;
 
     private String updated_at;
+
 }

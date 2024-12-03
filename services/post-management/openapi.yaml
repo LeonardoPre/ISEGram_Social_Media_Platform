@@ -198,7 +198,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  /posts/{id}/like:
+  /likes/{post_id}:
     post:
       summary: Add a like to a specific ISEgram post
       operationId: addLike
@@ -231,6 +231,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /likes/{id}:
     delete:
       summary: Remove a like from a specific ISEgram post
       operationId: removeLike
@@ -266,7 +267,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  /posts/{id}/comments:
+  /comments/post/{post_id}:
     get:
       summary: List all comments for a specific ISEgram post
       operationId: listComments
@@ -333,7 +334,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  /posts/{id}/comments/{commentId}:
+  /comments/{id}:
     put:
       summary: Update an existing comment on a specific post
       operationId: updateComment

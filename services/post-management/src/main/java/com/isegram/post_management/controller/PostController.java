@@ -81,28 +81,6 @@ public class PostController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-    @PostMapping(path = "/posts/{id}/like")
-    public ResponseEntity<LikeEntity> addLike(@PathVariable("id") Long id, @RequestBody LikeEntity likeEntity) {
-            Optional<PostEntity> optionalPostEntity = postService.findOne(id);
-
-        if(optionalPostEntity.isEmpty()) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
-        PostEntity postEntity = optionalPostEntity.get();
-        likeEntity.setPostEntity(postEntity);
-        LikeEntity savedLikeEntity = likeService.save(likeEntity);
-        return new ResponseEntity<>(savedLikeEntity, HttpStatus.CREATED);
-        }
-
-    @DeleteMapping(path = "/posts/{id}/like")
-    public ResponseEntity deleteLike(@PathVariable("id") Long id) {
-        likeService.delete(id);
-        return new ResponseEntity(HttpStatus.NO_CONTENT);
-    }
-
-
-
     }
 
 
