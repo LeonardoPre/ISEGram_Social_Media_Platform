@@ -1,10 +1,7 @@
 package com.isegram.post_management.domain.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Data
 @AllArgsConstructor
@@ -16,6 +13,8 @@ public class PostEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "post_id_seq")
+    @Setter
+    @Getter
     private Long id;
 
     private Long user_id;
