@@ -1,4 +1,4 @@
-import { IoAdd } from 'react-icons/io5';
+import { FaPlus } from 'react-icons/fa';
 import { IoIosSearch } from 'react-icons/io';
 import SearchBar from '../SearchBar/SearchBar';
 import Button from '../Button/Button';
@@ -14,10 +14,10 @@ export default function Feed() {
     <div className={styles.feed}>
       <header className={styles.feedHeader}>
         {/*
-         * 1. Build reusable Button component.
+         * 1. Enhance reusable Button component.
          * 2. Update design of header.
          */}
-        <Button icon={IoAdd}> New Post </Button>
+        <Button icon={FaPlus}> Create a new post</Button>
         <SearchBar icon={IoIosSearch} />
       </header>
 
