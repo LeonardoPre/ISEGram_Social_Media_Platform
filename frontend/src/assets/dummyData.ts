@@ -6,7 +6,7 @@ export const dummyPosts: Post[] = [
   {
     postId: 'ete1ddnj67',
     profileId: 'g062zmfhla',
-    body: 'Just finished an awesome project!',
+    body: 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.',
     createdAt: new Date('2023-12-18T17:13:00.616Z'),
     updatedAt: new Date('2024-10-17T17:13:00.616Z'),
     sharedWith: 'Public',
