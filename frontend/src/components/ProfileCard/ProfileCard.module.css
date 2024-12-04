@@ -7,6 +7,10 @@
   padding: 0.5rem;
 }
 
+.profileCard:hover {
+  background-color: var(--color-background-200);
+}
+
 .imgWrapper {
   height: 200px;
   width: 200px;
