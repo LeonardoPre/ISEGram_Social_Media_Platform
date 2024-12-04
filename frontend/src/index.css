@@ -28,7 +28,8 @@ body {
   background-color: var(--color-background-50);
 }
 
-body p {
+body p,
+body dd {
   margin-top: 0;
   margin-bottom: 0;
 }
