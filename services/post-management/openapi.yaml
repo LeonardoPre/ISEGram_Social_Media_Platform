@@ -1,0 +1,577 @@
+# Authors: Ettore, Galina
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: ISEgram | Post Management Service
+  description: Gruppe 2
+servers:
+  - url: http://post-management-service.swagger.io/v1
+paths:
+  /posts:
+    get:
+      summary: List all ISEgram posts
+      operationId: listPosts
+      tags:
+        - Posts
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            maximum: 100
+            format: int32
+      responses:
+        "200":
+          description: A paged array of ISEgram posts
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Posts"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      summary: Create an ISEgram post
+      operationId: createPosts
+      tags:
+        - Posts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Post"
+        required: true
+      responses:
+        "201":
+          description: Post successfully created
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /posts/user/{userId}:
+    get:
+      summary: List all ISEgram posts for a specific user
+      operationId: listPostsbyUserId
+      tags:
+        - Posts
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          description: The ID of the user for which the posts have to be retrieved
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Posts"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /posts/{id}:
+    get:
+      summary: Info for a specific ISEgram post by ID
+      operationId: showPostById
+      tags:
+        - Posts
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to retrieve
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      summary: Update an existing ISEgram post by ID
+      operationId: updatePostById
+      tags:
+        - Posts
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to update
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Post"
+        required: true
+      responses:
+        "200":
+          description: Post successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete an existing ISEgram post by ID
+      operationId: deletePostById
+      tags:
+        - Posts
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to delete
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "204":
+          description: Post successfully deleted, no content returned
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /likes/{post_id}:
+    post:
+      summary: Add a like to a specific ISEgram post
+      operationId: addLike
+      tags:
+        - Likes
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to like
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "201":
+          description: Like successfully added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Like"
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /likes/{id}:
+    delete:
+      summary: Remove a like from a specific ISEgram post
+      operationId: removeLike
+      tags:
+        - Likes
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to remove the like from
+          schema:
+            type: integer
+            format: int64
+        - name: userId
+          in: query
+          required: true
+          description: The ID of the user removing the like
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "204":
+          description: Like successfully removed, no content returned
+        "404":
+          description: Post or like not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /comments/post/{post_id}:
+    get:
+      summary: List all comments for a specific ISEgram post
+      operationId: listComments
+      tags:
+        - Comments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to retrieve comments for
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          description: Maximum number of comments to return (default 20, max 100)
+          required: false
+          schema:
+            type: integer
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: List of comments retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comments"
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      summary: Add a comment to a specific ISEgram post
+      operationId: createComment
+      tags:
+        - Comments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to add a comment to
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Comment"
+        required: true
+      responses:
+        "201":
+          description: Comment successfully added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /comments/{id}:
+    put:
+      summary: Update an existing comment on a specific post
+      operationId: updateComment
+      tags:
+        - Comments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post that the comment belongs to
+          schema:
+            type: integer
+            format: int64
+        - name: commentId
+          in: path
+          required: true
+          description: The ID of the comment to be updated
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: Updated content for the comment
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - body
+              properties:
+                body:
+                  type: string
+                  description: The updated content of the comment
+      responses:
+        "200":
+          description: Comment successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+        "404":
+          description: Post or comment not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete an existing comment from a specific post
+      operationId: deleteComment
+      tags:
+        - Comments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post that the comment belongs to
+          schema:
+            type: integer
+            format: int64
+        - name: commentId
+          in: path
+          required: true
+          description: The ID of the comment to be deleted
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "204":
+          description: Comment successfully deleted, no content returned
+        "404":
+          description: Post or comment not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /posts/{id}/share/{shareWithId}:
+    post:
+      summary: Share a specific ISEgram post
+      operationId: sharePost
+      tags:
+        - Sharing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the post to be shared
+          schema:
+            type: integer
+            format: int64
+        - name: shareWithId
+          in: path
+          required: true
+          description: The ID of user with whom the post it to be shared
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: Optional data for sharing the post (e.g., custom message)
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  description: Custom message to include with the share
+      responses:
+        "201":
+          description: Post successfully shared
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shareId:
+                    type: integer
+                    format: int64
+                    description: The ID of the share record
+                  sharedPostId:
+                    type: integer
+                    format: int64
+                    description: The ID of the shared post
+                  sharedBy:
+                    type: integer
+                    format: int64
+                    description: The user ID of the sharer
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Post:
+      type: object
+      required:
+        - id
+        - userId
+        - body
+      properties:
+        id:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        body:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+        sharedWith:
+          type: string # Here should be an array of profile objects. Cannot add because profile object is in a separate file
+        likesCount:
+          type: integer
+        commentsCount:
+          type: integer
+    Comment:
+      type: object
+      required:
+        - id
+        - postId
+        - userId
+        - body
+      properties:
+        id:
+          type: integer
+          format: int64
+        postId:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        body:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+    Like:
+      type: object
+      required:
+        - id
+        - postId
+        - userId
+      properties:
+        id:
+          type: integer
+          format: int64
+        postId:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        createdAt:
+          type: string
+    Posts:
+      type: array
+      maxItems: 100
+      items:
+        $ref: "#/components/schemas/Post"
+    Comments:
+      type: array
+      maxItems: 100
+      items:
+        $ref: "#/components/schemas/Comment"
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

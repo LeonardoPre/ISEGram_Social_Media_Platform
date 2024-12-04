@@ -1,0 +1,81 @@
+package com.isegram.usermanagement.controller;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.isegram.usermanagement.entity.Profile;
+import com.isegram.usermanagement.response.ProfileResponse;
+import com.isegram.usermanagement.service.ProfileService;
+
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.Valid;
+
+@RestController
+public class ProfileController {
+
+    @Autowired
+    private ProfileService profileService;
+
+    // Get all profiles
+
+    @GetMapping("/profiles")
+    public ResponseEntity<List<ProfileResponse>> getProfiles() {
+
+        List<ProfileResponse> profileResponse = profileService.getProfiles();
+
+        return ResponseEntity.status(HttpStatus.OK).body(profileResponse);
+    }
+
+    // Get a single profile by ID
+
+    @GetMapping("/profiles/{id}")
+    public ResponseEntity<ProfileResponse> getAccountById(@PathVariable("id") int id) {
+
+        Optional<ProfileResponse> profileResponse = profileService.getProfileByid(id);
+
+        return profileResponse
+                .map(response -> ResponseEntity.status(HttpStatus.OK).body(response))
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.OK).build());
+    }
+
+    // Create a profile
+    // -- RESOLVE POST BUG --
+
+    @PostMapping("/profiles")
+    public ResponseEntity<ProfileResponse> createProfile(@Valid @RequestBody Profile newProfile) {
+
+        ProfileResponse createdProfile = profileService.createProfile(newProfile);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdProfile);
+
+    }
+
+    // Update a profile by ID
+    // ...
+
+    // Delete a single profile by ID
+    // -- RESOLVE POSSIBLE DELETE BUG --
+
+    @DeleteMapping("/profiles/{id}")
+    public ResponseEntity<String> deleteProfileById(@PathVariable("id") int id) {
+
+        try {
+            profileService.deleteProfileById(id);
+            return ResponseEntity.status(HttpStatus.OK).body("Profile successfully deleted!");
+
+        } catch (EntityNotFoundException ex) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+        }
+    }
+
+}

@@ -51,6 +51,8 @@ paths:
       responses:
         201:
           description: Created
+        400:
+          description: User already exists
   /password/reset:
     post:
       summary: Reset Password
@@ -86,6 +88,8 @@ paths:
             schema:
               type: object
               properties:
+                email:
+                  type: string
                 currentPassword:
                   type: string
                 newPassword:
@@ -106,9 +110,9 @@ components:
     Credentials:
       type: object
       properties:
-        username:
+        email:
           type: string
-          example: "johndoe"
+          example: "example@email.com"
         password:
           type: string
           format: password
@@ -120,4 +124,4 @@ components:
       bearerFormat: JWT
   responses:
     UnauthorizedError:
-      description: Access token is missing or invalid
+      description: Unauthorized
