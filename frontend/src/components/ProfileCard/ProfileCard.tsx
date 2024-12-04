@@ -16,7 +16,7 @@ export default function ProfileCard() {
       </div>
 
       <div className={styles.infoWrapper}>
-        <p className={styles.name}>
+        <p className={styles.profileName}>
           <span>{firstName}</span>
           <span>{lastName}</span>
         </p>
