@@ -11,7 +11,7 @@ import { dummyPosts } from '../../assets/dummyData';
 export default function Feed() {
   return (
     <div className={styles.feed}>
-      <header className={styles.header}>
+      <header className={styles.feedHeader}>
         {/*
          * 1. Build reusable Button component.
          * 2. Update design of header.
@@ -19,8 +19,14 @@ export default function Feed() {
         <Button icon={IoAdd}> New Post </Button>
         <SearchBar icon={IoIosSearch} />
       </header>
-      <hr className={styles.divider} />
-      <div className={styles.content}>
+
+      <hr className={styles.feedDivider} />
+
+      {/*
+       * 3. Add filter bar to modify the post array
+       */}
+
+      <div className={styles.feedContent}>
         {dummyPosts.map((post, i) => (
           <FeedPost key={i} data={post} />
         ))}
