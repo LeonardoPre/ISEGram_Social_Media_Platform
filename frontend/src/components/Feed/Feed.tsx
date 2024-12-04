@@ -3,6 +3,7 @@ import { IoIosSearch } from 'react-icons/io';
 import SearchBar from '../SearchBar/SearchBar';
 import Button from '../Button/Button';
 import { FeedPost } from '../FeedPost/FeedPost';
+import { Divider } from '../Divider/Divider';
 import styles from './Feed.module.css';
 
 // Dummy data
@@ -20,7 +21,7 @@ export default function Feed() {
         <SearchBar icon={IoIosSearch} />
       </header>
 
-      <hr className={styles.feedDivider} />
+      <Divider />
 
       {/*
        * 3. Add filter bar to modify the post array
