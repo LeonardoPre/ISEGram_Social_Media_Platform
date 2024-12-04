@@ -29,10 +29,9 @@
   justify-content: center;
 }
 
-.name {
+.profileName {
   display: flex;
   justify-content: center;
-  gap: 0.5rem;
   font-weight: bold;
 }
 
