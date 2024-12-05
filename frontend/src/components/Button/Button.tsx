@@ -9,12 +9,12 @@ type Props = {
 export default function Button({ children, icon: Icon }: Props) {
   return (
     <button className={styles.button}>
-      <p className={styles.content}>
+      <div className={styles.contentWrapper}>
         <span className={styles.icon}>
           <Icon />
         </span>
-        {children}
-      </p>
+        <p className={styles.content}>{children}</p>
+      </div>
     </button>
   );
 }
