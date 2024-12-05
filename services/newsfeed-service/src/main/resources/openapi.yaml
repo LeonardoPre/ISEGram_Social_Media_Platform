@@ -1,0 +1,424 @@
+openapi: 3.0.0
+info:
+  description: Gruppe 2
+  title: ISEgram | Newsfeed Service
+  version: 1.0.0
+servers:
+- url: http://newsfeed-service.swagger.io/v1
+security:
+- bearerAuth: []
+paths:
+  /feed:
+    get:
+      description: "Delivers a user's personalized newsfeed based on their preferences\
+        \ (sorting, filter) and followers."
+      parameters:
+      - description: Profile ID of the user whose newsfeed should be retrieved.
+        explode: true
+        in: query
+        name: profileID
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: The page of the feed to retrieve.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          type: integer
+        style: form
+      - description: The number of posts per page.
+        explode: true
+        in: query
+        name: size
+        required: false
+        schema:
+          default: 10
+          maximum: 100
+          type: integer
+        style: form
+      - description: Sorting method for the feed.
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          default: chronological
+          enum:
+          - chronological
+          - mostLiked
+          - mostCommented
+          - mostShared
+          type: string
+        style: form
+      - description: Filter criteria (categories or hashtags).
+        explode: true
+        in: query
+        name: filter
+        required: false
+        schema:
+          example: "sports,travel"
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Feed'
+          description: Successful answer with a list of relevant posts.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Missing or invalid authorization.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Access denied.
+      summary: retrieve Newsfeed of a User
+      x-accepts:
+      - application/json
+    post:
+      description: Generates a new feed by applying sorting and filtering to the provided
+        list of posts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Feed'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_feed_post_201_response'
+          description: Feed created successfully.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: "Bad request (e.g., invalid request body)."
+      summary: Create a new Feed with a list of Posts
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /feed/{feedId}/preferences:
+    put:
+      description: Updates specific properties like preferences of a feed with its
+        ID
+      parameters:
+      - description: Unique ID of feed to update.
+        explode: false
+        in: path
+        name: feedId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Preferences'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_feed__feedId__preferences_put_200_response'
+          description: Feed updated successfully.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: "Bad request (e.g., invalid request body or invalid feedId)."
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Access denied (user not authorized to update the feed).
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Feed not found.
+      summary: Update existing Feed preferences
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /feed/{feedId}/posts:
+    post:
+      description: Adds a new post to the specified feed.
+      parameters:
+      - description: Unique ID of the feed to add the post to.
+        explode: false
+        in: path
+        name: feedId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Post'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_feed__feedId__preferences_put_200_response'
+          description: Post addded successfully.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: "Bad request (e.g., invalid request body or invalid feed ID)."
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Access denied (user not authorized to add post).
+      summary: Add a post to an existing Feed
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /feed/{feedId}/extraContent:
+    post:
+      description: Adds a new piece of extra content (like advertisements or opinion
+        polls) to the specified Feed.
+      parameters:
+      - explode: false
+        in: path
+        name: feedId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/extraContent'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/_feed__feedId__extraContent_post_201_response'
+          description: Extra content added successfully.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: "Bad request (e.g., invalid request body or invalid feed ID)."
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Access denied (user not authorized to add extra content).
+      summary: Add extra content to an existing feed.
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+components:
+  schemas:
+    Post:
+      example:
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        likesCount: 1
+        commentsCount: 5
+        id: 0
+        body: body
+        sharedWith: sharedWith
+        userId: 6
+        updatedAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          format: int64
+          type: integer
+        userId:
+          format: int64
+          type: integer
+        body:
+          type: string
+        createdAt:
+          format: date-time
+          type: string
+        updatedAt:
+          format: date-time
+          type: string
+        sharedWith:
+          type: string
+        likesCount:
+          type: integer
+        commentsCount:
+          type: integer
+      required:
+      - body
+      - id
+      - userId
+      type: object
+    extraContent:
+      example:
+        data: "{}"
+        type: advertisement
+      properties:
+        type:
+          enum:
+          - advertisement
+          - opinionPoll
+          - image
+          - '...'
+          type: string
+        data:
+          type: object
+      type: object
+    Preferences:
+      example:
+        filter: "sports, travel"
+        sort: chronological
+      properties:
+        sort:
+          default: chronological
+          enum:
+          - chronological
+          - mostLiked
+          - mostCommented
+          - mostShared
+          type: string
+        filter:
+          example: "sports, travel"
+          type: string
+      type: object
+    Feed:
+      example:
+        preferences:
+          filter: "sports, travel"
+          sort: chronological
+        pagination:
+          totalPosts: 7
+          totalPages: 2
+          currentPage: 5
+        extraContent:
+        - data: "{}"
+          type: advertisement
+        - data: "{}"
+          type: advertisement
+        id: id
+        posts:
+        - createdAt: 2000-01-23T04:56:07.000+00:00
+          likesCount: 1
+          commentsCount: 5
+          id: 0
+          body: body
+          sharedWith: sharedWith
+          userId: 6
+          updatedAt: 2000-01-23T04:56:07.000+00:00
+        - createdAt: 2000-01-23T04:56:07.000+00:00
+          likesCount: 1
+          commentsCount: 5
+          id: 0
+          body: body
+          sharedWith: sharedWith
+          userId: 6
+          updatedAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          description: Unique Feed-ID
+          type: string
+        preferences:
+          $ref: '#/components/schemas/Preferences'
+        posts:
+          default: []
+          description: List of posts in the feed (can be empty)
+          items:
+            $ref: '#/components/schemas/Post'
+          type: array
+        extraContent:
+          default: []
+          description: List of extra Content like ads or polls or other
+          items:
+            $ref: '#/components/schemas/extraContent'
+          type: array
+        pagination:
+          $ref: '#/components/schemas/Feed_pagination'
+      required:
+      - id
+      type: object
+    Error:
+      example:
+        code: 9
+        message: message
+      properties:
+        code:
+          format: int32
+          type: integer
+        message:
+          type: string
+      required:
+      - code
+      - message
+      type: object
+    _feed_post_201_response:
+      example:
+        feedId: feedId
+      properties:
+        feedId:
+          description: Unique ID of created Feed
+          type: string
+      type: object
+    _feed__feedId__preferences_put_200_response:
+      example:
+        feedId: feedId
+      properties:
+        feedId:
+          description: ID of updated Feed
+          type: string
+      type: object
+    _feed__feedId__extraContent_post_201_response:
+      example:
+        feedId: feedId
+      properties:
+        feedId:
+          description: ID of the updated feed
+          type: string
+      type: object
+    Feed_pagination:
+      example:
+        totalPosts: 7
+        totalPages: 2
+        currentPage: 5
+      properties:
+        currentPage:
+          type: integer
+        totalPages:
+          type: integer
+        totalPosts:
+          type: integer
+      type: object
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
