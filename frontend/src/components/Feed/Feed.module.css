@@ -5,6 +5,7 @@
   border-radius: 0.5rem;
   box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
   color: var(--color-text-dark);
+  background-color: var(--color-background-100);
   overflow: hidden;
 }
 
