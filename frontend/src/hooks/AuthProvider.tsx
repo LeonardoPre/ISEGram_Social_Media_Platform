@@ -4,7 +4,6 @@ import { jwtDecode } from 'jwt-decode';
 
 type TokenPayload = {
   sub: string;
-  // Add other properties as needed
 };
 
 type AuthContextType = {
