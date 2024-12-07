@@ -1,16 +1,22 @@
-package com.isegram.newsfeed_service.controller;
+package com.ISEgram.newsfeed_service.controller;
 
-import com.isegram.newsfeed_service.model.NewsfeedPostDto;
-import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import com.ISEgram.newsfeed_service.services.NewsfeedService;
+import com.ISEgram.newsfeed_service.model.NewsfeedPostDto;
+
+import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.stereotype.Service;
+//import org.springframework.web.client.RestTemplate;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
-import java.util.Arrays;
+
 
 @RestController
 public class NewsfeedController{
+
+    private NewsfeedService newsfeedService;
 
     @Autowired
     public NewsfeedController(NewsfeedService newsfeedService) {
