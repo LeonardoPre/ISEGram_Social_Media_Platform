@@ -4,6 +4,7 @@ import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../InputCredentials/FormButton';
 import styles from './LoginForm.module.css';
+import { useAuth } from '../../hooks/AuthProvider';
 
 type Props = {
   serviceUrl: string;
@@ -18,7 +19,7 @@ export default function LoginForm({ serviceUrl }: Props) {
   const [tempEmail, setTempEmail] = useState('');
   const [tempPassword, setTempPassword] = useState('');
 
-  const resource = serviceUrl + '/user/login';
+  //const resource = serviceUrl + '/user/login';
 
   const handleTempEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTempEmail(e.target.value);
@@ -38,6 +39,7 @@ export default function LoginForm({ serviceUrl }: Props) {
     return re.test(String(email).toLowerCase());
   };
 
+  const auth = useAuth();
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateEmail(tempEmail)) {
@@ -47,8 +49,11 @@ export default function LoginForm({ serviceUrl }: Props) {
     setEmail(tempEmail);
     setPassword(tempPassword);
     setSubmitClicked(true);
+    console.log(email, password);
+    console.log(tempEmail, tempPassword);
+    auth.loginAction({ email: tempEmail, password: tempPassword });
   };
-
+  /*
   useEffect(() => {
     if (submitClicked) {
       fetch(resource, {
@@ -58,10 +63,14 @@ export default function LoginForm({ serviceUrl }: Props) {
       })
         .then((response) => response.json())
         .then((data) => console.log(data))
+        .then(() => {
+          window.location.href = '/';
+        })
         .catch((error) => console.error('error:', error))
         .finally(() => setSubmitClicked(false));
     }
   }, [submitClicked, email, password, serviceUrl]);
+  */
 
   return (
     <div className={styles.card}>

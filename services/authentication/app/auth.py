@@ -21,6 +21,7 @@ app.config['CORS_HEADERS'] = 'Content-Type'
 CORS(app)
 
 db = CredentialsDB()
+jwt = JWTManager(app)
 
 @app.route('/user/login', methods=['POST'])
 def login():
