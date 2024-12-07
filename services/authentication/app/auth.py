@@ -5,7 +5,7 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 from utils.db_handler import CredentialsDB
 from utils.pw_hash import get_password_hash, verify_password
-from flask_jwt_extended import JWTManager, create_access_token
+from flask_jwt_extended import JWTManager, create_access_token, jwt_required, get_jwt_identity
 from flask_sqlalchemy import SQLAlchemy
 
 #TODO: database with postgres and sqlalchemy
@@ -69,6 +69,21 @@ def register():
     password_hash = get_password_hash(password)
     db.add(email, password_hash, created_at)
     return jsonify({'message': 'Account Created'}), 201
+
+
+
+@app.route('/user/verify', methods=['GET'])
+@jwt_required()
+def verify():
+    """
+    Verify JWT token.
+
+    Returns:
+        Response: JSON response with a success message if the token is valid, otherwise an error message.
+    """
+    current_user = get_jwt_identity()
+    return jsonify({'message': 'Token is valid', 'user': current_user}), 200
+
 
 @app.route('/password/reset', methods=['POST'])
 def reset_password():
