@@ -5,11 +5,13 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 from utils.db_handler import CredentialsDB
 from utils.pw_hash import get_password_hash, verify_password
+from flask_jwt_extended import JWTManager, create_access_token
+from flask_sqlalchemy import SQLAlchemy
 
-
-
+#TODO: database with postgres and sqlalchemy
 
 app = Flask(__name__)
+app.config['JWT_SECRET_KEY'] = "rmaRZkZZ7wlhqeu-suyQcg"
 
 #NOTE: NOT SAFE TODO: change this later to only allow requests from the frontend
 CORS(app)
@@ -36,7 +38,9 @@ def login():
     if not verify_password(password, user['password']):
         return jsonify({'error': 'Unauthorized'}), 401
     
-    return jsonify({'message': 'Login successful'}), 200
+    # Create a new access token
+    access_token = create_access_token(identity=email)
+    return jsonify(access_token=access_token)
     
 
 @app.route('/user/register', methods=['POST'])
