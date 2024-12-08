@@ -1,4 +1,4 @@
-package com.ISEgram.newsfeed_service.model;
+package com.ISEgram.newsfeed_service.model.dto;
 
 public class NewsfeedPostDto {
     private Long id;
@@ -7,4 +7,7 @@ public class NewsfeedPostDto {
     private String createdAt;
     private Integer likescount;
     private Integer commentsCount;
+    public static Object builder() {
+        return null;
+    }
 }
