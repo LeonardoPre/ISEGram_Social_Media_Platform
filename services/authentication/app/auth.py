@@ -11,11 +11,14 @@ from flask_sqlalchemy import SQLAlchemy
 #TODO: database with postgres and sqlalchemy
 
 app = Flask(__name__)
+
 app.config['JWT_SECRET_KEY'] = "rmaRZkZZ7wlhqeu-suyQcg"
+app.config['JWT_ACCESS_TOKEN_EXPIRES'] = datetime.timedelta(hours=2)
+app.config["JWT_TOKEN_LOCATION"] = ["headers", "cookies"]
 
 #NOTE: NOT SAFE TODO: change this later to only allow requests from the frontend
-CORS(app)
 app.config['CORS_HEADERS'] = 'Content-Type'
+CORS(app)
 
 db = CredentialsDB()
 
