@@ -1,7 +1,7 @@
 package com.ISEgram.newsfeed_service.controller;
 
+import com.ISEgram.newsfeed_service.model.dto.NewsfeedPostDto;
 import com.ISEgram.newsfeed_service.services.NewsfeedService;
-import com.ISEgram.newsfeed_service.model.NewsfeedPostDto;
 
 import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.stereotype.Service;

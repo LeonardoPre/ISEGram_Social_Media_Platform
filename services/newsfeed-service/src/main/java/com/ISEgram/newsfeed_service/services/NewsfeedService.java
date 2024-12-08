@@ -2,7 +2,7 @@ package com.ISEgram.newsfeed_service.services;
 
 import java.util.List;
 
-import com.ISEgram.newsfeed_service.model.NewsfeedPostDto;
+import com.ISEgram.newsfeed_service.model.dto.NewsfeedPostDto;
 
 public interface NewsfeedService {
 
