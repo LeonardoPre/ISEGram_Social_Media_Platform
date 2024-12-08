@@ -24,7 +24,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     try {
       return jwtDecode<TokenPayload>(token);
     } catch (error) {
-      console.error('Invalid token:', error);
+      //console.error('Invalid token:', error);
       return null;
     }
   };

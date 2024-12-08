@@ -53,24 +53,6 @@ export default function LoginForm({ serviceUrl }: Props) {
     console.log(tempEmail, tempPassword);
     auth.loginAction({ email: tempEmail, password: tempPassword });
   };
-  /*
-  useEffect(() => {
-    if (submitClicked) {
-      fetch(resource, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, password }),
-      })
-        .then((response) => response.json())
-        .then((data) => console.log(data))
-        .then(() => {
-          window.location.href = '/';
-        })
-        .catch((error) => console.error('error:', error))
-        .finally(() => setSubmitClicked(false));
-    }
-  }, [submitClicked, email, password, serviceUrl]);
-  */
 
   return (
     <div className={styles.card}>

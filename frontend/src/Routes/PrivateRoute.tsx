@@ -1,15 +1,24 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../hooks/AuthProvider';
+import { OrbitProgress } from 'react-loading-indicators';
+import styles from './PrivateRoute.module.css';
 
 const PrivateRoute = () => {
   const { token } = useAuth();
   const [isTokenValid, setIsTokenValid] = useState<boolean | null>(null);
 
+  // If there is no token, redirect to login
+  if (!token) {
+    setIsTokenValid(false);
+    return <Navigate to="/login" />;
+  }
+
+  //if token is set, verify it with auth service
   useEffect(() => {
     const verifyToken = async () => {
       try {
-        const response = await fetch('/user/verify', {
+        const response = await fetch('http://172.17.0.2:5000/user/verify', {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -32,7 +41,12 @@ const PrivateRoute = () => {
   }, [token]);
 
   if (isTokenValid === null) {
-    return <div>Loading...</div>;
+    //cool loading spinner
+    return (
+      <div className={styles.loaderContainer}>
+        <OrbitProgress dense color="#7131cc" size="medium" text="" textColor="" />
+      </div>
+    );
   }
 
   if (!isTokenValid) {
