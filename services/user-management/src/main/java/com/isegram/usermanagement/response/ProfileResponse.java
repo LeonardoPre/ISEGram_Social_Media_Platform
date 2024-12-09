@@ -1,9 +1,6 @@
 package com.isegram.usermanagement.response;
 
 import java.time.LocalDateTime;
-import java.util.List;
-
-import com.isegram.usermanagement.dto.ProfileReference;
 
 public class ProfileResponse {
 
@@ -27,9 +24,7 @@ public class ProfileResponse {
 
     private int followingCount;
 
-    private List<ProfileReference> followers;
-
-    private List<ProfileReference> following;
+    private int postsCount;
 
     private String privacyStatus;
 
@@ -69,20 +64,16 @@ public class ProfileResponse {
         return location;
     }
 
-    public List<ProfileReference> getFollowers() {
-        return followers;
-    }
-
     public int getFollowersCount() {
         return followersCount;
     }
 
-    public List<ProfileReference> getFollowing() {
-        return following;
-    }
-
     public int getFollowingCount() {
         return followingCount;
+    }
+
+    public int getPostsCount() {
+        return postsCount;
     }
 
     public String getPrivacyStatus() {
@@ -129,20 +120,16 @@ public class ProfileResponse {
         this.location = location;
     }
 
-    public void setFollowers(List<ProfileReference> followers) {
-        this.followers = followers;
-    }
-
     public void setFollowersCount(int followersCount) {
         this.followersCount = followersCount;
     }
 
-    public void setFollowing(List<ProfileReference> following) {
-        this.following = following;
-    }
-
     public void setFollowingCount(int followingCount) {
         this.followingCount = followingCount;
+    }
+
+    public void setPostsCount(int postsCount) {
+        this.postsCount = postsCount;
     }
 
     public void setPrivacyStatus(String privacyStatus) {
