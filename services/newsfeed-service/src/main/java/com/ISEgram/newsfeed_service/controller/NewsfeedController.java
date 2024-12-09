@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import org.openapitools.model.Feed;
+
 import java.util.List;
 
 
@@ -24,7 +26,7 @@ public class NewsfeedController{
     }
 
     @GetMapping("/feed")
-    public List<NewsfeedPostDto> getNewsfeed(
+    public Feed getNewsfeed(
         @RequestParam Long userId,
         @RequestParam(defaultValue = "1") int page,
         @RequestParam(defaultValue = "10") int size,        
