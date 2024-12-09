@@ -1,18 +1,14 @@
 package com.isegram.usermanagement.entity;
 
 import java.time.LocalDateTime;
-import java.util.List;
-
-import com.isegram.usermanagement.converter.JsonbObjectListConverter;
-import com.isegram.usermanagement.dto.ProfileReference;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -36,33 +32,28 @@ public class Profile {
     private String lastName;
 
     @Column(name = "bio")
-    private String bio;
+    private String bio = "";
 
     @Column(name = "avatar_url")
-    private String avatarUrl;
+    private String avatarUrl = "";
 
     @Column(name = "website")
-    private String website;
+    private String website = "";
 
     @Column(name = "location")
-    private String location;
-
-    @Column(name = "followers", columnDefinition = "jsonb")
-    @Convert(converter = JsonbObjectListConverter.class)
-    private List<ProfileReference> followers;
+    private String location = "";
 
     @Column(name = "followers_count")
-    private int followersCount;
-
-    @Column(name = "following", columnDefinition = "jsonb")
-    @Convert(converter = JsonbObjectListConverter.class)
-    private List<ProfileReference> following;
+    private int followersCount = 0;
 
     @Column(name = "following_count")
-    private int followingCount;
+    private int followingCount = 0;
+
+    @Column(name = "posts_count")
+    private int postsCount = 0;
 
     @Column(name = "privacy_status")
-    private String privacyStatus;
+    private String privacyStatus = "PUBLIC";
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -102,16 +93,8 @@ public class Profile {
         return location;
     }
 
-    public List<ProfileReference> getFollowers() {
-        return followers;
-    }
-
     public int getFollowersCount() {
         return followersCount;
-    }
-
-    public List<ProfileReference> getFollowing() {
-        return following;
     }
 
     public int getFollowingCount() {
@@ -162,16 +145,8 @@ public class Profile {
         this.location = location;
     }
 
-    public void setFollowers(List<ProfileReference> followers) {
-        this.followers = followers;
-    }
-
     public void setFollowersCount(int followersCount) {
         this.followersCount = followersCount;
-    }
-
-    public void setFollowing(List<ProfileReference> following) {
-        this.following = following;
     }
 
     public void setFollowingCount(int followingCount) {
