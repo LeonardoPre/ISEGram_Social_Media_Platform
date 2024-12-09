@@ -77,8 +77,12 @@ public class NewsfeedImpl implements NewsfeedService{
         }
 
 
-        // Step 3: Sort and paginate
-
+        // Step 3: Preferences and paginate
+            // TODO: Preferences
+                // TODO: get preferences
+                // TODO: filter Posts based on Preferences -> filter
+                // TODO: sort Posts based on Preferences-> sort
+            // TODO: Pagination
         // Step 4: Populate Feed object and return
 
         feed.setPosts(newsfeedPosts);
