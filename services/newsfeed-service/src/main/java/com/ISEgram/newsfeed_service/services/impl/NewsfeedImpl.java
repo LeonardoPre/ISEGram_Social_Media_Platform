@@ -45,7 +45,9 @@ public class NewsfeedImpl implements NewsfeedService{
 
         // Step 0: initialize
         Feed feed = new Feed();
+            // unique Feed-ID
         String feedId = generateFeedId(userId);
+        feed.setId(feedId);
 
         // Step 1: Get FollowerIDs for User
         
