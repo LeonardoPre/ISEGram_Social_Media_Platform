@@ -4,6 +4,8 @@ import com.ISEgram.newsfeed_service.services.NewsfeedService;
 import com.ISEgram.newsfeed_service.model.dto.NewsfeedPostDto;
 import com.ISEgram.post_management.domain.dto.PostDto;
 
+import org.openapitools.model.Post;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
@@ -22,12 +24,16 @@ public class NewsfeedImpl implements NewsfeedService{
 
     private final RestTemplate restTemplate;
     private final String postManagementUrl;
-    
+    private final String userManagementUrl;
+
+
     private static final Logger log = LoggerFactory.getLogger(NewsfeedImpl.class);
 
-    public NewsfeedImpl(RestTemplate restTemplate, @Value("${post.management.service.url}") String postManagementUrl){
+    public NewsfeedImpl(RestTemplate restTemplate, @Value("${user.management.service.url}") String userManagementUrl, @Value("${post.management.service.url}") String postManagementUrl){
         this.restTemplate = restTemplate;
+        this.userManagementUrl = userManagementUrl;
         this.postManagementUrl = postManagementUrl;
+
     }
 
 //fetching posts from post-management, further imp. needed 
@@ -38,11 +44,11 @@ public class NewsfeedImpl implements NewsfeedService{
         try{
             log.info("Fetching posts for userId={} from URL={}", userId, url);
             
-            ResponseEntity<List<PostDto>> response = restTemplate.exchange(
+            ResponseEntity<List<Post>> response = restTemplate.exchange(
                 url, 
                 HttpMethod.GET,
                 null,
-                new ParameterizedTypeReference<List<PostDto>>() {}
+                new ParameterizedTypeReference<List<Post>>() {}
             );
 
             if (!response.getStatusCode().is2xxSuccessful()) {
@@ -68,6 +74,35 @@ public class NewsfeedImpl implements NewsfeedService{
 
         }catch(Exception exception){
             log.error("Error fetching posts userId={}", userId, exception);
+            return Collections.emptyList();
+        }
+    }
+
+// retrieve follower IDs for a specific User    
+    private List<Long> getFollowerIds(Integer userId) {
+        String url = String.format("%s/users/%d/followers", userManagementUrl, userId);
+        
+        try {
+            log.info("Fetching followers for userId={} from URL={}", userId, url);
+            
+            ResponseEntity<List<Long>> response = restTemplate.exchange(
+                url, 
+                HttpMethod.GET,
+                null,
+                new ParameterizedTypeReference<List<Long>>() {}
+            );
+    
+            if (!response.getStatusCode().is2xxSuccessful()) {
+                log.error("Failed fetching followers for userId={}: {}", userId, response.getStatusCode());
+                throw new RuntimeException("Error fetching followers from user-management-service");
+            }
+    
+            List<Long> followerIds = response.getBody();
+            log.info("Successfully fetched {} followers for userId={}", followerIds.size(), userId);
+            return followerIds;
+    
+        } catch(Exception exception) {
+            log.error("Error fetching followers for userId={}", userId, exception);
             return Collections.emptyList();
         }
     }
