@@ -10,10 +10,12 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.isegram.usermanagement.entity.Profile;
+import com.isegram.usermanagement.request.CreateProfileRequest;
+import com.isegram.usermanagement.request.UpdateProfileRequest;
 import com.isegram.usermanagement.response.ProfileResponse;
 import com.isegram.usermanagement.service.ProfileService;
 
@@ -49,22 +51,30 @@ public class ProfileController {
     }
 
     // Create a profile
-    // -- RESOLVE POST BUG --
 
     @PostMapping("/profiles")
-    public ResponseEntity<ProfileResponse> createProfile(@Valid @RequestBody Profile newProfile) {
+    public ResponseEntity<ProfileResponse> createProfile(@Valid @RequestBody CreateProfileRequest createRequest) {
 
-        ProfileResponse createdProfile = profileService.createProfile(newProfile);
+        ProfileResponse createdProfile = profileService.createProfile(createRequest);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(createdProfile);
-
     }
 
     // Update a profile by ID
-    // ...
+
+    // -- ADD FOLLOWER LOGIC --
+
+    @PutMapping("/profiles/{id}")
+    public ResponseEntity<ProfileResponse> updateProfileById(
+            @PathVariable int id,
+            @Valid @RequestBody UpdateProfileRequest updateRequest) {
+
+        ProfileResponse updatedProfile = profileService.updateProfile(id, updateRequest);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(updatedProfile);
+    }
 
     // Delete a single profile by ID
-    // -- RESOLVE POSSIBLE DELETE BUG --
 
     @DeleteMapping("/profiles/{id}")
     public ResponseEntity<String> deleteProfileById(@PathVariable("id") int id) {
