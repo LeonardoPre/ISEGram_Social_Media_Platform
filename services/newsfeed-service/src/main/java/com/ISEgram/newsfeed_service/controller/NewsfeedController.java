@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import org.openapitools.model.Feed;
+import org.openapitools.model.FeedPagination;
+import org.openapitools.model.Preferences;
 
 import java.util.List;
 
@@ -30,8 +32,21 @@ public class NewsfeedController{
         @RequestParam Long userId,
         @RequestParam(defaultValue = "1") int page,
         @RequestParam(defaultValue = "10") int size,        
-        @RequestParam(defaultValue = "chronological") String sort){
+        @RequestParam(defaultValue = "chronological") String sort,
+        @RequestParam(required = false) String filter)
         
-        return newsfeedService.getNewsfeed(userId,page, size, sort);
+        {
+        // create preference-object
+        Preferences preferences = new Preferences();
+        preferences.setSort(Preferences.SortEnum.fromValue(sort));
+        preferences.setFilter(filter);
+        
+
+        // create pagination-object
+        FeedPagination pagination = new FeedPagination();
+        pagination.setCurrentPage(page);
+        pagination.setTotalPages(0);  
+        pagination.setTotalPosts(0);  
+        return newsfeedService.getNewsfeed(userId, preferences, pagination);
     }
 }

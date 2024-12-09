@@ -7,6 +7,8 @@ import com.ISEgram.post_management.domain.dto.PostDto;
 // generated classes
 import org.openapitools.model.Post;
 import org.openapitools.model.Feed;
+import org.openapitools.model.Preferences;
+import org.openapitools.model.FeedPagination;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
@@ -41,7 +43,7 @@ public class NewsfeedImpl implements NewsfeedService{
 
 //fetching posts from post-management, further imp. needed 
     @Override
-    public Feed getNewsfeed(Long userId, int page,int size, String sort){
+    public Feed getNewsfeed(Long userId, Preferences preferences, FeedPagination pagination){
 
         // Step 0: initialize
         Feed feed = new Feed();
