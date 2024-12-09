@@ -4,7 +4,9 @@ import com.ISEgram.newsfeed_service.services.NewsfeedService;
 import com.ISEgram.newsfeed_service.model.dto.NewsfeedPostDto;
 import com.ISEgram.post_management.domain.dto.PostDto;
 
+// generated classes
 import org.openapitools.model.Post;
+import org.openapitools.model.Feed;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
@@ -13,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.nio.file.attribute.UserDefinedFileAttributeView;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -38,7 +41,21 @@ public class NewsfeedImpl implements NewsfeedService{
 
 //fetching posts from post-management, further imp. needed 
     @Override
-    public List<NewsfeedPostDto> getNewsfeed(Long userId, int page,int size, String sort){
+    public Feed getNewsfeed(Long userId, int page,int size, String sort){
+
+        // Step 0: initialize
+        Feed feed = new Feed();
+
+        // Step 1: Get FollowerIDs for User
+        
+        List<Long> followerIds = getFollowerIds(userId);
+
+            // list of Posts to fill for feed
+        List<Post> newsfeedPosts = new ArrayList<>(); 
+
+        // Step 2: Fetch Posts for each Follower
+            // TODO: add loop that goes over every follower of list and fetches all their posts
+
         String url = String.format("%s/posts/user/%d?page=%d&size=%d&sort=%s", postManagementUrl, userId,page,size,sort);
         
         try{
@@ -55,7 +72,7 @@ public class NewsfeedImpl implements NewsfeedService{
                 log.error("Failed fetching posts for userId={}: {}",userId, response.getBody());
                 throw new RuntimeException("Error fetching posts from post-management-service");
             }
-    
+            
         List<PostDto> postDtos = response.getBody();
         //converting needed fields from post to newsfeeddto
             List<NewsfeedPostDto> newsfeedPosts = postDtos.stream()
@@ -70,7 +87,7 @@ public class NewsfeedImpl implements NewsfeedService{
             .collect(Collectors.toList());
         
         log.info("Successfully fetched {} posts for userId={}", newsfeedPosts.size(), userId);
-        return newsfeedPosts;
+        return Feed;
 
         }catch(Exception exception){
             log.error("Error fetching posts userId={}", userId, exception);
@@ -79,7 +96,7 @@ public class NewsfeedImpl implements NewsfeedService{
     }
 
 // retrieve follower IDs for a specific User    
-    private List<Long> getFollowerIds(Integer userId) {
+    private List<Long> getFollowerIds(Long userId) {
         String url = String.format("%s/users/%d/followers", userManagementUrl, userId);
         
         try {
@@ -104,6 +121,25 @@ public class NewsfeedImpl implements NewsfeedService{
         } catch(Exception exception) {
             log.error("Error fetching followers for userId={}", userId, exception);
             return Collections.emptyList();
+        }
+    }
+
+    // retrieve all Posts of a User by ID
+    public List<Post> getPostsfromUser(Long userId){
+        String url = String.format("%s/posts/user/%d", postManagementUrl, userId);
+
+        ResponseEntity<List<Post>> response = restTemplate.exchange(
+            url,
+            HttpMethod.GET,
+            null,
+            new ParameterizedTypeReference<List<Post>>() {}
+            );
+        if(!response.getStatusCode().is2xxSuccessful()){
+            // handle error
+            log.error("Failed fetching Posts for userId={}: {}", userId, response.getStatusCode());
+            return Collections.emptyList();
+        }else{
+            return response.getBody();
         }
     }
 }
