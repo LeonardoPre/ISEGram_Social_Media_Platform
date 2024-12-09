@@ -45,6 +45,7 @@ public class NewsfeedImpl implements NewsfeedService{
 
         // Step 0: initialize
         Feed feed = new Feed();
+        String feedId = ge
 
         // Step 1: Get FollowerIDs for User
         
@@ -56,6 +57,32 @@ public class NewsfeedImpl implements NewsfeedService{
         // Step 2: Fetch Posts for each Follower
             // TODO: add loop that goes over every follower of list and fetches all their posts
 
+        // Loop over follower list
+        for (Long followerId : followerIds){
+            try{
+                // Fetch Posts for Current User
+                List<Post> followerPosts = getPostsfromUser(followerId);
+
+                if (followerPosts != null && !followerPosts.isEmpty()){
+                    newsfeedPosts.addAll(followerPosts);
+                    log.info("Fetched {} posts for UserId={}", followerPosts.size(), followerId);
+                }else {
+                    log.info("No posts found for UserId={}", followerId);
+                }
+            } catch (Exception e){
+                log.error("Error Fetching posts for followerId{}", followerId);
+            }
+        }
+
+
+        // Step 3: Sort and paginate
+
+        // Step 4: Populate Feed object and return
+
+        feed.setPosts(newsfeedPosts);
+        log.info("Generated newsfeed with {} posts for UserId={}", newsfeedPosts.size(), userId);
+
+        /*
         String url = String.format("%s/posts/user/%d?page=%d&size=%d&sort=%s", postManagementUrl, userId,page,size,sort);
         
         try{
@@ -72,7 +99,7 @@ public class NewsfeedImpl implements NewsfeedService{
                 log.error("Failed fetching posts for userId={}: {}",userId, response.getBody());
                 throw new RuntimeException("Error fetching posts from post-management-service");
             }
-            
+        
         List<PostDto> postDtos = response.getBody();
         //converting needed fields from post to newsfeeddto
             List<NewsfeedPostDto> newsfeedPosts = postDtos.stream()
@@ -87,12 +114,14 @@ public class NewsfeedImpl implements NewsfeedService{
             .collect(Collectors.toList());
         
         log.info("Successfully fetched {} posts for userId={}", newsfeedPosts.size(), userId);
-        return Feed;
 
         }catch(Exception exception){
             log.error("Error fetching posts userId={}", userId, exception);
             return Collections.emptyList();
         }
+        */
+
+        return feed;
     }
 
 // retrieve follower IDs for a specific User    
@@ -127,19 +156,28 @@ public class NewsfeedImpl implements NewsfeedService{
     // retrieve all Posts of a User by ID
     public List<Post> getPostsfromUser(Long userId){
         String url = String.format("%s/posts/user/%d", postManagementUrl, userId);
-
-        ResponseEntity<List<Post>> response = restTemplate.exchange(
-            url,
-            HttpMethod.GET,
-            null,
-            new ParameterizedTypeReference<List<Post>>() {}
-            );
-        if(!response.getStatusCode().is2xxSuccessful()){
-            // handle error
-            log.error("Failed fetching Posts for userId={}: {}", userId, response.getStatusCode());
+        try{
+            ResponseEntity<List<Post>> response = restTemplate.exchange(
+                url,
+                HttpMethod.GET,
+                null,
+                new ParameterizedTypeReference<List<Post>>() {}
+                );
+            if(!response.getStatusCode().is2xxSuccessful()){
+                // handle error
+                log.error("Failed fetching Posts for userId={}: {}", userId, response.getStatusCode());
+                return Collections.emptyList();
+            }else{
+                return response.getBody();
+            }
+        }catch (Exception e){
+            log.error("Error fetching posts for userId={}", userId, e);
             return Collections.emptyList();
-        }else{
-            return response.getBody();
         }
+    }
+
+    // generates unique Feed-ID
+    private String generateFeedId(Long userId) {
+        return "feed-" + userId + "-" + UUID.randomUUID().toString();
     }
 }
