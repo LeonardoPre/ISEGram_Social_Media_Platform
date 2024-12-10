@@ -9,7 +9,7 @@ type TokenPayload = {
 type AuthContextType = {
   token: string;
   email: any;
-  loginAction: (data: { email: string; password: string }) => Promise<void>;
+  loginAction: (data: { email: string; password: string }) => Promise<boolean>;
   logOut: () => void;
 };
 
@@ -33,7 +33,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   const [email, setEmail] = useState<any>(parseToken(token)?.sub);
   const navigate = useNavigate();
 
-  const loginAction = async (data: { email: string; password: string }) => {
+  const loginAction = async (data: { email: string; password: string }): Promise<boolean> => {
     try {
       console.log(data);
       const response = await fetch('http://172.17.0.2:5000/user/login', {
@@ -50,11 +50,14 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         setToken(token);
         localStorage.setItem('site', token);
         navigate('/');
-        return;
+        return true;
+      } else {
+        //alert('Email or password wrong');
+        return false;
       }
-      throw new Error(res.error);
     } catch (err) {
       console.error(err);
+      return false;
     }
   };
 

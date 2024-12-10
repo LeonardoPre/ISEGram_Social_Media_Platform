@@ -7,10 +7,10 @@ import styles from './PrivateRoute.module.css';
 const PrivateRoute = () => {
   const { token } = useAuth();
   const [isTokenValid, setIsTokenValid] = useState<boolean | null>(null);
-
   // If there is no token, redirect to login
   if (!token) {
-    setIsTokenValid(false);
+    console.log('No token found');
+    //setIsTokenValid(false);
     return <Navigate to="/login" />;
   }
 

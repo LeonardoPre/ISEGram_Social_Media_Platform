@@ -6,32 +6,22 @@ import { Button } from '../InputCredentials/FormButton';
 import styles from './LoginForm.module.css';
 import { useAuth } from '../../hooks/AuthProvider';
 
-type Props = {
-  serviceUrl: string;
-};
-
-export default function LoginForm({ serviceUrl }: Props) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [emailError, setEmailError] = useState('');
-  const [submitClicked, setSubmitClicked] = useState(false);
-
+const LoginForm = () => {
+  const { loginAction } = useAuth();
   const [tempEmail, setTempEmail] = useState('');
   const [tempPassword, setTempPassword] = useState('');
-
-  //const resource = serviceUrl + '/user/login';
+  const [emailError, setEmailError] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleTempEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTempEmail(e.target.value);
-    if (!validateEmail(e.target.value)) {
-      setEmailError('Invalid email address');
-    } else {
-      setEmailError('');
-    }
+    setEmailError('');
+    setErrorMessage('');
   };
 
   const handleTempPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTempPassword(e.target.value);
+    setErrorMessage('');
   };
 
   const validateEmail = (email: string) => {
@@ -39,19 +29,16 @@ export default function LoginForm({ serviceUrl }: Props) {
     return re.test(String(email).toLowerCase());
   };
 
-  const auth = useAuth();
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateEmail(tempEmail)) {
       setEmailError('Invalid email address');
       return;
     }
-    setEmail(tempEmail);
-    setPassword(tempPassword);
-    setSubmitClicked(true);
-    console.log(email, password);
-    console.log(tempEmail, tempPassword);
-    auth.loginAction({ email: tempEmail, password: tempPassword });
+    const success = await loginAction({ email: tempEmail, password: tempPassword });
+    if (!success) {
+      setErrorMessage('Email or Password is wrong!');
+    }
   };
 
   return (
@@ -72,13 +59,13 @@ export default function LoginForm({ serviceUrl }: Props) {
           value={tempPassword}
           onChange={handleTempPasswordChange}
         />
+        {errorMessage && <div className={styles.error}>{errorMessage}</div>}
         <div className={styles.buttonContainer}>
           <Button label="Submit" type="submit" className={`${styles.submit} btn btn-primary`} />
-          <Link to="/register" className={`${styles.linkButton} btn btn-secondary`}>
-            Create New Account
-          </Link>
         </div>
       </form>
     </div>
   );
-}
+};
+
+export default LoginForm;
