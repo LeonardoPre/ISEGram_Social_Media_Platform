@@ -43,22 +43,23 @@ public class NewsfeedImpl implements NewsfeedService{
         this.postManagementUrl = postManagementUrl;
     }
 
-//fetching posts from post-management, further imp. needed 
     @Override
     public Feed getNewsfeed(Long userId, Preferences preferences, FeedPagination pagination){
-
+        
         // Step 0: initialize
         Feed feed = new Feed();
             // unique Feed-ID
         String feedId = generateFeedId(userId);
         feed.setId(feedId);
+        feed.setPosts(paginatedPosts);
+        feed.setPagination(pagination);
 
         // Step 1: Get FollowerIDs for User
-        
-        List<Long> followerIds = getFollowerIds(userId);
+        List<Long> followerIds = getFollowerIds(userId);        
 
-            // list of Posts to fill for feed
-        List<Post> allPosts = new ArrayList<>(); 
+        // list of Posts to fill for feed
+        //List<Post> allPosts = new ArrayList<>(); 
+        List<Post> allPosts = getPostsFromUser(followerIdsList, pagination.getCurrentPage(), pagination.getTotalPosts(), preferences.getSort().toString());
 
         // Step 2: Fetch Posts for each Follower
 
@@ -100,49 +101,9 @@ public class NewsfeedImpl implements NewsfeedService{
 
         // Step 4: Populate Feed object and return
 
-        feed.setPosts(paginatedPosts);
-        feed.setPagination(pagination);
         log.info("Generated newsfeed with id={} posts for UserId={}", feedId, userId);
         return feed;
 
-        /*
-        String url = String.format("%s/posts/user/%d?page=%d&size=%d&sort=%s", postManagementUrl, userId,page,size,sort);
-        
-        try{
-            log.info("Fetching posts for userId={} from URL={}", userId, url);
-            
-            ResponseEntity<List<Post>> response = restTemplate.exchange(
-                url, 
-                HttpMethod.GET,
-                null,
-                new ParameterizedTypeReference<List<Post>>() {}
-            );
-
-            if (!response.getStatusCode().is2xxSuccessful()) {
-                log.error("Failed fetching posts for userId={}: {}",userId, response.getBody());
-                throw new RuntimeException("Error fetching posts from post-management-service");
-            }
-        
-        List<PostDto> postDtos = response.getBody();
-        //converting needed fields from post to newsfeeddto
-            List<NewsfeedPostDto> newsfeedPosts = postDtos.stream()
-                .map(post -> NewsfeedPostDto.builder()
-                    .id(post.getId())
-                    .userId(post.getUser_id())
-                    .body(post.getBody())
-                    .createdAt(post.getCreated_at())
-                    .likesCount(post.getLikes_count())
-                    .commentsCount(post.getComments_count())
-                    .build())
-            .collect(Collectors.toList());
-        
-        log.info("Successfully fetched {} posts for userId={}", newsfeedPosts.size(), userId);
-
-        }catch(Exception exception){
-            log.error("Error fetching posts userId={}", userId, exception);
-            return Collections.emptyList();
-        }
-        */
     }
 
 // retrieve follower IDs for a specific User    
@@ -175,25 +136,33 @@ public class NewsfeedImpl implements NewsfeedService{
     }
 
     // retrieve all Posts of a User by ID
-    public List<Post> getPostsfromUser(Long userId){
-        String url = String.format("%s/posts/user/%d", postManagementUrl, userId);
+    public List<Post> getPostsfromUser(List<Long> userIds, int page, int size, String sort){
+        String userIdPar = String.join(",", userIds.stream().map(String::valueOf).toArray(String[]::new));
+
+        String url = String.format("%s/posts?userIds=%s&page=%d&size=%d&sort=%s", postManagementUrl, userIdPar,page,size,sort);
+        
         try{
+            log.info("Fetching posts for userIds={} from URL={}", userIdPar, url);
             ResponseEntity<List<Post>> response = restTemplate.exchange(
-                url,
+                url, 
                 HttpMethod.GET,
                 null,
                 new ParameterizedTypeReference<List<Post>>() {}
-                );
-            if(!response.getStatusCode().is2xxSuccessful()){
-                log.error("Failed fetching Posts for userId={}: {}", userId, response.getStatusCode());
-                return Collections.emptyList();
-            }else{
-                return response.getBody();
-            }
-        }catch (Exception e){
-            log.error("Error fetching posts for userId={}", userId, e);
+            );
+
+        if (!response.getStatusCode().is2xxSuccessful()) {
+            log.error("Failed fetching posts for userIds={}: {}",userIdPar, response.getBody());
+            throw new RuntimeException("Error fetching posts from post-management-service");
+        } 
+        if (response.getBody() != null) {
+            return response.getBody();
+        } else {
             return Collections.emptyList();
         }
+        } catch(Exception exception){
+            log.error("Error fetching posts userIds={}", userIdPar, exception);
+            return Collections.emptyList();
+        } 
     }
 
     // generates unique Feed-ID
