@@ -15,7 +15,7 @@ from models.message import Message  # Import the Message model
 from models.user_status import UserStatus  # Import the UserStatus model
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///messages.db"  # Update with your actual database URI
+app.config['SQLALCHEMY_DATABASE_URI'] = "TODO"  # Update with actual
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECRET_KEY'] = 'secret!'
 
