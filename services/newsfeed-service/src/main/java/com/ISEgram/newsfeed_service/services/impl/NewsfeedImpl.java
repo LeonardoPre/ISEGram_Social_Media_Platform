@@ -34,11 +34,13 @@ public class NewsfeedImpl implements NewsfeedService{
 
     private static final Logger log = LoggerFactory.getLogger(NewsfeedImpl.class);
 
-    public NewsfeedImpl(RestTemplate restTemplate, @Value("${user.management.service.url}") String userManagementUrl, @Value("${post.management.service.url}") String postManagementUrl){
+    public NewsfeedImpl(RestTemplate restTemplate, 
+                        @Value("${user.management.service.url}") String userManagementUrl, 
+                        @Value("${post.management.service.url}") String postManagementUrl)
+                        {
         this.restTemplate = restTemplate;
         this.userManagementUrl = userManagementUrl;
         this.postManagementUrl = postManagementUrl;
-
     }
 
 //fetching posts from post-management, further imp. needed 
@@ -80,6 +82,9 @@ public class NewsfeedImpl implements NewsfeedService{
 
         // Step 3: Preferences and paginate
             // TODO: Preferences
+
+        applyPreferences(newsfeedPosts, preferences);
+
                 // TODO: get preferences
                 // TODO: filter Posts based on Preferences -> filter
                 // TODO: sort Posts based on Preferences-> sort
@@ -176,7 +181,6 @@ public class NewsfeedImpl implements NewsfeedService{
                 new ParameterizedTypeReference<List<Post>>() {}
                 );
             if(!response.getStatusCode().is2xxSuccessful()){
-                // handle error
                 log.error("Failed fetching Posts for userId={}: {}", userId, response.getStatusCode());
                 return Collections.emptyList();
             }else{
@@ -191,5 +195,20 @@ public class NewsfeedImpl implements NewsfeedService{
     // generates unique Feed-ID
     private String generateFeedId(Long userId) {
         return "feed-" + userId + "-" + UUID.randomUUID().toString();
+    }
+
+    // apply given Preferences to Feed
+    private void applyPreferences(List<Post> posts, Preferences preferences){
+        // sort by preference
+            // CHRONOLOGICAL
+        if(preferences.getSort() == Preferences.SortEnum.CHRONOLOGICAL){
+            posts.sort(Comparator.comparing(Post::getCreatedAt).reversed());
+            // MOST LIKED
+        } else if(preferences.getSort() == Preferences.SortEnum.MOST_LIKED){
+            posts.sort(Comparator.comparing(Post::getLikesCount).reversed());
+            // MOST COMMENTED
+        } else if(preferences.getSort() == Preferences.SortEnum.MOST_COMMENTED){
+            posts.sort(Comparator.comparing(Post::getCommentsCount).reversed());
+        }
     }
 }
