@@ -59,7 +59,6 @@ public class NewsfeedImpl implements NewsfeedService{
         List<Post> newsfeedPosts = new ArrayList<>(); 
 
         // Step 2: Fetch Posts for each Follower
-            // TODO: add loop that goes over every follower of list and fetches all their posts
 
         // Loop over follower list
         for (Long followerId : followerIds){
@@ -86,10 +85,16 @@ public class NewsfeedImpl implements NewsfeedService{
                 // TODO: sort Posts based on Preferences-> sort
             // TODO: Pagination
 
+        int totalPosts = newsfeedPosts.size();
+        int totalPages = (int) Math.ceil(totalPosts / (double) pagination.getTotalPosts());
+        pagination.setCurrentPage(totalPages);
+
         // Step 4: Populate Feed object and return
 
         feed.setPosts(newsfeedPosts);
-        log.info("Generated newsfeed with {} posts for UserId={}", newsfeedPosts.size(), userId);
+        feed.setPagination(pagination);
+        log.info("Generated newsfeed with id={} posts for UserId={}", feedId, userId);
+        return feed;
 
         /*
         String url = String.format("%s/posts/user/%d?page=%d&size=%d&sort=%s", postManagementUrl, userId,page,size,sort);
@@ -129,8 +134,6 @@ public class NewsfeedImpl implements NewsfeedService{
             return Collections.emptyList();
         }
         */
-
-        return feed;
     }
 
 // retrieve follower IDs for a specific User    
