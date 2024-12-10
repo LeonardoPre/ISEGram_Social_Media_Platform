@@ -4,6 +4,7 @@ import com.ISEgram.newsfeed_service.model.dto.NewsfeedPostDto;
 import com.ISEgram.newsfeed_service.services.NewsfeedService;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 //import org.springframework.stereotype.Service;
 //import org.springframework.web.client.RestTemplate;
 import org.springframework.web.bind.annotation.RestController;
@@ -36,6 +37,20 @@ public class NewsfeedController{
         @RequestParam(required = false) String filter)
         
         {
+
+            // validation
+        if (userId == null || userId <= 0){
+            throw new IllegalArgumentException("Illegal UserId");
+        }
+
+        if (page < 1){
+            throw new IllegalArgumentException("Page must be greater than 0");
+        }
+
+        if (size < 1){
+            throw new IllegalArgumentException("Size must be greater than 0");
+        }
+        
         // create preference-object
         Preferences preferences = new Preferences();
         preferences.setSort(Preferences.SortEnum.fromValue(sort));
@@ -45,8 +60,7 @@ public class NewsfeedController{
         // create pagination-object
         FeedPagination pagination = new FeedPagination();
         pagination.setCurrentPage(page);
-        pagination.setTotalPages(0);  
-        pagination.setTotalPosts(0);  
+        pagination.setTotalPosts(size);  
         return newsfeedService.getNewsfeed(userId, preferences, pagination);
     }
 }
