@@ -86,8 +86,13 @@ public class NewsfeedImpl implements NewsfeedService{
         applyPreferences(allPosts, preferences); // TODO: filter Posts based on Preferences -> filter
             
         // TODO: Pagination
+            // paginate posts
         List <Post> paginatedPosts = paginatePosts(allPosts, pagination);
 
+            // set Pagination Information 
+        pagination.setTotalPosts(allPosts.size());
+        pagination.setTotalPages((int) Math.ceil((double) allPosts.size() / pagination.getTotalPosts()));
+        feed.setPagination(pagination);
 
         int totalPosts = allPosts.size();
         int totalPages = (int) Math.ceil(totalPosts / (double) pagination.getTotalPosts());
