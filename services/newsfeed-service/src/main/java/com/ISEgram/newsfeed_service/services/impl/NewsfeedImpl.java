@@ -58,7 +58,7 @@ public class NewsfeedImpl implements NewsfeedService{
         List<Long> followerIds = getFollowerIds(userId);
 
             // list of Posts to fill for feed
-        List<Post> newsfeedPosts = new ArrayList<>(); 
+        List<Post> allPosts = new ArrayList<>(); 
 
         // Step 2: Fetch Posts for each Follower
 
@@ -69,7 +69,7 @@ public class NewsfeedImpl implements NewsfeedService{
                 List<Post> followerPosts = getPostsfromUser(followerId);
 
                 if (followerPosts != null && !followerPosts.isEmpty()){
-                    newsfeedPosts.addAll(followerPosts);
+                    allPosts.addAll(followerPosts);
                     log.info("Fetched {} posts for UserId={}", followerPosts.size(), followerId);
                 }else {
                     log.info("No posts found for UserId={}", followerId);
@@ -83,20 +83,19 @@ public class NewsfeedImpl implements NewsfeedService{
         // Step 3: Preferences and paginate
             // TODO: Preferences
 
-        applyPreferences(newsfeedPosts, preferences);
+        applyPreferences(allPosts, preferences); // TODO: filter Posts based on Preferences -> filter
+            
+        // TODO: Pagination
+        List <Post> paginatedPosts = paginatePosts(allPosts, pagination);
 
-                // TODO: get preferences
-                // TODO: filter Posts based on Preferences -> filter
-                // TODO: sort Posts based on Preferences-> sort
-            // TODO: Pagination
 
-        int totalPosts = newsfeedPosts.size();
+        int totalPosts = allPosts.size();
         int totalPages = (int) Math.ceil(totalPosts / (double) pagination.getTotalPosts());
         pagination.setCurrentPage(totalPages);
 
         // Step 4: Populate Feed object and return
 
-        feed.setPosts(newsfeedPosts);
+        feed.setPosts(paginatedPosts);
         feed.setPagination(pagination);
         log.info("Generated newsfeed with id={} posts for UserId={}", feedId, userId);
         return feed;
@@ -210,5 +209,16 @@ public class NewsfeedImpl implements NewsfeedService{
         } else if(preferences.getSort() == Preferences.SortEnum.MOST_COMMENTED){
             posts.sort(Comparator.comparing(Post::getCommentsCount).reversed());
         }
+            // other filter options ...
+    }
+
+    // pagination
+    private List<Post> paginatePosts(List<Post> posts, FeedPagination pagination){
+        int start = (pagination.getCurrentPage() - 1) * pagination.getTotalPosts();
+        int end = Math.min(start + pagination.getTotalPosts(), posts.size());
+        if(start > posts.size()){
+            return Collections.emptyList();
+        }
+        return posts.subList(start, end);
     }
 }
