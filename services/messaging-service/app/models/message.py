@@ -2,8 +2,7 @@ from datetime import datetime, timezone
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import ForeignKey
 
-db = SQLAlchemy()
-
+from db import db
 class Message(db.Model):
     __tablename__ = 'messages'
 

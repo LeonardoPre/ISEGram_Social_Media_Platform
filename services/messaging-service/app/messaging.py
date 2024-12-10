@@ -10,7 +10,9 @@ from sqlalchemy.orm import relationship
 from flask_socketio import SocketIO, emit, join_room, leave_room, send, ConnectionRefusedError
 from flask_cors import CORS
 
-from models import db, Message, UserStatus  # Import the db, Message, and UserStatus models
+from models.db import db  # Import the db instance
+from models.message import Message  # Import the Message model
+from models.user_status import UserStatus  # Import the UserStatus model
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///messages.db"  # Update with your actual database URI
