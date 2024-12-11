@@ -192,4 +192,10 @@ public class NewsfeedImpl implements NewsfeedService{
     // pagination
     private List<Post> paginatePosts(List<Post> posts, FeedPagination pagination){
         int start = (pagination.getCurrentPage() - 1) * pagination.getTotalPosts();
-        int end = Math.min(start
+        int end = Math.min(start + pagination.getTotalPosts(), posts.size());
+        if(start > posts.size()){
+            return Collections.emptyList();
+        }
+        return posts.subList(start, end);
+    }
+}
