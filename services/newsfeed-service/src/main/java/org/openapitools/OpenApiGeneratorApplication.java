@@ -18,10 +18,10 @@ import org.springframework.context.annotation.FullyQualifiedAnnotationBeanNameGe
 )
 public class OpenApiGeneratorApplication {
 
-    public static void main(String[] args) {
+    /*public static void main(String[] args) {
         SpringApplication.run(OpenApiGeneratorApplication.class, args);
     }
-
+*/
     @Bean(name = "org.openapitools.OpenApiGeneratorApplication.jsonNullableModule")
     public Module jsonNullableModule() {
         return new JsonNullableModule();
