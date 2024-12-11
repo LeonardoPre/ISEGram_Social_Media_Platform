@@ -2,7 +2,6 @@ package com.ISEgram.newsfeed_service.services.impl;
 
 import com.ISEgram.newsfeed_service.services.NewsfeedService;
 import com.ISEgram.newsfeed_service.model.dto.NewsfeedPostDto;
-import com.ISEgram.post_management.domain.dto.PostDto;
 
 // generated classes
 import org.openapitools.model.Post;
@@ -51,15 +50,14 @@ public class NewsfeedImpl implements NewsfeedService{
             // unique Feed-ID
         String feedId = generateFeedId(userId);
         feed.setId(feedId);
-        feed.setPosts(paginatedPosts);
         feed.setPagination(pagination);
 
         // Step 1: Get FollowerIDs for User
         List<Long> followerIds = getFollowerIds(userId);        
 
         // list of Posts to fill for feed
-        //List<Post> allPosts = new ArrayList<>(); 
-        List<Post> allPosts = getPostsFromUser(followerIdsList, pagination.getCurrentPage(), pagination.getTotalPosts(), preferences.getSort().toString());
+        List<Post> allPosts = new ArrayList<>(); 
+        //List<Post> allPosts = getPostsfromUser(followerIds, pagination.getCurrentPage(), pagination.getTotalPosts(), preferences.getSort().toString());
 
         // Step 2: Fetch Posts for each Follower
 
@@ -67,7 +65,7 @@ public class NewsfeedImpl implements NewsfeedService{
         for (Long followerId : followerIds){
             try{
                 // Fetch Posts for Current User
-                List<Post> followerPosts = getPostsfromUser(followerId);
+                List<Post> followerPosts = getPostsfromUser(followerId,pagination.getCurrentPage(), pagination.getTotalPosts(), preferences.getSort().toString());
 
                 if (followerPosts != null && !followerPosts.isEmpty()){
                     allPosts.addAll(followerPosts);
@@ -93,7 +91,8 @@ public class NewsfeedImpl implements NewsfeedService{
             // set Pagination Information 
         pagination.setTotalPosts(allPosts.size());
         pagination.setTotalPages((int) Math.ceil((double) allPosts.size() / pagination.getTotalPosts()));
-        feed.setPagination(pagination);
+        
+        feed.setPosts(paginatedPosts);
 
         int totalPosts = allPosts.size();
         int totalPages = (int) Math.ceil(totalPosts / (double) pagination.getTotalPosts());
@@ -165,6 +164,10 @@ public class NewsfeedImpl implements NewsfeedService{
         } 
     }
 
+    public List<Post> getPostsfromUser(Long userId, int page, int size, String sort) {
+        return getPostsfromUser(Collections.singletonList(userId), page, size, sort);
+    }
+
     // generates unique Feed-ID
     private String generateFeedId(Long userId) {
         return "feed-" + userId + "-" + UUID.randomUUID().toString();
@@ -189,10 +192,4 @@ public class NewsfeedImpl implements NewsfeedService{
     // pagination
     private List<Post> paginatePosts(List<Post> posts, FeedPagination pagination){
         int start = (pagination.getCurrentPage() - 1) * pagination.getTotalPosts();
-        int end = Math.min(start + pagination.getTotalPosts(), posts.size());
-        if(start > posts.size()){
-            return Collections.emptyList();
-        }
-        return posts.subList(start, end);
-    }
-}
+        int end = Math.min(start
