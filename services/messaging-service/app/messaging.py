@@ -1,3 +1,4 @@
+import os
 import json
 import requests
 from datetime import datetime, timezone
@@ -15,7 +16,7 @@ from models.message import Message  # Import the Message model
 from models.user_status import UserStatus  # Import the UserStatus model
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = "TODO"  # Update with actual database URI
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ['DATABASE_URL']  # Update with actual database URI
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECRET_KEY'] = 'secret!'
 
