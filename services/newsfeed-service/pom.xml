@@ -26,6 +26,8 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
+                    <!-- Specify the main class for the application -->
+                    <mainClass>com.ISEgram.newsfeed_service.NewsfeedServiceApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>
