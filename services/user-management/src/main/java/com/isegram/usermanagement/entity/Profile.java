@@ -1,6 +1,7 @@
 package com.isegram.usermanagement.entity;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -19,7 +20,7 @@ public class Profile {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "profile_id")
-    private int profileId;
+    private Integer profileId;
 
     @OneToOne
     @JoinColumn(name = "account_id", referencedColumnName = "account_id", nullable = false)
@@ -44,13 +45,17 @@ public class Profile {
     private String location = "";
 
     @Column(name = "followers_count")
-    private int followersCount = 0;
+    private Integer followersCount = 0;
 
     @Column(name = "following_count")
-    private int followingCount = 0;
+    private Integer followingCount = 0;
+
+    // -> Continue video from 9:51:23
+    // With a ManyToMany relationship use Lists!
+    // private List<Follower> followers;
 
     @Column(name = "posts_count")
-    private int postsCount = 0;
+    private Integer postsCount = 0;
 
     @Column(name = "privacy_status")
     private String privacyStatus = "PUBLIC";
@@ -61,7 +66,7 @@ public class Profile {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    public int getProfileId() {
+    public Integer getProfileId() {
         return profileId;
     }
 
@@ -93,11 +98,11 @@ public class Profile {
         return location;
     }
 
-    public int getFollowersCount() {
+    public Integer getFollowersCount() {
         return followersCount;
     }
 
-    public int getFollowingCount() {
+    public Integer getFollowingCount() {
         return followingCount;
     }
 
@@ -113,7 +118,7 @@ public class Profile {
         return updatedAt;
     }
 
-    public void setProfileId(int profileId) {
+    public void setProfileId(Integer profileId) {
         this.profileId = profileId;
     }
 
@@ -145,11 +150,11 @@ public class Profile {
         this.location = location;
     }
 
-    public void setFollowersCount(int followersCount) {
+    public void setFollowersCount(Integer followersCount) {
         this.followersCount = followersCount;
     }
 
-    public void setFollowingCount(int followingCount) {
+    public void setFollowingCount(Integer followingCount) {
         this.followingCount = followingCount;
     }
 
