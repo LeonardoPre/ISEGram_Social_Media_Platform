@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { BsBoxArrowInLeft } from 'react-icons/bs';
 import profilePic from '../../assets/profile-pic.png';
 import styles from './Profile.module.css';
+import { ProfileSettings } from '../../components/ProfileSettings/ProfileSetting';
 
 export function Profile() {
   return (
@@ -24,9 +25,7 @@ export function Profile() {
         </header>
 
         {/* SETTINGS */}
-        <div className={styles.profileSettings}>
-          <p>Account Settings</p>
-        </div>
+        <ProfileSettings />
       </div>
     </div>
   );
