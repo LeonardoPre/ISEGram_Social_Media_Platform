@@ -1,0 +1,66 @@
+import { Post } from '../types/postService';
+
+// A File containing dummy data in support of the frontend development.
+
+export const dummyPosts: Post[] = [
+  {
+    postId: 'ete1ddnj67',
+    profileId: 'g062zmfhla',
+    body: 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.',
+    createdAt: new Date('2023-12-18T17:13:00.616Z'),
+    updatedAt: new Date('2024-10-17T17:13:00.616Z'),
+    sharedWith: 'Public',
+    likesCount: 467,
+    commentsCount: 68,
+  },
+  {
+    postId: 'dk8f4m4wh5',
+    profileId: 'tg15in493f',
+    body: 'What did I do today?',
+    createdAt: new Date('2024-07-29T17:13:00.616Z'),
+    updatedAt: new Date('2024-03-29T17:13:00.616Z'),
+    sharedWith: 'Friends',
+    likesCount: 681,
+    commentsCount: 78,
+  },
+  {
+    postId: '1igfvj7fzv',
+    profileId: '6rqp3oz9wo',
+    body: 'Feeling motivated to get things done.',
+    createdAt: new Date('2024-05-02T17:13:00.616Z'),
+    updatedAt: new Date('2024-07-06T17:13:00.616Z'),
+    sharedWith: 'Private',
+    likesCount: 195,
+    commentsCount: 40,
+  },
+  {
+    postId: 'zv9kfp34sh',
+    profileId: 'a2lm46v7nh',
+    body: 'What a beautiful day!',
+    createdAt: new Date('2024-04-12T10:30:00.616Z'),
+    updatedAt: new Date('2024-04-12T14:15:00.616Z'),
+    sharedWith: 'Public',
+    likesCount: 312,
+    commentsCount: 52,
+  },
+  {
+    postId: '3qwp9n8zvf',
+    profileId: 'b23fn17gtj',
+    body: 'Learning something new every day!',
+    createdAt: new Date('2024-06-18T08:22:00.616Z'),
+    updatedAt: new Date('2024-06-18T08:22:00.616Z'),
+    sharedWith: 'Friends',
+    likesCount: 423,
+    commentsCount: 36,
+  },
+  {
+    postId: 'kp98mv0wf2',
+    profileId: 'q38fj01bdr',
+    body: 'Loving the weekend vibes.',
+    createdAt: new Date('2024-08-09T15:50:00.616Z'),
+    updatedAt: new Date('2024-08-09T15:50:00.616Z'),
+    sharedWith: 'Public',
+    likesCount: 299,
+    commentsCount: 44,
+  },
+];

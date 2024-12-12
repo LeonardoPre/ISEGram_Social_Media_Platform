@@ -1,0 +1,27 @@
+package com.isegram.post_management.services.impl;
+
+import com.isegram.post_management.domain.entities.LikeEntity;
+import com.isegram.post_management.services.LikeService;
+import com.isegram.post_management.repositories.LikeRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class LikeServiceImpl implements LikeService {
+
+    private LikeRepository likeRepository;
+
+    public LikeServiceImpl(LikeRepository likeRepository) {
+        this.likeRepository = likeRepository;
+    }
+
+    @Override
+    public LikeEntity save(LikeEntity likeEntity) {
+        return likeRepository.save(likeEntity);
+    }
+
+    @Override
+    public void delete(Long id) {
+        likeRepository.deleteById(id);
+
+    }
+}
