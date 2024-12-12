@@ -62,6 +62,9 @@ const LoginForm = () => {
         {errorMessage && <div className={styles.error}>{errorMessage}</div>}
         <div className={styles.buttonContainer}>
           <Button label="Submit" type="submit" className={`${styles.submit} btn btn-primary`} />
+          <Link to="/register" className={`${styles.linkButton} btn btn-secondary`}>
+            Create New Account
+          </Link>
         </div>
       </form>
     </div>
