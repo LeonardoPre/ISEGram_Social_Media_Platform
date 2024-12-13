@@ -1,0 +1,19 @@
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user-management-service
+          uri: ${USER_ROUTE_URI:http://localhost:8081}
+          predicates:
+            - Path=/accounts/**
+          filters:
+            # - PrefixPath:/api # in case there is a prefix before /accounts
+            - name: AddResponseHeader
+              args:
+                name: ISEgram-Powered-By
+                value: Spring Boot
+  docker:
+    compose:
+      enabled: false
