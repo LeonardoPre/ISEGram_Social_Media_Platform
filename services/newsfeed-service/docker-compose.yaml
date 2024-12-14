@@ -1,0 +1,4 @@
+newsfeed-service:
+  build:
+    context: ./newsfeed-service
+  ports:
