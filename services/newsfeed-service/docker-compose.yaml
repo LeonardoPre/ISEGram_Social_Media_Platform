@@ -3,7 +3,7 @@ services:
   # Newsfeed-service
   newsfeed-service:
     build:
-      context: ./newsfeed-service
+      context: .
     ports:
       - "8081:8081"
     environment:
@@ -11,12 +11,13 @@ services:
       USER_MANAGEMENT_SERVICE_URL: http://user-management-service:8083
     depends_on:
       - post-management-service
+      - db
       #- user-management-service
 
   # Post-Managment-service
   post-management-service:
     build:
-      context: ./post-management-service
+      context: ../post-management
     ports:
       - "8082:8080"
     environment:
@@ -37,4 +38,5 @@ services:
     volumes:
       - db-data:/var/lib/postgresql/data
 
-    
+volumes:
+  db-data:
