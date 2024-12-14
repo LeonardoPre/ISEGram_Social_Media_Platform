@@ -135,39 +135,16 @@ public class NewsfeedImpl implements NewsfeedService{
     }
 
     // retrieve all Posts of a User by ID
-    public List<Post> getPostsfromUser(List<Long> userIds, int page, int size, String sort){
-        String userIdPar = String.join(",", userIds.stream().map(String::valueOf).toArray(String[]::new));
-
-        String url = String.format("%s/posts?userIds=%s&page=%d&size=%d&sort=%s", postManagementUrl, userIdPar,page,size,sort);
-        
-        try{
-            log.info("Fetching posts for userIds={} from URL={}", userIdPar, url);
-            ResponseEntity<List<Post>> response = restTemplate.exchange(
-                url, 
-                HttpMethod.GET,
-                null,
-                new ParameterizedTypeReference<List<Post>>() {}
-            );
-
-        if (!response.getStatusCode().is2xxSuccessful()) {
-            log.error("Failed fetching posts for userIds={}: {}",userIdPar, response.getBody());
-            throw new RuntimeException("Error fetching posts from post-management-service");
-        } 
-        if (response.getBody() != null) {
-            return response.getBody();
-        } else {
-            return Collections.emptyList();
-        }
-        } catch(Exception exception){
-            log.error("Error fetching posts userIds={}", userIdPar, exception);
-            return Collections.emptyList();
-        } 
+    private List<Post> getPostsFromUser(Long userId) {
+        String url = String.format("%s/posts/user/%d", postManagementUrl, userId);
+        return fetchPosts(url); // Nutzt die bereits bestehende Methode fetchPosts
     }
 
-    public List<Post> getPostsfromUser(Long userId, int page, int size, String sort) {
-        return getPostsfromUser(Collections.singletonList(userId), page, size, sort);
+    private List<Post> getAllPosts(){
+        String url = postManagementUrl + "/posts";
+        return fetchPosts(url);
     }
-
+    
     // generates unique Feed-ID
     private String generateFeedId(Long userId) {
         return "feed-" + userId + "-" + UUID.randomUUID().toString();
@@ -198,4 +175,26 @@ public class NewsfeedImpl implements NewsfeedService{
         }
         return posts.subList(start, end);
     }
+
+
+    // fetch list of posts of url
+    private List<Post> fetchPosts(String url) {
+        try {
+            log.info("Fetching posts from URL={}", url);
+            ResponseEntity<List<Post>> response = restTemplate.exchange(
+                url,
+                HttpMethod.GET,
+                null,
+                new ParameterizedTypeReference<List<Post>>() {}
+            );
+            if (!response.getStatusCode().is2xxSuccessful()) {
+                log.error("Failed fetching posts: {}", response.getStatusCode());
+                return Collections.emptyList();
+            }
+            return response.getBody();
+        } catch (Exception e) {
+            log.error("Error fetching posts from URL={}", url, e);
+            return Collections.emptyList();
+        }
+    } 
 }
