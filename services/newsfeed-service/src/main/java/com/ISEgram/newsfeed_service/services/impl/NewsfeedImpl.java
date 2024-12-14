@@ -49,6 +49,7 @@ public class NewsfeedImpl implements NewsfeedService{
         Feed feed = new Feed();
             // unique Feed-ID
         String feedId = generateFeedId(userId);
+       
         feed.setId(feedId);
         feed.setPagination(pagination);
 
@@ -79,7 +80,8 @@ public class NewsfeedImpl implements NewsfeedService{
                 } catch (Exception e){
                     log.error("Error Fetching posts for followerId{}", followerId);
                 }
-            }    
+            }
+            allPosts = getAllPosts();    
         }else{
             // if User doesnt follow anyone
             allPosts = getAllPosts();
