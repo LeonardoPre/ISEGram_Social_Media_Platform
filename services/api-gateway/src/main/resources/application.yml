@@ -7,7 +7,8 @@ spring:
         - id: user-management-service
           uri: ${USER_ROUTE_URI:http://localhost:8081}
           predicates:
-            - Path=/**
+            - Path=/accounts/** # - BUG - with 2 routes error 404
+            - Path=/profiles/**
           filters:
             # - PrefixPath:/api # in case there is a prefix before /accounts
             - name: AddResponseHeader
@@ -17,13 +18,11 @@ spring:
         - id: post-management-service
           uri: ${USER_ROUTE_URI:http://localhost:8082}
           predicates:
-            - Path=/**
+            - Path=/posts/** # - BUG - with 2 routes error 404
+            - Path=/likes/**
           filters:
             # - PrefixPath:/api # in case there is a prefix before /accounts
             - name: AddResponseHeader
               args:
                 name: ISEgram-Powered-By
                 value: PP Microservices | Gruppe 2
-  docker:
-    compose:
-      enabled: false
