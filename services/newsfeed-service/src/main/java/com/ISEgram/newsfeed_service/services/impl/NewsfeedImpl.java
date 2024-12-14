@@ -57,26 +57,35 @@ public class NewsfeedImpl implements NewsfeedService{
 
         // list of Posts to fill for feed
         List<Post> allPosts = new ArrayList<>(); 
+
         //List<Post> allPosts = getPostsfromUser(followerIds, pagination.getCurrentPage(), pagination.getTotalPosts(), preferences.getSort().toString());
 
-        // Step 2: Fetch Posts for each Follower
+        // Step 2: Fetch Posts for each Follower (if Followed someone)
 
         // Loop over follower list
-        for (Long followerId : followerIds){
-            try{
-                // Fetch Posts for Current User
-                List<Post> followerPosts = getPostsfromUser(followerId,pagination.getCurrentPage(), pagination.getTotalPosts(), preferences.getSort().toString());
+        if(!followerIds.isEmpty()){
+            // if User follows someone
+            for (Long followerId : followerIds){
+                try{
+                    // Fetch Posts for Current User
+                    List<Post> followerPosts = getPostsFromUser(followerId);
 
-                if (followerPosts != null && !followerPosts.isEmpty()){
-                    allPosts.addAll(followerPosts);
-                    log.info("Fetched {} posts for UserId={}", followerPosts.size(), followerId);
-                }else {
-                    log.info("No posts found for UserId={}", followerId);
+                    if (followerPosts != null && !followerPosts.isEmpty()){
+                        allPosts.addAll(followerPosts);
+                        log.info("Fetched {} posts for UserId={}", followerPosts.size(), followerId);
+                    }else {
+                        log.info("No posts found for UserId={}", followerId);
+                    }
+                } catch (Exception e){
+                    log.error("Error Fetching posts for followerId{}", followerId);
                 }
-            } catch (Exception e){
-                log.error("Error Fetching posts for followerId{}", followerId);
-            }
+            }    
+        }else{
+            // if User doesnt follow anyone
+            allPosts = getAllPosts();
+            log.info("No followers found. Fetched available Posts");
         }
+        
 
 
         // Step 3: Preferences and paginate
