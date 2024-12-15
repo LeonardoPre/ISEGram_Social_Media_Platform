@@ -100,14 +100,11 @@ public class NewsfeedImpl implements NewsfeedService{
         List <Post> paginatedPosts = paginatePosts(allPosts, pagination);
 
             // set Pagination Information 
-        pagination.setTotalPosts(allPosts.size());
+        int totalPosts = allPosts.size();
+        pagination.setTotalPosts(totalPosts);
         pagination.setTotalPages((int) Math.ceil((double) allPosts.size() / pagination.getTotalPosts()));
         
         feed.setPosts(paginatedPosts);
-
-        int totalPosts = allPosts.size();
-        int totalPages = (int) Math.ceil(totalPosts / (double) pagination.getTotalPosts());
-        pagination.setCurrentPage(totalPages);
 
         // Step 4: Populate Feed object and return
 
@@ -179,9 +176,18 @@ public class NewsfeedImpl implements NewsfeedService{
 
     // pagination
     private List<Post> paginatePosts(List<Post> posts, FeedPagination pagination){
-        int start = (pagination.getCurrentPage() - 1) * pagination.getTotalPosts();
-        int end = Math.min(start + pagination.getTotalPosts(), posts.size());
-        if(start > posts.size()){
+        int currentPage;
+        if(pagination.getCurrentPage() < 1){
+            currentPage = 1;
+        }else{
+            currentPage = pagination.getCurrentPage();
+        }
+        int postsPerPage = Math.max(10, pagination.getTotalPosts()); //upper limit of 10 for displayed posts
+
+        int start = (currentPage - 1) * postsPerPage;
+        int end = Math.min(start + postsPerPage, posts.size()); //e.g. if there are less than 10 posts
+        
+        if(start >= posts.size()){
             return Collections.emptyList();
         }
         return posts.subList(start, end);
