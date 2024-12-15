@@ -11,11 +11,11 @@ type Props = {
 
 export function PasswordInput({ id, label, placeholder, value, onChange }: Props) {
   return (
-    <div className="form-group">
+    <div className={styles['formGroup']}>
       <label htmlFor={id}>{label}</label>
       <input
         type="password"
-        className={styles['form-control']}
+        className={styles['formControl']}
         id={id}
         placeholder={placeholder}
         value={value}
