@@ -1,0 +1,52 @@
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user-management-service-accounts
+          uri: ${USER_ROUTE_URI:http://localhost:8081}
+          predicates:
+            - Path=/accounts/**
+          filters:
+            # - PrefixPath:/api # in case there is a prefix before /accounts
+            - name: AddResponseHeader
+              args:
+                name: ISEgram-Powered-By
+                value: PP Microservices | Gruppe 2
+        - id: user-management-service-profiles
+          uri: ${USER_ROUTE_URI:http://localhost:8081}
+          predicates:
+            - Path=/profiles/**
+          filters:
+            - name: AddResponseHeader
+              args:
+                name: ISEgram-Powered-By
+                value: PP Microservices | Gruppe 2
+        - id: post-management-service-posts
+          uri: ${USER_ROUTE_URI:http://localhost:8082}
+          predicates:
+            - Path=/posts/**
+          filters:
+            - name: AddResponseHeader
+              args:
+                name: ISEgram-Powered-By
+                value: PP Microservices | Gruppe 2
+        - id: post-management-service-likes
+          uri: ${USER_ROUTE_URI:http://localhost:8082}
+          predicates:
+            - Path=/likes/**
+          filters:
+            - name: AddResponseHeader
+              args:
+                name: ISEgram-Powered-By
+                value: PP Microservices | Gruppe 2
+        - id: post-management-service-comments
+          uri: ${USER_ROUTE_URI:http://localhost:8082}
+          predicates:
+            - Path=/comments/**
+          filters:
+            - name: AddResponseHeader
+              args:
+                name: ISEgram-Powered-By
+                value: PP Microservices | Gruppe 2

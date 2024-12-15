@@ -28,8 +28,13 @@ public class PostController {
         this.postMapper = postMapper;
     }
 
+    @GetMapping(path = "/")
+    public String checkServiceStatus() {
+        return "Post Management Service is live!";
+    }
+
     @PostMapping(path = "/posts")
-    public PostDto createPost(@RequestBody PostDto post){
+    public PostDto createPost(@RequestBody PostDto post) {
         PostEntity postEntity = postMapper.mapFrom(post);
         PostEntity savedPostEntity = postService.save(postEntity);
         return postMapper.mapTo(savedPostEntity);
@@ -55,15 +60,16 @@ public class PostController {
     @GetMapping(path = "/posts/user/{user_id}")
     public ResponseEntity<List<PostDto>> getPostsByUser(@PathVariable("user_id") Long user_id) {
         List<PostEntity> userPosts = postService.findUserPosts(user_id);
-        if(userPosts.isEmpty()) {
+        if (userPosts.isEmpty()) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-        return new ResponseEntity<>(userPosts.stream().map(postMapper::mapTo).collect(Collectors.toList()), HttpStatus.OK);
+        return new ResponseEntity<>(userPosts.stream().map(postMapper::mapTo).collect(Collectors.toList()),
+                HttpStatus.OK);
     }
 
     @PutMapping(path = "/posts/{id}")
     public ResponseEntity<PostDto> updatePost(@PathVariable("id") Long id, @RequestBody PostDto postDto) {
-        if(!postService.isExist(id)) {
+        if (!postService.isExist(id)) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
 
@@ -81,6 +87,4 @@ public class PostController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-    }
-
-
+}
