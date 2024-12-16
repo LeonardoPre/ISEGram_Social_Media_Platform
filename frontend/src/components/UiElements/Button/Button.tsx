@@ -3,7 +3,7 @@ import styles from './Button.module.scss';
 import { MouseEventHandler } from 'react';
 
 type Props = {
-  children: string;
+  children: React.ReactNode;
   icon?: IconType;
   type?: 'button' | 'submit' | 'reset';
   onClick?: MouseEventHandler<HTMLButtonElement>;
