@@ -17,7 +17,7 @@ export function Feed() {
          * 1. Enhance reusable Button component.
          * 2. Update design of header.
          */}
-        <Button icon={FaPlus}> Create a new post</Button>
+        <Button icon={FaPlus}>Create a new post</Button>
         <SearchBar icon={IoIosSearch} />
       </header>
 

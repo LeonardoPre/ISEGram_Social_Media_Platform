@@ -5,12 +5,12 @@ import { MouseEventHandler } from 'react';
 type Props = {
   children: string;
   icon?: IconType;
-  type: 'button' | 'submit' | 'reset';
+  type?: 'button' | 'submit' | 'reset';
   onClick?: MouseEventHandler<HTMLButtonElement>;
   style?: React.CSSProperties;
 };
 
-export default function Button({ children, icon: Icon, type, onClick, style }: Props) {
+export default function Button({ children, icon: Icon, type = 'button', onClick, style }: Props) {
   return (
     <button className={styles.defaultButtonStyle} type={type} onClick={onClick} style={style}>
       <div className={styles.contentWrapper}>
