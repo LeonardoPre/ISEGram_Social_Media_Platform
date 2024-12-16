@@ -12,6 +12,10 @@ export function FeedPost({ data }: Props) {
 
   return (
     <article className={styles.post}>
+      {/*
+       * Build Post Header as separate component.
+       * Add three-button menu to update/ delete post.
+       */}
       <header className={styles.postHeader}>
         <div className={styles.imgWrapper}>
           <img className={styles.profileImage} src={profilePic} alt="Profile Pic" />
