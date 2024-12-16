@@ -18,7 +18,7 @@ const PrivateRoute = () => {
   useEffect(() => {
     const verifyToken = async () => {
       try {
-        const response = await fetch('http://172.17.0.2:5000/user/verify', {
+        const response = await fetch('http://localhost:8083/user/verify', {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
