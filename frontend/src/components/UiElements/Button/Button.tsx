@@ -10,7 +10,7 @@ type Props = {
   style?: React.CSSProperties;
 };
 
-export default function Button({ children, icon: Icon, type = 'button', onClick, style }: Props) {
+export function Button({ children, icon: Icon, type = 'button', onClick, style }: Props) {
   return (
     <button className={styles.defaultButtonStyle} type={type} onClick={onClick} style={style}>
       <div className={styles.contentWrapper}>

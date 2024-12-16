@@ -5,6 +5,6 @@ type Props = {
   icon: IconType;
 };
 
-export default function SearchBar({ icon: Icon }: Props) {
+export function SearchBar({ icon: Icon }: Props) {
   return <input className={styles.input} type="text" placeholder="Search"></input>;
 }
