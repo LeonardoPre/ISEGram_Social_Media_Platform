@@ -1,5 +1,5 @@
-import { Post } from '../../types/postService';
-import profilePic from '../../assets/profile-pic.png';
+import { Post } from '../../../types/postService';
+import profilePic from '../../../assets/profile-pic.png';
 import styles from './FeedPost.module.css';
 
 type Props = {
