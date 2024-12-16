@@ -36,7 +36,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   const loginAction = async (data: { email: string; password: string }): Promise<boolean> => {
     try {
       console.log(data);
-      const response = await fetch('http://172.17.0.2:5000/user/login', {
+      const response = await fetch('http://localhost:8083/user/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

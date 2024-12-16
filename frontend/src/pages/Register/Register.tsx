@@ -5,7 +5,7 @@ export const Register = () => {
   return (
     <>
       <h1 className={styles.heading}>ISEgram</h1>
-      <RegisterForm serviceUrl="http://172.17.0.2:5000" />;
+      <RegisterForm serviceUrl="http://localhost:8083" />;
     </>
   );
 };
