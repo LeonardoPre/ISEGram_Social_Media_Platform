@@ -55,9 +55,3 @@
   border-left: 2px solid var(--color-contrast-700);
   padding-left: 0.4rem;
 }
-
-.postFooter {
-  display: flex;
-  font-size: 0.8rem;
-  color: var(--color-text-500);
-}
