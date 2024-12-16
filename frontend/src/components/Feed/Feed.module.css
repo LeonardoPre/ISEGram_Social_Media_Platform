@@ -27,7 +27,7 @@
   margin: 1rem;
   gap: 1rem;
   overflow-y: auto;
-  padding-top: 0.3rem;
+  padding: 0.3rem;
 }
 
 .feedContent::-webkit-scrollbar {
