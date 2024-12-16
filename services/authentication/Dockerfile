@@ -6,7 +6,7 @@ COPY app /app/
 
 RUN pip install --no-cache-dir -r /app/requirements.txt
 
-EXPOSE 5000
+EXPOSE 8083
 
 ENV FLASK_APP=auth.py
 
