@@ -1,15 +1,15 @@
 import { FaPlus } from 'react-icons/fa';
 import { IoIosSearch } from 'react-icons/io';
-import SearchBar from '../SearchBar/SearchBar';
-import Button from '../Button/Button';
+import SearchBar from '../../SearchBar/SearchBar';
+import Button from '../../Button/Button';
 import { FeedPost } from '../FeedPost/FeedPost';
-import { Divider } from '../Divider/Divider';
+import { Divider } from '../../Divider/Divider';
 import styles from './Feed.module.css';
 
 // Dummy data
-import { dummyPosts } from '../../assets/dummyData';
+import { dummyPosts } from '../../../assets/dummyData';
 
-export default function Feed() {
+export function Feed() {
   return (
     <div className={styles.feed}>
       <header className={styles.feedHeader}>
