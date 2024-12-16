@@ -1,4 +1,5 @@
 import { Post } from '../../../types/postService';
+import { FeedPostFooter } from './FeedPostFooter/FeedPostFooter';
 import profilePic from '../../../assets/profile-pic.png';
 import styles from './FeedPost.module.css';
 
@@ -7,7 +8,7 @@ type Props = {
 };
 
 export function FeedPost({ data }: Props) {
-  const { body, createdAt } = data;
+  const { body, createdAt, likesCount } = data;
 
   return (
     <article className={styles.post}>
@@ -25,10 +26,7 @@ export function FeedPost({ data }: Props) {
         <p>{body}</p>
       </section>
 
-      <footer className={styles.postFooter}>
-        <p>Posted on {createdAt.toLocaleString()}</p>
-        {/* Add Actions -> Likes, Comments */}
-      </footer>
+      <FeedPostFooter createdAt={createdAt} likesCount={likesCount} />
     </article>
   );
 }
