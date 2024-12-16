@@ -19,9 +19,6 @@
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
 }
 
-html {
-}
-
 body {
   min-height: 100vh;
   background-color: var(--color-background-50);
