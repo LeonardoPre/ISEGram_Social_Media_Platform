@@ -1,0 +1,73 @@
+version: "3.8"
+services:
+  postgres-post-service:
+    image: postgres
+    container_name: post-service-db
+    restart: always
+    environment:
+      POSTGRES_DB: post_management
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_ROOT_PASSWORD: password
+    ports:
+      - 5433:5432
+    volumes:
+      - ./services/post-management/postgres/data:/var/lib/postgresql/data
+
+  post-service:
+    build:
+      context: ./services/post-management
+      dockerfile: Dockerfile
+    container_name: post-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://post-service-db:5432/post_management #jdbc:postgresql://localhost:5432/post_management
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: password
+    ports:
+      - "8082:8082"
+    depends_on:
+      - postgres-post-service
+    links:
+      - postgres-post-service:5432
+
+  authentication-service:
+      image: authentication-service
+      build:
+        context: ./services/authentication
+        dockerfile: Dockerfile
+      container_name: authentication-service
+      ports:
+        - "5000:5000"
+      volumes:
+        - ./services/authentication/app/credentials.db:/app/credentials.db
+      command: flask --debug run -h 0.0.0.0
+
+  postgres-user-service:
+    image: postgres
+    container_name: user-service-db
+    restart: always
+    environment:
+      POSTGRES_DB: user_management
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_ROOT_PASSWORD: password
+    ports:
+      - 5432:5432
+    volumes:
+      - ./services/user-management/postgres/data:/var/lib/postgresql/data
+
+  user-service:
+    build:
+      context: ./services/user-management
+      dockerfile: Dockerfile
+    container_name: user-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://user-service-db:5432/user_management #jdbc:postgresql://localhost:5432/post_management
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: password
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres-user-service
+    links:
+      - postgres-user-service:5432
