@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Divider } from '../Divider/Divider';
+import { Divider } from '../UiElements';
 import { ProfileCard } from '../ProfileCard/ProfileCard';
 import styles from './RightMenu.module.css';
 
