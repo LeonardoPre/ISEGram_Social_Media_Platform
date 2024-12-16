@@ -3,7 +3,7 @@ import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../InputCredentials/FormButton';
 import styles from './RegisterForm.module.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 type Props = {
   serviceUrl: string;
@@ -21,6 +21,7 @@ export default function RegisterForm({ serviceUrl }: Props) {
   const [tempPassword, setTempPassword] = useState('');
   const [tempConfirmPassword, setTempConfirmPassword] = useState('');
 
+  const navigate = useNavigate();
   const resource = serviceUrl + '/user/register';
 
   const handleTempEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -77,7 +78,7 @@ export default function RegisterForm({ serviceUrl }: Props) {
         })
         .then((data) => {
           console.log(data);
-          setSuccessMessage('Registration successful!');
+          navigate('/login');
         })
         .catch((error) => console.error('Error:', error))
         .finally(() => setSubmitClicked(false));

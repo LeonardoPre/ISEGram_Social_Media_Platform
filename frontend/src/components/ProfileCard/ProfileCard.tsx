@@ -8,7 +8,7 @@ const numFollowers = '100';
 const numFollowing = '200';
 const numPosts = '27';
 
-export default function ProfileCard() {
+export function ProfileCard() {
   return (
     <div className={styles.profileCard}>
       <div className={styles.imgWrapper}>

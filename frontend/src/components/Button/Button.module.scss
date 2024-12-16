@@ -1,0 +1,42 @@
+.defaultButtonStyle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  text-align: center;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  background-color: var(--color-contrast-700);
+  color: var(--color-text-300);
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+
+  &:active {
+    transform: scale(0.99);
+  }
+
+  &:hover {
+    background-color: var(--color-contrast-600);
+  }
+
+  .contentWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .icon {
+    display: flex;
+    align-items: center;
+    font-size: large;
+  }
+
+  .content {
+    margin: 0 0.5rem;
+  }
+}
