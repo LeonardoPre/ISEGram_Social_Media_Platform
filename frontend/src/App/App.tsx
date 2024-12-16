@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Profile, Homepage, PageNotFound, Login, Register, CheckAuth } from '../pages';
 import styles from './App.module.css';
 import AuthProvider from '../hooks/AuthProvider';
-import PrivateRoute from '../Routes/PrivateRoute';
+import PrivateRoute from '../routes/PrivateRoute';
 
 export default function App() {
   return (
