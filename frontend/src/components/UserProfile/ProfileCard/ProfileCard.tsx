@@ -1,4 +1,4 @@
-import profilePic from '../../assets/profile-pic.png';
+import profilePic from '../../../assets/profile-pic.png';
 import styles from './ProfileCard.module.css';
 
 const username = 'max_mustermann';
