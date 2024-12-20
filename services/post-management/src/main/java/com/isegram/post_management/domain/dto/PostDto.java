@@ -26,4 +26,5 @@ public class PostDto {
     private Integer likes_count;
 
     private Integer comments_count;
+
 }
