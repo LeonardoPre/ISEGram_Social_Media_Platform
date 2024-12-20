@@ -1,4 +1,6 @@
+//import 'bootstrap/dist/css/bootstrap.min.css';
 import React from 'react';
+import styles from './Input.module.css';
 
 type Props = {
   id: string;
@@ -10,11 +12,11 @@ type Props = {
 
 export function EmailInput({ id, label, placeholder, value, onChange }: Props) {
   return (
-    <div className="form-group">
+    <div className={styles['formGroup']}>
       <label htmlFor={id}>{label}</label>
       <input
         type="email"
-        className="form-control"
+        className={styles['formControl']}
         id={id}
         placeholder={placeholder}
         value={value}

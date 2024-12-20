@@ -21,6 +21,7 @@ app.config['CORS_HEADERS'] = 'Content-Type'
 CORS(app)
 
 db = CredentialsDB()
+jwt = JWTManager(app)
 
 @app.route('/user/login', methods=['POST'])
 def login():
@@ -42,7 +43,7 @@ def login():
         return jsonify({'error': 'Unauthorized'}), 401
     
     # Create a new access token
-    access_token = create_access_token(identity=email)
+    access_token = create_access_token(identity=email, expires_delta=datetime.timedelta(days=1))
     return jsonify(access_token=access_token)
     
 
