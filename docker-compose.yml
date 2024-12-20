@@ -31,16 +31,16 @@ services:
       - postgres-post-service:5432
 
   authentication-service:
-      image: authentication-service
-      build:
-        context: ./services/authentication
-        dockerfile: Dockerfile
-      container_name: authentication-service
-      ports:
-        - "5000:5000"
-      volumes:
-        - ./services/authentication/app/credentials.db:/app/credentials.db
-      command: flask --debug run -h 0.0.0.0
+    image: authentication-service
+    build:
+      context: ./services/authentication
+      dockerfile: Dockerfile
+    container_name: authentication-service
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./services/authentication/app/credentials.db:/app/credentials.db
+    command: flask --debug run -h 0.0.0.0
 
   postgres-user-service:
     image: postgres
@@ -71,3 +71,14 @@ services:
       - postgres-user-service
     links:
       - postgres-user-service:5432
+
+  frontend:
+    image: frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./services/frontend/volume:/var/lib/frontend/data
