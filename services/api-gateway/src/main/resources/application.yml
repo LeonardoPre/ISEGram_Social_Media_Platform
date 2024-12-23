@@ -5,17 +5,19 @@ spring:
     gateway:
       routes:
         - id: user-management-service-accounts
-          uri: ${USER_ROUTE_URI:http://localhost:8081}
+          # uri: ${USER_ROUTE_URI:http://localhost:8081} # Use when all services are running locally not in containers.
+          # uri: ${USER_ROUTE_URI:http://host.docker.internal:8081} # Use when the api gateway is running in a container but service are not.
+          uri: http://user-management-service:8081 # Use when all services are running in their containers and are all part of the same netwerk. (-- TO BE TESTED --)
           predicates:
             - Path=/accounts/**
           filters:
-            # - PrefixPath:/api # in case there is a prefix before /accounts
             - name: AddResponseHeader
               args:
                 name: ISEgram-Powered-By
                 value: PP Microservices | Gruppe 2
         - id: user-management-service-profiles
-          uri: ${USER_ROUTE_URI:http://localhost:8081}
+          # uri: ${USER_ROUTE_URI:http://localhost:8081}
+          uri: ${USER_ROUTE_URI:http://host.docker.internal:8081}
           predicates:
             - Path=/profiles/**
           filters:
@@ -24,7 +26,8 @@ spring:
                 name: ISEgram-Powered-By
                 value: PP Microservices | Gruppe 2
         - id: post-management-service-posts
-          uri: ${USER_ROUTE_URI:http://localhost:8082}
+          # uri: ${USER_ROUTE_URI:http://localhost:8082}
+          uri: ${USER_ROUTE_URI:http://host.docker.internal:8082}
           predicates:
             - Path=/posts/**
           filters:
@@ -33,7 +36,8 @@ spring:
                 name: ISEgram-Powered-By
                 value: PP Microservices | Gruppe 2
         - id: post-management-service-likes
-          uri: ${USER_ROUTE_URI:http://localhost:8082}
+          # uri: ${USER_ROUTE_URI:http://localhost:8082}
+          uri: ${USER_ROUTE_URI:http://host.docker.internal:8082}
           predicates:
             - Path=/likes/**
           filters:
@@ -42,7 +46,8 @@ spring:
                 name: ISEgram-Powered-By
                 value: PP Microservices | Gruppe 2
         - id: post-management-service-comments
-          uri: ${USER_ROUTE_URI:http://localhost:8082}
+          # uri: ${USER_ROUTE_URI:http://localhost:8082}
+          uri: ${USER_ROUTE_URI:http://host.docker.internal:8082}
           predicates:
             - Path=/comments/**
           filters:
