@@ -23,8 +23,8 @@ export function FeedPostFooter({ createdAt, likesCount }: Props) {
 
   return (
     <footer className={styles.postFooter}>
-      {/* Actions */}
-      <div className={styles.postActions}>
+      {/* Reactions */}
+      <div className={styles.postReactions}>
         <Button icon={isLiked ? FcLike : FcLikePlaceholder} onClick={handleLike}>
           {`${isLiked ? likesCount + 1 : likesCount} likes`}
         </Button>
