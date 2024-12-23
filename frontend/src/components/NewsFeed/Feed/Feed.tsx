@@ -1,15 +1,13 @@
 import { FaPlus } from 'react-icons/fa';
 import { IoIosSearch } from 'react-icons/io';
-import SearchBar from '../SearchBar/SearchBar';
-import Button from '../Button/Button';
+import { Button, SearchBar, Divider } from '../../UiElements';
 import { FeedPost } from '../FeedPost/FeedPost';
-import { Divider } from '../Divider/Divider';
 import styles from './Feed.module.css';
 
 // Dummy data
-import { dummyPosts } from '../../assets/dummyData';
+import { dummyPosts } from '../../../assets/dummyData';
 
-export default function Feed() {
+export function Feed() {
   return (
     <div className={styles.feed}>
       <header className={styles.feedHeader}>
@@ -17,7 +15,7 @@ export default function Feed() {
          * 1. Enhance reusable Button component.
          * 2. Update design of header.
          */}
-        <Button icon={FaPlus}> Create a new post</Button>
+        <Button icon={FaPlus}>Create a new post</Button>
         <SearchBar icon={IoIosSearch} />
       </header>
 

@@ -1,0 +1,18 @@
+.postFooter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--color-text-500);
+
+  .postReactions {
+    display: grid;
+    grid-template-columns: 20% auto;
+    gap: 1rem;
+  }
+
+  .timestamps {
+    align-self: end;
+  }
+}
