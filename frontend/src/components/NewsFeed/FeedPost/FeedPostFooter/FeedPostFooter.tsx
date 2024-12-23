@@ -3,6 +3,7 @@ import { FcLikePlaceholder } from 'react-icons/fc';
 import { FcLike } from 'react-icons/fc';
 import { Button } from '../../../UiElements';
 import styles from './FeedPostFooter.module.scss';
+import { CommentSection } from '../CommentSection/CommentSection';
 
 type Props = {
   createdAt: Date;
@@ -16,21 +17,22 @@ export function FeedPostFooter({ createdAt, likesCount }: Props) {
     setIsLiked((isLiked) => !isLiked);
   }
 
+  function handleComment(comment: string) {
+    console.log(comment);
+  }
+
   return (
     <footer className={styles.postFooter}>
       {/* Actions */}
       <div className={styles.postActions}>
-        <Button
-          icon={isLiked ? FcLike : FcLikePlaceholder}
-          //   style={{ backgroundColor: 'var(--color-contrast-50)' }}
-          onClick={handleLike}>
+        <Button icon={isLiked ? FcLike : FcLikePlaceholder} onClick={handleLike}>
           {`${isLiked ? likesCount + 1 : likesCount} likes`}
         </Button>
+        <CommentSection />
       </div>
 
       {/* Timestamps */}
       <p className={styles.timestamps}>Posted on {createdAt.toLocaleString()}</p>
-      {/* Add Actions -> Likes, Comments */}
     </footer>
   );
 }
