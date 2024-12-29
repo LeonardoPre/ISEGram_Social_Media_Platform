@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../InputCredentials/FormButton';
-import styles from './LoginForm.module.css';
-import { useAuth } from '../../hooks/AuthProvider';
+import styles from '../Form.module.css';
+import { useAuth } from '../../../hooks/AuthProvider';
 
-const LoginForm = () => {
+export const LoginForm = () => {
   const { loginAction } = useAuth();
   const [tempEmail, setTempEmail] = useState('');
   const [tempPassword, setTempPassword] = useState('');
@@ -70,5 +70,3 @@ const LoginForm = () => {
     </div>
   );
 };
-
-export default LoginForm;

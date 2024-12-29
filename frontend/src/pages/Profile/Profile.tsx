@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { BsBoxArrowInLeft } from 'react-icons/bs';
 import profilePic from '../../assets/profile-pic.png';
 import styles from './Profile.module.css';
-import { ProfileSettings } from '../../components/UserProfile';
+import { ProfileSettings } from '../../features/UserProfile';
 
 export function Profile() {
   return (
