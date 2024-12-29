@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../InputCredentials/FormButton';
-import styles from './RegisterForm.module.css';
+import styles from '../Form.module.css';
 import { Link, useNavigate } from 'react-router-dom';
 
 type Props = {
   serviceUrl: string;
 };
 
-export default function RegisterForm({ serviceUrl }: Props) {
+export function RegistrationForm({ serviceUrl }: Props) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');

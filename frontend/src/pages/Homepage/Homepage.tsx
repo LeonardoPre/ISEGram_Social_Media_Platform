@@ -1,7 +1,7 @@
 // TODO: refactor imports
 import LeftMenu from '../../components/LeftMenu/LeftMenu';
 import RightMenu from '../../components/RightMenu/RightMenu';
-import { Feed } from '../../components/NewsFeed';
+import { Feed } from '../../features/NewsFeed';
 import styles from './Homepage.module.css';
 
 export function Homepage() {
