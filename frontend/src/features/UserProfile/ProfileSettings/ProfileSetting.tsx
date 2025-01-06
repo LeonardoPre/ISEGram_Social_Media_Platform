@@ -1,5 +1,5 @@
 import { AiTwotoneEdit } from 'react-icons/ai';
-import { Button } from '../../../components/UiElements';
+import { Button } from '../../../ui';
 import styles from './ProfileSettings.module.scss';
 
 export function ProfileSettings() {

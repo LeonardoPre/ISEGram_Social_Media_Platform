@@ -1,6 +1,6 @@
 import { FaPlus } from 'react-icons/fa';
 import { IoIosSearch } from 'react-icons/io';
-import { Button, Divider, SearchBar } from '../../../components/UiElements';
+import { Button, Divider, SearchBar } from '../../../ui';
 import { FeedPost } from '../FeedPost/FeedPost';
 import styles from './Feed.module.css';
 
