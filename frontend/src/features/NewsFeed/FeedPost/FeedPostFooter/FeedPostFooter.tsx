@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FcLikePlaceholder } from 'react-icons/fc';
 import { FcLike } from 'react-icons/fc';
-import { Button } from '../../../UiElements';
+import { Button } from '../../../../ui';
 import styles from './FeedPostFooter.module.scss';
 import { CommentSection } from '../CommentSection/CommentSection';
 

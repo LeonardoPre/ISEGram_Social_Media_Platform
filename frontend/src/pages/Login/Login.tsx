@@ -1,4 +1,4 @@
-import LoginForm from '../../components/UserForm/LoginForm';
+import { LoginForm } from '../../features/Authentication';
 import styles from './Login.module.css';
 
 export const Login = () => {
