@@ -4,6 +4,15 @@ import styles from './App.module.css';
 import AuthProvider from '../hooks/AuthProvider';
 import PrivateRoute from '../routes/PrivateRoute';
 
+// 1. Add REDUX approach for frontend state.
+//
+// - npm i redux
+// - npm i react-redux (Wrap App inside <Provider store={store}></Provider>)
+// - npm i redux-thunk (For API calls with middleware)
+// - npm i redux-devtools-extension
+//
+// Use "useDispatch" and "useSelector" hooks.
+
 export default function App() {
   return (
     <div className={styles.app}>
