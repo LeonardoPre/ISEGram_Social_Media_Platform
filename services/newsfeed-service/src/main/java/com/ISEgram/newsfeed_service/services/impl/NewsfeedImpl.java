@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.nio.file.attribute.UserDefinedFileAttributeView;
+import java.time.OffsetDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -213,5 +214,15 @@ public class NewsfeedImpl implements NewsfeedService{
             log.error("Error fetching posts from URL={}", url, e);
             return Collections.emptyList();
         }
-    } 
+    }
+    
+    @Override
+    public List<Post> refreshFeed(Long userId, Preferences preferences){
+        List<Post> allPosts = getAllPosts();
+        
+        applyPreferences(allPosts, preferences);
+        return allPosts;
+        }
+        
+
 }

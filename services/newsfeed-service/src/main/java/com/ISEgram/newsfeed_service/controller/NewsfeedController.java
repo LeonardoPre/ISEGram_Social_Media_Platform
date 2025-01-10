@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import org.openapitools.model.Feed;
 import org.openapitools.model.FeedPagination;
+import org.openapitools.model.Post;
 import org.openapitools.model.Preferences;
 
 import java.util.List;
@@ -38,7 +39,7 @@ public class NewsfeedController{
         
         {
 
-            // validation
+        // validation
         if (userId == null || userId <= 0){
             throw new IllegalArgumentException("Illegal UserId");
         }
@@ -62,5 +63,20 @@ public class NewsfeedController{
         pagination.setCurrentPage(page);
         pagination.setTotalPosts(size);  
         return newsfeedService.getNewsfeed(userId, preferences, pagination);
+    }
+
+    @GetMapping("/refresh")
+    public ResponseEntity<List<Post>> refreshFeed(@RequestParam Long userId,
+            @RequestParam(defaultValue = "chronological") String sort  //sorted chronologically as default
+    ){
+        if(userId < 1 || userId == null){
+            throw new IllegalArgumentException("userId not valid");
+        }
+
+        Preferences preferences = new Preferences();
+        preferences.setSort(Preferences.SortEnum.fromValue(sort));
+
+        List<Post> newFeed = newsfeedService.refreshFeed(userId, preferences);
+        return ResponseEntity.ok(newFeed);
     }
 }
