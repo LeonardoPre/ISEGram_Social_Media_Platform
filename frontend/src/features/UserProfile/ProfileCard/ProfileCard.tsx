@@ -1,18 +1,20 @@
-import profilePic from '../../../assets/profile-pic.png';
-import styles from './ProfileCard.module.css';
+import { User } from '../../../types/userService';
+import styles from './ProfileCard.module.scss';
 
-const username = 'max_mustermann';
-const firstName = 'Max';
-const lastName = 'Mustermann';
-const numFollowers = '100';
-const numFollowing = '200';
-const numPosts = '27';
+type Props = {
+  loggedUser: User;
+};
 
-export function ProfileCard() {
+export function ProfileCard({ loggedUser }: Props) {
+  const {
+    account: { username },
+    profile: { firstName, lastName, followingCount, followersCount, postsCount, avatarUrl },
+  } = loggedUser;
+
   return (
     <div className={styles.profileCard}>
       <div className={styles.imgWrapper}>
-        <img className={styles.profileImage} src={profilePic} alt="Profile Pic" />
+        <img className={styles.profileImage} src={avatarUrl} alt="Profile Pic" />
       </div>
 
       <div className={styles.infoWrapper}>
@@ -26,15 +28,15 @@ export function ProfileCard() {
         <div className={styles.details}>
           <dl>
             <div className={styles.detailItem}>
-              <dd>{numFollowers}</dd>
+              <dd>{followersCount}</dd>
               <dt>Followers</dt>
             </div>
             <div className={styles.detailItem}>
-              <dd>{numFollowing}</dd>
+              <dd>{followingCount}</dd>
               <dt>Following</dt>
             </div>
             <div className={styles.detailItem}>
-              <dd>{numPosts}</dd>
+              <dd>{postsCount}</dd>
               <dt>Posts</dt>
             </div>
           </dl>
