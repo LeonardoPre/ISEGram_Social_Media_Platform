@@ -1,13 +1,16 @@
 import { NavLink } from 'react-router-dom';
 import { Divider } from '..';
-import { ProfileCard } from '../../features/UserProfile';
 import styles from './RightMenu.module.css';
 
-export default function RightMenu() {
+type Props = {
+  children: React.ReactNode;
+};
+
+export default function RightMenu({ children }: Props) {
   return (
     <div className={styles.rightMenu}>
       <NavLink className={styles.navLink} to="/profile">
-        <ProfileCard />
+        {children}
       </NavLink>
       <Divider />
     </div>
