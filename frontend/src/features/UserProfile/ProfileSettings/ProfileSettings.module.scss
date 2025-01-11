@@ -1,4 +1,6 @@
 .profileSettings {
+  display: flex;
+  flex-direction: column;
   padding: 1rem;
   border-radius: 10px;
   background-color: var(--color-background-100);
@@ -26,6 +28,7 @@
     grid-template-rows: repeat(4, auto);
     gap: 1rem;
     margin-top: 3rem;
+    margin-bottom: 2rem;
 
     .detail {
       display: flex;
@@ -33,6 +36,7 @@
 
       label {
         font-weight: 500;
+        font-style: italic;
       }
 
       input {
@@ -41,18 +45,38 @@
         color: inherit;
         padding: 0.6rem;
         margin-top: 0.6rem;
+        border: 1px solid var(--color-contrast-300);
         border-radius: 0.3rem;
-        box-shadow:
-          0px 0px 0px 1px rgba(0, 0, 0, 0.05),
-          inset 0px 0px 0px 1px rgba(209, 213, 219, 1);
+        transition:
+          transform 0.5s,
+          border 0.3s;
+
+        &::placeholder {
+          color: var(--color-text-900);
+        }
+
+        &:focus {
+          transform: translateY(-1px);
+        }
+
+        &:disabled {
+          cursor: not-allowed;
+          border: 1px solid var(--color-text-300);
+
+          &::placeholder {
+            color: var(--color-text-700);
+          }
+        }
       }
     }
+  }
 
-    button {
-      align-self: end;
-      justify-self: center;
-      width: fit-content;
-      height: fit-content;
+  .formActions {
+    display: flex;
+    flex-direction: row-reverse;
+
+    &.editing {
+      gap: 1rem;
     }
   }
 }
