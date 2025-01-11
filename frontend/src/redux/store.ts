@@ -1,1 +1,8 @@
-// NewsFeed state + UserProfile state are GLOBAL REMOTE STATE.
+import { configureStore } from '@reduxjs/toolkit';
+import userReducer from './slices/userSlice';
+
+const store = configureStore({
+  reducer: { user: userReducer },
+});
+
+export default store;
