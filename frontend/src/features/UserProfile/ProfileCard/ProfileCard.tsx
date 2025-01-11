@@ -1,3 +1,4 @@
+import { BiLock } from 'react-icons/bi';
 import { User } from '../../../types/userService';
 import styles from './ProfileCard.module.scss';
 
@@ -8,11 +9,24 @@ type Props = {
 export function ProfileCard({ loggedUser }: Props) {
   const {
     account: { username },
-    profile: { firstName, lastName, followingCount, followersCount, postsCount, avatarUrl },
+    profile: {
+      firstName,
+      lastName,
+      followingCount,
+      followersCount,
+      postsCount,
+      avatarUrl,
+      privacyStatus,
+    },
   } = loggedUser;
 
   return (
     <div className={styles.profileCard}>
+      <div className={styles.statusBadge}>
+        {/* <BiLock /> */}
+        {privacyStatus}
+      </div>
+
       <div className={styles.imgWrapper}>
         <img className={styles.profileImage} src={avatarUrl} alt="Profile Pic" />
       </div>

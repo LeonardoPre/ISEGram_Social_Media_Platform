@@ -5,9 +5,22 @@
   align-items: center;
   gap: 0.7rem;
   padding: 0.5rem;
+  position: relative;
 
   &:hover {
     background-color: var(--color-background-200);
+  }
+
+  .statusBadge {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    background-color: var(--color-contrast-700);
+    color: var(--color-background-100);
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: bold;
   }
 
   .imgWrapper {
