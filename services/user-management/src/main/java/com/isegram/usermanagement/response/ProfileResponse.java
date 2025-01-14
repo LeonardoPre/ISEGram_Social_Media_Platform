@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 public class ProfileResponse {
 
-    private int profileId;
+    private int id;
 
     private int accountId;
 
@@ -32,8 +32,8 @@ public class ProfileResponse {
 
     private LocalDateTime updatedAt;
 
-    public int getProfileId() {
-        return profileId;
+    public int getId() {
+        return id;
     }
 
     public int getAccountId() {
@@ -88,8 +88,8 @@ public class ProfileResponse {
         return updatedAt;
     }
 
-    public void setProfileId(int profileId) {
-        this.profileId = profileId;
+    public void setId(int id) {
+        this.id = id;
     }
 
     public void setAccountId(int accountId) {

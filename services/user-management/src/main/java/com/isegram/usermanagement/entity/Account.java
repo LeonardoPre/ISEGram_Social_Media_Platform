@@ -45,6 +45,10 @@ public class Account {
         return id;
     }
 
+    public Profile getProfile() {
+        return profile;
+    }
+
     public String getUsername() {
         return username;
     }
@@ -67,6 +71,10 @@ public class Account {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public void setProfile(Profile profile) {
+        this.profile = profile;
     }
 
     public void setUsername(String username) {

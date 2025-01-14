@@ -35,7 +35,15 @@ public class AccountService {
 
         // Map each Account entity to an AccountResponse
         return accounts.stream()
-                .map(account -> modelMapper.map(account, AccountResponse.class))
+                .map(account -> {
+                    AccountResponse accountResponse = modelMapper.map(account, AccountResponse.class);
+
+                    if (account.getProfile() != null) {
+                        accountResponse.setProfileId(account.getProfile().getProfileId());
+                    }
+
+                    return accountResponse;
+                })
                 .collect(Collectors.toList());
 
     }
@@ -47,7 +55,14 @@ public class AccountService {
 
         // Map entity data to response
         Optional<AccountResponse> accountResponse = account.map(acc -> {
-            return modelMapper.map(acc, AccountResponse.class);
+
+            AccountResponse intermediaryAccountResponse = modelMapper.map(acc, AccountResponse.class);
+
+            if (acc.getProfile() != null) {
+                intermediaryAccountResponse.setProfileId(acc.getProfile().getProfileId());
+            }
+
+            return intermediaryAccountResponse;
         });
 
         return accountResponse;
