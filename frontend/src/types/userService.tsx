@@ -28,5 +28,4 @@ export type Profile = {
   privacyStatus: string;
   createdAt: string;
   updatedAt: string;
-  isEditing: boolean;
 };
