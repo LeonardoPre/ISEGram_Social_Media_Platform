@@ -8,7 +8,7 @@ import AuthProvider from '../hooks/AuthProvider';
 import PrivateRoute from '../routes/PrivateRoute';
 
 // Simulate user after auth.
-const profileId = 5;
+const accountId = 15;
 
 export default function App() {
   const dispatch = useDispatch();
@@ -18,7 +18,7 @@ export default function App() {
   const user = useSelector((store) => store.user);
 
   useEffect(() => {
-    dispatch(loadUser(profileId));
+    dispatch(loadUser(accountId));
   }, []);
 
   return (
