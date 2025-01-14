@@ -193,7 +193,37 @@ public class ProfileService {
         if (updateRequest.getPrivacyStatus() != null)
             profile.setPrivacyStatus(updateRequest.getPrivacyStatus());
 
-        return modelMapper.map(profileRepository.save(profile), ProfileResponse.class);
+        Profile savedProfile = profileRepository.save(profile);
+
+        ProfileResponse profileResponse = new ProfileResponse();
+
+        profileResponse.setId(savedProfile.getProfileId());
+        profileResponse.setAccountId(savedProfile.getAccount().getId());
+        profileResponse.setFirstName(savedProfile.getFirstName());
+        profileResponse.setLastName(savedProfile.getLastName());
+        profileResponse.setBio(savedProfile.getBio());
+        profileResponse.setAvatarUrl(savedProfile.getAvatarUrl());
+        profileResponse.setWebsite(savedProfile.getWebsite());
+        profileResponse.setLocation(savedProfile.getLocation());
+        profileResponse.setFollowersCount(savedProfile.getFollowersCount());
+        profileResponse.setFollowingCount(savedProfile.getFollowingCount());
+        profileResponse.setPostsCount(savedProfile.getPostsCount());
+        profileResponse.setPrivacyStatus(savedProfile.getPrivacyStatus());
+        profileResponse.setCreatedAt(savedProfile.getCreatedAt());
+        profileResponse.setUpdatedAt(savedProfile.getUpdatedAt());
+
+        List<Integer> followingIds = savedProfile.getFollowing().stream()
+                .map(Profile::getProfileId)
+                .collect(Collectors.toList());
+
+        List<Integer> followersIds = savedProfile.getFollowers().stream()
+                .map(Profile::getProfileId)
+                .collect(Collectors.toList());
+
+        profileResponse.setFollowing(followingIds);
+        profileResponse.setFollowers(followersIds);
+
+        return profileResponse;
     }
 
     public void deleteProfileById(int id) {
