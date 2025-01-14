@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.isegram.usermanagement.request.CreateProfileRequest;
+import com.isegram.usermanagement.request.FollowRequest;
 import com.isegram.usermanagement.request.UpdateProfileRequest;
 import com.isegram.usermanagement.response.ProfileResponse;
 import com.isegram.usermanagement.service.ProfileService;
@@ -60,9 +61,26 @@ public class ProfileController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdProfile);
     }
 
-    // Update a profile by ID
+    @PostMapping("/{id}/follow")
+    ResponseEntity<String> followProfile(@PathVariable("id") int id,
+            @RequestBody FollowRequest followRequest) {
 
-    // -- ADD FOLLOWER LOGIC --
+        int targetProfileId = followRequest.getTargetProfileId();
+
+        try {
+            profileService.followProfile(id, targetProfileId);
+            return ResponseEntity.status(HttpStatus.OK).body("Profile followed!");
+        } catch (Error e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+
+    }
+
+    // -- ADD UNFOLLOW LOGIC --
+
+    // Update a profile by ID
 
     @PutMapping("/profiles/{id}")
     public ResponseEntity<ProfileResponse> updateProfileById(
