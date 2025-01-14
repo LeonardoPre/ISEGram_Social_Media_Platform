@@ -9,6 +9,7 @@ type userState = {
 
 // Initialize the state.
 
+// TODO: Better way to inizialize state?
 const initialState: userState = {
   account: {
     accountId: 0,
@@ -33,7 +34,6 @@ const initialState: userState = {
     privacyStatus: '',
     createdAt: '',
     updatedAt: '',
-    isEditing: false,
   },
 };
 
@@ -43,7 +43,7 @@ const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    loadInitialUserData(state, action) {
+    setInitialUserData(state, action) {
       // Account
       state.account.accountId = action.payload.account.id;
       state.account.username = action.payload.account.username;
@@ -68,11 +68,6 @@ const userSlice = createSlice({
       state.profile.updatedAt = action.payload.profile.updatedAt;
     },
 
-    editingProfileSettings(state, action) {
-      state.profile.isEditing = action.payload;
-    },
-
-    // Add missing properties ...
     // updateUser: {
     //   prepare(firstName, lastName, username) {
     //     return {
@@ -95,25 +90,24 @@ const userSlice = createSlice({
 
 // Customer action creators:
 
-export function loadUser(profileId: number) {
+export function loadUser(accountId: number) {
   return async function (dispatch: Dispatch<UnknownAction>) {
     // API call.
-    // TODO: Refactor API call sequence: 1. Call account infos 2. Use profileId to call profile infos.
 
-    const responseProfile = await fetch(`http://localhost:8081/profiles/${profileId}`); // TODO: Better organize API URLs.
-    const dataProfile = await responseProfile.json();
-
-    const responseAccount = await fetch(`http://localhost:8081/accounts/${dataProfile.accountId}`); // TODO: Better organize API URLs.
+    const responseAccount = await fetch(`http://localhost:8081/accounts/${accountId}`); // TODO: Better organize API URLs.
     const dataAccount = await responseAccount.json();
+
+    const responseProfile = await fetch(`http://localhost:8081/profiles/${dataAccount.profileId}`); // TODO: Better organize API URLs.
+    const dataProfile = await responseProfile.json();
 
     const data = { account: dataAccount, profile: dataProfile };
 
     // Return the action.
 
-    dispatch({ type: 'user/loadInitialUserData', payload: data });
+    dispatch({ type: 'user/setInitialUserData', payload: data });
   };
 }
 
-export const { editingProfileSettings } = userSlice.actions;
+// export const {  } = userSlice.actions;
 
 export default userSlice.reducer;
