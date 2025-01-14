@@ -29,7 +29,7 @@ public class ProfileController {
     @Autowired
     private ProfileService profileService;
 
-    // Get all profiles
+    // Get all profiles.
 
     @GetMapping("/profiles")
     public ResponseEntity<List<ProfileResponse>> getProfiles() {
@@ -39,7 +39,7 @@ public class ProfileController {
         return ResponseEntity.status(HttpStatus.OK).body(profileResponse);
     }
 
-    // Get a single profile by ID
+    // Get a single profile by its ID.
 
     @GetMapping("/profiles/{id}")
     public ResponseEntity<ProfileResponse> getAccountById(@PathVariable("id") int id) {
@@ -51,7 +51,7 @@ public class ProfileController {
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.OK).build());
     }
 
-    // Create a profile
+    // Create a profile.
 
     @PostMapping("/profiles")
     public ResponseEntity<ProfileResponse> createProfile(@Valid @RequestBody CreateProfileRequest createRequest) {
@@ -60,6 +60,8 @@ public class ProfileController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(createdProfile);
     }
+
+    // Follow a profile.
 
     @PostMapping("/{id}/follow")
     ResponseEntity<String> followProfile(@PathVariable("id") int id,
@@ -80,7 +82,7 @@ public class ProfileController {
 
     // -- ADD UNFOLLOW LOGIC --
 
-    // Update a profile by ID
+    // Update a profile by its ID.
 
     @PutMapping("/profiles/{id}")
     public ResponseEntity<ProfileResponse> updateProfileById(
@@ -92,7 +94,7 @@ public class ProfileController {
         return ResponseEntity.status(HttpStatus.CREATED).body(updatedProfile);
     }
 
-    // Delete a single profile by ID
+    // Delete a single profile by its ID.
 
     @DeleteMapping("/profiles/{id}")
     public ResponseEntity<String> deleteProfileById(@PathVariable("id") int id) {
