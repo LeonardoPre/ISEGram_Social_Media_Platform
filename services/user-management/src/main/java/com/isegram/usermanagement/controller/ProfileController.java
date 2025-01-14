@@ -43,7 +43,7 @@ public class ProfileController {
     @GetMapping("/profiles/{id}")
     public ResponseEntity<ProfileResponse> getAccountById(@PathVariable("id") int id) {
 
-        Optional<ProfileResponse> profileResponse = profileService.getProfileByid(id);
+        Optional<ProfileResponse> profileResponse = profileService.getProfileById(id);
 
         return profileResponse
                 .map(response -> ResponseEntity.status(HttpStatus.OK).body(response))
