@@ -1,6 +1,12 @@
 import { createSlice, UnknownAction } from '@reduxjs/toolkit';
-import { Account, Profile } from '../../types/userService';
 import { Dispatch } from 'react';
+import { Account, Profile, User } from '../../types/userService';
+import {
+  getAccountById,
+  getProfileById,
+  updateAccountById,
+  updateProfileById,
+} from '../../services/apiUserManagement';
 
 type userState = {
   account: Account;
@@ -9,31 +15,31 @@ type userState = {
 
 // Initialize the state.
 
-// TODO: Better way to inizialize state?
 const initialState: userState = {
   account: {
     accountId: 0,
+    profileId: 0,
     username: '[username]',
-    email: '',
-    createdAt: '',
-    updatedAt: '',
-    role: '',
+    email: '[email]',
+    createdAt: '[createdAt]',
+    updatedAt: '[updatedAt]',
+    role: '[role]',
   },
 
   profile: {
     profileId: 0,
     firstName: '[firstName]',
     lastName: '[lastName]',
-    bio: '',
-    avatarUrl: '',
-    website: '',
-    location: '',
+    bio: '[bio]',
+    avatarUrl: '[avatarUrl]',
+    website: '[website]',
+    location: '[location]',
     followersCount: 0,
     followingCount: 0,
     postsCount: 0,
-    privacyStatus: '',
-    createdAt: '',
-    updatedAt: '',
+    privacyStatus: '[privacyStatus]',
+    createdAt: '[createdAt]',
+    updatedAt: '[updatedAt]',
   },
 };
 
@@ -43,17 +49,18 @@ const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    setInitialUserData(state, action) {
-      // Account
+    loadUser(state, action) {
+      // Account infos:
       state.account.accountId = action.payload.account.id;
+      state.account.profileId = action.payload.account.profileId;
       state.account.username = action.payload.account.username;
       state.account.email = action.payload.account.email;
       state.account.createdAt = action.payload.account.createdAt;
       state.account.updatedAt = action.payload.account.updatedAt;
       state.account.role = action.payload.account.role;
 
-      // Profile
-      state.profile.profileId = action.payload.profile.profileId;
+      // Profile infos:
+      state.profile.profileId = action.payload.profile.id;
       state.profile.firstName = action.payload.profile.firstName;
       state.profile.lastName = action.payload.profile.lastName;
       state.profile.bio = action.payload.profile.bio;
@@ -68,43 +75,60 @@ const userSlice = createSlice({
       state.profile.updatedAt = action.payload.profile.updatedAt;
     },
 
-    // updateUser: {
-    //   prepare(firstName, lastName, username) {
-    //     return {
-    //       payload: {
-    //         firstName,
-    //         lastName,
-    //         username,
-    //       },
-    //     };
-    //   },
+    updateUser(state, action) {
+      // Account infos:
+      state.account.username = action.payload.account.username;
+      state.account.email = action.payload.account.email;
+      state.account.createdAt = action.payload.account.createdAt;
+      state.account.updatedAt = action.payload.account.updatedAt;
+      state.account.role = action.payload.account.role;
 
-    //   reducer(state, action) {
-    //     state.profile.firstName = action.payload.firstName;
-    //     state.profile.lastName = action.payload.lastName;
-    //     state.username = action.payload.username;
-    //   },
-    // },
+      // Profile infos:
+      state.profile.firstName = action.payload.profile.firstName;
+      state.profile.lastName = action.payload.profile.lastName;
+      state.profile.bio = action.payload.profile.bio;
+      state.profile.avatarUrl = action.payload.profile.avatarUrl;
+      state.profile.website = action.payload.profile.website;
+      state.profile.location = action.payload.profile.location;
+      state.profile.followersCount = action.payload.profile.followersCount;
+      state.profile.followingCount = action.payload.profile.followingCount;
+      state.profile.postsCount = action.payload.profile.postsCount;
+      state.profile.privacyStatus = action.payload.profile.privacyStatus;
+      state.profile.createdAt = action.payload.profile.createdAt;
+      state.profile.updatedAt = action.payload.profile.updatedAt;
+    },
   },
 });
 
-// Customer action creators:
+// Customer async action creators:
 
 export function loadUser(accountId: number) {
   return async function (dispatch: Dispatch<UnknownAction>) {
     // API call.
 
-    const responseAccount = await fetch(`http://localhost:8081/accounts/${accountId}`); // TODO: Better organize API URLs.
-    const dataAccount = await responseAccount.json();
+    const accoutData = await getAccountById(accountId);
 
-    const responseProfile = await fetch(`http://localhost:8081/profiles/${dataAccount.profileId}`); // TODO: Better organize API URLs.
-    const dataProfile = await responseProfile.json();
+    const profileData = await getProfileById(accoutData.profileId);
 
-    const data = { account: dataAccount, profile: dataProfile };
+    const userData: User = { account: accoutData, profile: profileData };
 
     // Return the action.
 
-    dispatch({ type: 'user/setInitialUserData', payload: data });
+    dispatch({ type: 'user/loadUser', payload: userData });
+  };
+}
+
+export function updateUser(updatedUser: User) {
+  const { account, profile } = updatedUser;
+
+  return async function (dispatch: Dispatch<UnknownAction>) {
+    const updatedAccount = await updateAccountById(account, account.accountId);
+
+    const updatedProfile = await updateProfileById(profile, profile.profileId);
+
+    const updatedUser: User = { account: updatedAccount, profile: updatedProfile };
+
+    dispatch({ type: 'user/updateUser', payload: updatedUser });
   };
 }
 
