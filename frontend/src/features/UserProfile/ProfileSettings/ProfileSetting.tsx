@@ -16,7 +16,7 @@ export function ProfileSettings({ loggedUser }: Props) {
 
   useEffect(() => {
     setUser(loggedUser);
-  }, [loggedUser]);
+  }, [loggedUser, isEditing]);
 
   function handleEdit() {
     setItEditing((isEditing) => !isEditing);
