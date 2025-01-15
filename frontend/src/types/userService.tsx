@@ -7,6 +7,7 @@ export type User = {
 
 export type Account = {
   accountId: number;
+  profileId: number;
   username: string;
   email: string;
   createdAt: string;
