@@ -6,6 +6,7 @@ import { Profile, Homepage, PageNotFound, Login, Register, CheckAuth } from '../
 import styles from './App.module.css';
 import AuthProvider from '../hooks/AuthProvider';
 import PrivateRoute from '../routes/PrivateRoute';
+import { User } from '../types/userService';
 
 // Simulate user after auth.
 const accountId = 15;
@@ -15,11 +16,11 @@ export default function App() {
 
   // TODO: Fix type warnings.
 
-  const user = useSelector((store) => store.user);
+  const user: User = useSelector((store) => store.user);
 
   useEffect(() => {
     dispatch(loadUser(accountId));
-  }, []);
+  }, [user]);
 
   return (
     <div className={styles.app}>
