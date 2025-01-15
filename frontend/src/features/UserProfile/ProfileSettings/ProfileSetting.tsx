@@ -5,12 +5,16 @@ import { Button } from '../../../ui';
 import { User } from '../../../types/userService';
 import styles from './ProfileSettings.module.scss';
 import { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { updateUser } from '../../../redux/slices/userSlice';
 
 type Props = {
   loggedUser: User;
 };
 
 export function ProfileSettings({ loggedUser }: Props) {
+  const dispatch = useDispatch();
+
   const [user, setUser] = useState({ ...loggedUser });
   const [isEditing, setItEditing] = useState(false);
 
@@ -37,11 +41,13 @@ export function ProfileSettings({ loggedUser }: Props) {
     }));
   }
 
-  // TODO: Dispatch action to send the data to the server.
+  // TODO: Fix type warnings.
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    console.log(user);
-    setItEditing((isEditing) => !isEditing);
+
+    dispatch(updateUser(user));
+
+    setItEditing(false);
   }
 
   return (
@@ -115,7 +121,8 @@ export function ProfileSettings({ loggedUser }: Props) {
           />
         </div>
 
-        {/* TODO: Add privacy settings */}
+        {/* TODO: Add privacy settings. */}
+        {/* TODO: Add createdAt and updatedAt. */}
       </form>
 
       <div className={`${styles.formActions} ${isEditing ? styles.editing : ''}`}>
