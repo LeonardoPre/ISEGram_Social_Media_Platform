@@ -1,0 +1,74 @@
+import { Account, Profile } from '../types/userService';
+
+const API_BASE_URL_ACCOUNTS = 'http://localhost:8081/accounts';
+const API_BASE_URL_PROFILES = 'http://localhost:8081/profiles';
+
+// Accounts
+
+export async function getAccountById(accountId: number): Promise<Account> {
+  try {
+    const response = await fetch(`${API_BASE_URL_ACCOUNTS}/${accountId}`);
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error('Error during the GET request:', error);
+    throw error;
+  }
+}
+
+export async function updateAccountById(
+  updatedAccount: Account,
+  accountId: number
+): Promise<Account> {
+  try {
+    const response = await fetch(`${API_BASE_URL_ACCOUNTS}/${accountId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatedAccount),
+    });
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error('Error during the PUT request:', error);
+    throw error;
+  }
+}
+
+// Profiles
+
+export async function getProfileById(profileId: number): Promise<Profile> {
+  try {
+    const response = await fetch(`${API_BASE_URL_PROFILES}/${profileId}`);
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error('Error during the GET request:', error);
+    throw error;
+  }
+}
+
+export async function updateProfileById(
+  updatedProfile: Profile,
+  profileId: number
+): Promise<Profile> {
+  try {
+    const response = await fetch(`${API_BASE_URL_PROFILES}/${profileId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatedProfile),
+    });
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error('Error during the PUT request:', error);
+    throw error;
+  }
+}
