@@ -1,6 +1,5 @@
 import { User } from '../../types/userService';
-import { ProfileSettings } from '../../features/UserProfile';
-import { ProfileHeader } from '../../features/UserProfile/ProfileHeader/ProfileHeader';
+import { ProfileSettings, ProfileHeader } from '../../features/UserProfile';
 import styles from './Profile.module.scss';
 
 type Props = {
