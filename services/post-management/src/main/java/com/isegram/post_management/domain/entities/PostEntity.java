@@ -2,6 +2,8 @@ package com.isegram.post_management.domain.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @Data
 @AllArgsConstructor
@@ -19,8 +21,10 @@ public class PostEntity {
 
     private String body;
 
+    @CreationTimestamp
     private String created_at;
 
+    @UpdateTimestamp
     private String updated_at;
 
     private String shared_with;
