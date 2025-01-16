@@ -1,0 +1,13 @@
+.profilePage {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+
+  .profile {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    height: 100%;
+    margin: 5rem 20rem;
+  }
+}
