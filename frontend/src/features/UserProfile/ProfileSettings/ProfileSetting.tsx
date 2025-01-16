@@ -5,7 +5,7 @@ import { Button } from '../../../ui';
 import { User } from '../../../types/userService';
 import styles from './ProfileSettings.module.scss';
 import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useAppDispatch } from '../../../redux/store';
 import { updateUser } from '../../../redux/slices/userSlice';
 
 type Props = {
@@ -13,7 +13,7 @@ type Props = {
 };
 
 export function ProfileSettings({ loggedUser }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const [user, setUser] = useState({ ...loggedUser });
   const [isEditing, setItEditing] = useState(false);
@@ -41,7 +41,6 @@ export function ProfileSettings({ loggedUser }: Props) {
     }));
   }
 
-  // TODO: Fix type warnings.
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
