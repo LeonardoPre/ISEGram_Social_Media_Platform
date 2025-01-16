@@ -20,6 +20,7 @@
   }
 
   .profileContent {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -55,6 +56,23 @@
         color: var(--color-text-500);
         font-style: italic;
         font-size: 0.8rem;
+      }
+    }
+
+    .metadataWrapper {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+
+      p {
+        color: var(--color-text-500);
+        font-style: italic;
+        font-size: 0.7rem;
+        font-weight: 500;
+
+        span {
+          font-weight: 300;
+        }
       }
     }
   }

@@ -10,8 +10,11 @@ type Props = {
 export function ProfileHeader({ loggedUser }: Props) {
   const {
     account: { username },
-    profile: { firstName, lastName, avatarUrl },
+    profile: { firstName, lastName, avatarUrl, createdAt: isoCreatedAt, updatedAt: isoUpdtedAt },
   } = loggedUser;
+
+  const createdAt = new Date(isoCreatedAt);
+  const updatedAt = new Date(isoUpdtedAt);
 
   return (
     <header className={styles.profileHeader}>
@@ -28,6 +31,14 @@ export function ProfileHeader({ loggedUser }: Props) {
             {firstName} {lastName}
           </p>
           <p className={styles.profileUsername}>{`@${username}`}</p>
+        </div>
+        <div className={styles.metadataWrapper}>
+          <p>
+            Created: <span>{updatedAt.toLocaleString()}</span>
+          </p>
+          <p>
+            Last Update: <span>{updatedAt.toLocaleString()}</span>
+          </p>
         </div>
       </div>
     </header>
