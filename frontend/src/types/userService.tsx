@@ -25,6 +25,8 @@ export type Profile = {
   location: string;
   followersCount: number;
   followingCount: number;
+  following: number[];
+  followers: number[];
   postsCount: number;
   privacyStatus: string;
   createdAt: string;
