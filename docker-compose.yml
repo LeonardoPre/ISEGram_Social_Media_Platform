@@ -72,12 +72,27 @@ services:
     links:
       - postgres-user-service:5432
 
+
+  newsfeed-service:
+    build:
+      context: ./services/newsfeed-service
+      dockerfile: Dockerfile
+    container_name: newsfeed-service
+    ports:
+      - "8083:8081"
+    depends_on:
+      - post-service
+    links:
+      - post-service:8082
+
   frontend:
     image: frontend
     build:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: frontend
+    environment:
+      - USER_MANAGEMENT_SERVICE_URL=http://post-service:8082/posts
     ports:
       - "3000:3000"
     volumes:
