@@ -9,7 +9,7 @@ export async function getAccountById(accountId: number): Promise<Account> {
   try {
     const response = await fetch(`${API_BASE_URL_ACCOUNTS}/${accountId}`);
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-    const data = await response.json();
+    const data: Account = await response.json();
 
     return data;
   } catch (error) {
@@ -29,7 +29,7 @@ export async function updateAccountById(
       body: JSON.stringify(updatedAccount),
     });
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-    const data = await response.json();
+    const data: Account = await response.json();
 
     return data;
   } catch (error) {
@@ -44,7 +44,7 @@ export async function getProfileById(profileId: number): Promise<Profile> {
   try {
     const response = await fetch(`${API_BASE_URL_PROFILES}/${profileId}`);
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-    const data = await response.json();
+    const data: Profile = await response.json();
 
     return data;
   } catch (error) {
@@ -64,7 +64,7 @@ export async function updateProfileById(
       body: JSON.stringify(updatedProfile),
     });
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-    const data = await response.json();
+    const data: Profile = await response.json();
 
     return data;
   } catch (error) {
