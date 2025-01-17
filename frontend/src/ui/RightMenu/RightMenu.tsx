@@ -1,4 +1,4 @@
-import styles from './RightMenu.module.css';
+import styles from './RightMenu.module.scss';
 
 type Props = {
   children: React.ReactNode;

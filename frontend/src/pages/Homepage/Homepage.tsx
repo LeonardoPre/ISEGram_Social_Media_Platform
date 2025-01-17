@@ -7,7 +7,7 @@ import { Feed } from '../../features/NewsFeed';
 import { SuggestionsList } from '../../features/UserSuggestions/SuggestionsList/SuggestionsList';
 import { Divider } from '../../ui';
 import { User } from '../../types/userService';
-import styles from './Homepage.module.css';
+import styles from './Homepage.module.scss';
 
 type Props = {
   loggedUser: User;
