@@ -6,11 +6,11 @@ from .db import db
 class Message(db.Model):
     __tablename__ = 'messages'
 
-    id = db.Column(db.Integer, primary_key=True)
-    from_uid = db.Column(db.Integer, ForeignKey('users.id'), nullable=False)
-    to_uid = db.Column(db.Integer, ForeignKey('users.id'), nullable=False)
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    from_uid = db.Column(db.Integer, nullable=False)
+    to_uid = db.Column(db.Integer, nullable=False)
     message_text = db.Column(db.Text, nullable=False)
-    sent_dt = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
+    sent_dt = db.Column(db.DateTime,nullable=False)
     read_status = db.Column(db.String(10), nullable=False, default='Unread')
 
     def __init__(self, from_uid, to_uid, message_text, read_status='Unread'):
@@ -18,8 +18,10 @@ class Message(db.Model):
         self.to_uid = to_uid
         self.message_text = message_text
         self.read_status = read_status
+        self.sent_dt = datetime.now(timezone.utc)
 
-    def __dict__(self):
+    @property
+    def as_dict(self):
         return {
             'id': self.id,
             'from_uid': self.from_uid,

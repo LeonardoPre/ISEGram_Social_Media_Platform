@@ -44,6 +44,28 @@ def get_messages():
     ).all()
     return jsonify([message.__dict__ for message in messages])
 
+@app.route('/messages/all', methods=['GET'])
+def get_all_messages():
+    #for debugging
+    messages = Message.query.all()
+    return jsonify([message.__dict__ for message in messages])
+
+@app.route('/messages', methods=['POST'])
+def send_message():
+    data = request.get_json()
+    from_uid = data.get('from_uid')
+    to_uid = data.get('to_uid')
+    message_text = data.get('message_text')
+    if not from_uid or not to_uid or not message_text:
+        return 'Please provide from_uid, to_uid, and message_text in the request body', 400
+    print("\n", from_uid, to_uid, message_text, "\n")
+    new_message = Message(from_uid=from_uid, to_uid=to_uid, message_text=message_text)
+    print(new_message.as_dict)
+    db.session.add(new_message)
+    db.session.commit()
+    return jsonify(new_message.__dict__)
+
+
 @app.route('/message/unread', methods=['GET'])
 def get_unread_messages():
     """
@@ -57,7 +79,7 @@ def get_unread_messages():
     messages = Message.query.filter(
         (Message.from_uid == user_2) & (Message.to_uid == user_1) & (Message.read_status == 'Unread')
     ).all()
-    return jsonify([message.__dict__ for message in messages])
+    return jsonify([message.as_dict for message in messages])
 
 @socketio.on("connect")
 def connect(data):
