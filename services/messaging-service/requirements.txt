@@ -1,3 +1,7 @@
 flask
 flask-socketio
 Flask-SQLAlchemy
+requests
+flask_migrate
+flask_cors
+psycopg2
