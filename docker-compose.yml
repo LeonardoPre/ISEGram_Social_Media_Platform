@@ -20,15 +20,15 @@ services:
       dockerfile: Dockerfile
     container_name: post-service
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://post-service-db:5432/post_management #jdbc:postgresql://localhost:5432/post_management
+      SPRING_DATASOURCE_URL: jdbc:postgresql://post-service-db:5432/post_management
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: password
     ports:
       - "8082:8082"
     depends_on:
-      - postgres-post-service
+      - post-service-db
     links:
-      - postgres-post-service:5432
+      - post-service-db:5432
 
   authentication-service:
     build:
@@ -61,15 +61,15 @@ services:
       dockerfile: Dockerfile
     container_name: user-service
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://user-service-db:5432/user_management #jdbc:postgresql://localhost:5432/post_management
+      SPRING_DATASOURCE_URL: jdbc:postgresql://user-service-db:5432/user_management
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: password
     ports:
       - "8081:8081"
     depends_on:
-      - postgres-user-service
+      - user-service-db
     links:
-      - postgres-user-service:5432
+      - user-service-db:5432
 
   newsfeed-service:
     build:
