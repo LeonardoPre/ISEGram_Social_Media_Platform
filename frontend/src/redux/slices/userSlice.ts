@@ -8,17 +8,14 @@ import {
   updateProfileById,
 } from '../../services/apiUserManagement';
 
-type userState = {
-  account: Account;
-  profile: Profile;
-};
-
 // Initialize the state.
+
+type userState = User;
 
 const initialState: userState = {
   account: {
-    accountId: 0,
-    profileId: 0,
+    id: null,
+    profileId: null,
     username: '[username]',
     email: '[email]',
     createdAt: '[createdAt]',
@@ -27,7 +24,8 @@ const initialState: userState = {
   },
 
   profile: {
-    profileId: 0,
+    id: null,
+    accountId: null,
     firstName: '[firstName]',
     lastName: '[lastName]',
     bio: '[bio]',
@@ -36,6 +34,8 @@ const initialState: userState = {
     location: '[location]',
     followersCount: 0,
     followingCount: 0,
+    following: [],
+    followers: [],
     postsCount: 0,
     privacyStatus: '[privacyStatus]',
     createdAt: '[createdAt]',
@@ -51,7 +51,7 @@ const userSlice = createSlice({
   reducers: {
     loadUser(state, action) {
       // Account infos:
-      state.account.accountId = action.payload.account.id;
+      state.account.id = action.payload.account.id;
       state.account.profileId = action.payload.account.profileId;
       state.account.username = action.payload.account.username;
       state.account.email = action.payload.account.email;
@@ -60,7 +60,8 @@ const userSlice = createSlice({
       state.account.role = action.payload.account.role;
 
       // Profile infos:
-      state.profile.profileId = action.payload.profile.id;
+      state.profile.id = action.payload.profile.id;
+      state.profile.accountId = action.payload.profile.accountId;
       state.profile.firstName = action.payload.profile.firstName;
       state.profile.lastName = action.payload.profile.lastName;
       state.profile.bio = action.payload.profile.bio;
@@ -69,6 +70,8 @@ const userSlice = createSlice({
       state.profile.location = action.payload.profile.location;
       state.profile.followersCount = action.payload.profile.followersCount;
       state.profile.followingCount = action.payload.profile.followingCount;
+      state.profile.following = action.payload.profile.following;
+      state.profile.followers = action.payload.profile.followers;
       state.profile.postsCount = action.payload.profile.postsCount;
       state.profile.privacyStatus = action.payload.profile.privacyStatus;
       state.profile.createdAt = action.payload.profile.createdAt;
@@ -77,6 +80,8 @@ const userSlice = createSlice({
 
     updateUser(state, action) {
       // Account infos:
+      state.account.id = action.payload.account.id;
+      state.account.profileId = action.payload.account.profileId;
       state.account.username = action.payload.account.username;
       state.account.email = action.payload.account.email;
       state.account.createdAt = action.payload.account.createdAt;
@@ -84,6 +89,8 @@ const userSlice = createSlice({
       state.account.role = action.payload.account.role;
 
       // Profile infos:
+      state.profile.id = action.payload.profile.id;
+      state.profile.accountId = action.payload.profile.accountId;
       state.profile.firstName = action.payload.profile.firstName;
       state.profile.lastName = action.payload.profile.lastName;
       state.profile.bio = action.payload.profile.bio;
@@ -92,6 +99,8 @@ const userSlice = createSlice({
       state.profile.location = action.payload.profile.location;
       state.profile.followersCount = action.payload.profile.followersCount;
       state.profile.followingCount = action.payload.profile.followingCount;
+      state.profile.following = action.payload.profile.following;
+      state.profile.followers = action.payload.profile.followers;
       state.profile.postsCount = action.payload.profile.postsCount;
       state.profile.privacyStatus = action.payload.profile.privacyStatus;
       state.profile.createdAt = action.payload.profile.createdAt;
@@ -100,21 +109,29 @@ const userSlice = createSlice({
   },
 });
 
-// Customer async action creators:
+// Custom action creators returning thunks:
 
 export function loadUser(accountId: number) {
   return async function (dispatch: Dispatch<UnknownAction>) {
-    // API call.
+    try {
+      const accoutData = await getAccountById(accountId);
 
-    const accoutData = await getAccountById(accountId);
+      if (!accoutData.profileId) {
+        console.error('No profileId found for account:', accountId);
+        return;
+      }
 
-    const profileData = await getProfileById(accoutData.profileId);
+      const profileData = await getProfileById(accoutData.profileId);
 
-    const userData: User = { account: accoutData, profile: profileData };
+      const userData: User = { account: accoutData, profile: profileData };
 
-    // Return the action.
+      dispatch({ type: 'user/loadUser', payload: userData });
+    } catch (error) {
+      console.error('Failed to load user:', error);
 
-    dispatch({ type: 'user/loadUser', payload: userData });
+      // TODO: Optional: Dispatch an error action
+      // dispatch({ type: 'user/loadUserFailed', error });
+    }
   };
 }
 
@@ -122,9 +139,11 @@ export function updateUser(updatedUser: User) {
   const { account, profile } = updatedUser;
 
   return async function (dispatch: Dispatch<UnknownAction>) {
-    const updatedAccount = await updateAccountById(account, account.accountId);
+    if (!account.id || !profile.id) throw new Error('Account ID or Profile ID is not defined');
 
-    const updatedProfile = await updateProfileById(profile, profile.profileId);
+    const updatedAccount: Account = await updateAccountById(account, account.id);
+
+    const updatedProfile: Profile = await updateProfileById(profile, profile.id);
 
     const updatedUser: User = { account: updatedAccount, profile: updatedProfile };
 
