@@ -1,5 +1,7 @@
 version: "3.8"
 services:
+  # TODO: Add Api-Gateway
+
   post-service-db:
     image: postgres
     container_name: post-service-db
