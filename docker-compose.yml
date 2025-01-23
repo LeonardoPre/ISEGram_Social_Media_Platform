@@ -88,9 +88,10 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: frontend
-    environment:
-      - USER_MANAGEMENT_SERVICE_URL=http://post-service:8082/posts
     ports:
       - "3000:3000"
-    volumes:
-      - ./services/frontend/volume:/var/lib/frontend/data
+    depends_on:
+      - authentication-service
+      - user-service
+      - post-service
+      - newsfeed-service
