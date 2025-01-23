@@ -6,7 +6,8 @@ export type User = {
 };
 
 export type Account = {
-  accountId: number;
+  id: number | null;
+  profileId: number | null;
   username: string;
   email: string;
   createdAt: string;
@@ -15,7 +16,8 @@ export type Account = {
 };
 
 export type Profile = {
-  profileId: number;
+  id: number | null;
+  accountId: number | null;
   firstName: string;
   lastName: string;
   bio: string;
@@ -24,9 +26,10 @@ export type Profile = {
   location: string;
   followersCount: number;
   followingCount: number;
+  following: number[];
+  followers: number[];
   postsCount: number;
   privacyStatus: string;
   createdAt: string;
   updatedAt: string;
-  isEditing: boolean;
 };

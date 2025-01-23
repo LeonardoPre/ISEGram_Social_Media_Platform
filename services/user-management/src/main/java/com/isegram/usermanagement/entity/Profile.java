@@ -9,7 +9,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -53,6 +54,18 @@ public class Profile {
     // -> Continue video from 9:51:23
     // With a ManyToMany relationship use Lists!
     // private List<Follower> followers;
+
+    // Self-referencing Many-to-Many relationship
+    // [Relationship owner]
+    @ManyToMany
+    @JoinTable(name = "profile_following", joinColumns = {
+            @JoinColumn(name = "follower_profile_id") }, inverseJoinColumns = {
+                    @JoinColumn(name = "followed_profile_id") })
+    private List<Profile> following;
+
+    // [Reverse relationship]
+    @ManyToMany(mappedBy = "following")
+    private List<Profile> followers;
 
     @Column(name = "posts_count")
     private Integer postsCount = 0;
@@ -106,6 +119,18 @@ public class Profile {
         return followingCount;
     }
 
+    public List<Profile> getFollowing() {
+        return following;
+    }
+
+    public List<Profile> getFollowers() {
+        return followers;
+    }
+
+    public int getPostsCount() {
+        return postsCount;
+    }
+
     public String getPrivacyStatus() {
         return privacyStatus;
     }
@@ -156,6 +181,18 @@ public class Profile {
 
     public void setFollowingCount(Integer followingCount) {
         this.followingCount = followingCount;
+    }
+
+    public void setFollowing(List<Profile> following) {
+        this.following = following;
+    }
+
+    public void setFollowers(List<Profile> followers) {
+        this.followers = followers;
+    }
+
+    public void setPostsCount(int postsCount) {
+        this.postsCount = postsCount;
     }
 
     public void setPrivacyStatus(String privacyStatus) {

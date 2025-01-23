@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.isegram.usermanagement.request.CreateProfileRequest;
+import com.isegram.usermanagement.request.FollowRequest;
 import com.isegram.usermanagement.request.UpdateProfileRequest;
 import com.isegram.usermanagement.response.ProfileResponse;
 import com.isegram.usermanagement.service.ProfileService;
@@ -28,7 +29,7 @@ public class ProfileController {
     @Autowired
     private ProfileService profileService;
 
-    // Get all profiles
+    // Get all profiles.
 
     @GetMapping("/profiles")
     public ResponseEntity<List<ProfileResponse>> getProfiles() {
@@ -38,19 +39,19 @@ public class ProfileController {
         return ResponseEntity.status(HttpStatus.OK).body(profileResponse);
     }
 
-    // Get a single profile by ID
+    // Get a single profile by its ID.
 
     @GetMapping("/profiles/{id}")
     public ResponseEntity<ProfileResponse> getAccountById(@PathVariable("id") int id) {
 
-        Optional<ProfileResponse> profileResponse = profileService.getProfileByid(id);
+        Optional<ProfileResponse> profileResponse = profileService.getProfileById(id);
 
         return profileResponse
                 .map(response -> ResponseEntity.status(HttpStatus.OK).body(response))
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.OK).build());
     }
 
-    // Create a profile
+    // Create a profile.
 
     @PostMapping("/profiles")
     public ResponseEntity<ProfileResponse> createProfile(@Valid @RequestBody CreateProfileRequest createRequest) {
@@ -60,9 +61,28 @@ public class ProfileController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdProfile);
     }
 
-    // Update a profile by ID
+    // Follow a profile.
 
-    // -- ADD FOLLOWER LOGIC --
+    @PostMapping("/{id}/follow")
+    ResponseEntity<String> followProfile(@PathVariable("id") int id,
+            @RequestBody FollowRequest followRequest) {
+
+        int targetProfileId = followRequest.getTargetProfileId();
+
+        try {
+            profileService.followProfile(id, targetProfileId);
+            return ResponseEntity.status(HttpStatus.OK).body("Profile followed!");
+        } catch (Error e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+
+    }
+
+    // -- ADD UNFOLLOW LOGIC --
+
+    // Update a profile by its ID.
 
     @PutMapping("/profiles/{id}")
     public ResponseEntity<ProfileResponse> updateProfileById(
@@ -74,7 +94,7 @@ public class ProfileController {
         return ResponseEntity.status(HttpStatus.CREATED).body(updatedProfile);
     }
 
-    // Delete a single profile by ID
+    // Delete a single profile by its ID.
 
     @DeleteMapping("/profiles/{id}")
     public ResponseEntity<String> deleteProfileById(@PathVariable("id") int id) {

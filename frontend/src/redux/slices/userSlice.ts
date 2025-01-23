@@ -1,39 +1,45 @@
 import { createSlice, UnknownAction } from '@reduxjs/toolkit';
-import { Account, Profile } from '../../types/userService';
 import { Dispatch } from 'react';
-
-type userState = {
-  account: Account;
-  profile: Profile;
-};
+import { Account, Profile, User } from '../../types/userService';
+import {
+  getAccountById,
+  getProfileById,
+  updateAccountById,
+  updateProfileById,
+} from '../../services/apiUserManagement';
 
 // Initialize the state.
 
+type userState = User;
+
 const initialState: userState = {
   account: {
-    accountId: 0,
+    id: null,
+    profileId: null,
     username: '[username]',
-    email: '',
-    createdAt: '',
-    updatedAt: '',
-    role: '',
+    email: '[email]',
+    createdAt: '[createdAt]',
+    updatedAt: '[updatedAt]',
+    role: '[role]',
   },
 
   profile: {
-    profileId: 0,
+    id: null,
+    accountId: null,
     firstName: '[firstName]',
     lastName: '[lastName]',
-    bio: '',
-    avatarUrl: '',
-    website: '',
-    location: '',
+    bio: '[bio]',
+    avatarUrl: '[avatarUrl]',
+    website: '[website]',
+    location: '[location]',
     followersCount: 0,
     followingCount: 0,
+    following: [],
+    followers: [],
     postsCount: 0,
-    privacyStatus: '',
-    createdAt: '',
-    updatedAt: '',
-    isEditing: false,
+    privacyStatus: '[privacyStatus]',
+    createdAt: '[createdAt]',
+    updatedAt: '[updatedAt]',
   },
 };
 
@@ -43,17 +49,19 @@ const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    loadInitialUserData(state, action) {
-      // Account
-      state.account.accountId = action.payload.account.id;
+    loadUser(state, action) {
+      // Account infos:
+      state.account.id = action.payload.account.id;
+      state.account.profileId = action.payload.account.profileId;
       state.account.username = action.payload.account.username;
       state.account.email = action.payload.account.email;
       state.account.createdAt = action.payload.account.createdAt;
       state.account.updatedAt = action.payload.account.updatedAt;
       state.account.role = action.payload.account.role;
 
-      // Profile
-      state.profile.profileId = action.payload.profile.profileId;
+      // Profile infos:
+      state.profile.id = action.payload.profile.id;
+      state.profile.accountId = action.payload.profile.accountId;
       state.profile.firstName = action.payload.profile.firstName;
       state.profile.lastName = action.payload.profile.lastName;
       state.profile.bio = action.payload.profile.bio;
@@ -62,58 +70,87 @@ const userSlice = createSlice({
       state.profile.location = action.payload.profile.location;
       state.profile.followersCount = action.payload.profile.followersCount;
       state.profile.followingCount = action.payload.profile.followingCount;
+      state.profile.following = action.payload.profile.following;
+      state.profile.followers = action.payload.profile.followers;
       state.profile.postsCount = action.payload.profile.postsCount;
       state.profile.privacyStatus = action.payload.profile.privacyStatus;
       state.profile.createdAt = action.payload.profile.createdAt;
       state.profile.updatedAt = action.payload.profile.updatedAt;
     },
 
-    editingProfileSettings(state, action) {
-      state.profile.isEditing = action.payload;
+    updateUser(state, action) {
+      // Account infos:
+      state.account.id = action.payload.account.id;
+      state.account.profileId = action.payload.account.profileId;
+      state.account.username = action.payload.account.username;
+      state.account.email = action.payload.account.email;
+      state.account.createdAt = action.payload.account.createdAt;
+      state.account.updatedAt = action.payload.account.updatedAt;
+      state.account.role = action.payload.account.role;
+
+      // Profile infos:
+      state.profile.id = action.payload.profile.id;
+      state.profile.accountId = action.payload.profile.accountId;
+      state.profile.firstName = action.payload.profile.firstName;
+      state.profile.lastName = action.payload.profile.lastName;
+      state.profile.bio = action.payload.profile.bio;
+      state.profile.avatarUrl = action.payload.profile.avatarUrl;
+      state.profile.website = action.payload.profile.website;
+      state.profile.location = action.payload.profile.location;
+      state.profile.followersCount = action.payload.profile.followersCount;
+      state.profile.followingCount = action.payload.profile.followingCount;
+      state.profile.following = action.payload.profile.following;
+      state.profile.followers = action.payload.profile.followers;
+      state.profile.postsCount = action.payload.profile.postsCount;
+      state.profile.privacyStatus = action.payload.profile.privacyStatus;
+      state.profile.createdAt = action.payload.profile.createdAt;
+      state.profile.updatedAt = action.payload.profile.updatedAt;
     },
-
-    // Add missing properties ...
-    // updateUser: {
-    //   prepare(firstName, lastName, username) {
-    //     return {
-    //       payload: {
-    //         firstName,
-    //         lastName,
-    //         username,
-    //       },
-    //     };
-    //   },
-
-    //   reducer(state, action) {
-    //     state.profile.firstName = action.payload.firstName;
-    //     state.profile.lastName = action.payload.lastName;
-    //     state.username = action.payload.username;
-    //   },
-    // },
   },
 });
 
-// Customer action creators:
+// Custom action creators returning thunks:
 
-export function loadUser(profileId: number) {
+export function loadUser(accountId: number) {
   return async function (dispatch: Dispatch<UnknownAction>) {
-    // API call.
-    // TODO: Refactor API call sequence: 1. Call account infos 2. Use profileId to call profile infos.
+    try {
+      const accoutData = await getAccountById(accountId);
 
-    const responseProfile = await fetch(`http://localhost:8081/profiles/${profileId}`); // TODO: Better organize API URLs.
-    const dataProfile = await responseProfile.json();
+      if (!accoutData.profileId) {
+        console.error('No profileId found for account:', accountId);
+        return;
+      }
 
-    const responseAccount = await fetch(`http://localhost:8081/accounts/${dataProfile.accountId}`); // TODO: Better organize API URLs.
-    const dataAccount = await responseAccount.json();
+      const profileData = await getProfileById(accoutData.profileId);
 
-    const data = { account: dataAccount, profile: dataProfile };
+      const userData: User = { account: accoutData, profile: profileData };
 
-    // Return the action.
+      dispatch({ type: 'user/loadUser', payload: userData });
+    } catch (error) {
+      console.error('Failed to load user:', error);
 
-    dispatch({ type: 'user/loadInitialUserData', payload: data });
+      // TODO: Optional: Dispatch an error action
+      // dispatch({ type: 'user/loadUserFailed', error });
+    }
   };
 }
 
-export const { editingProfileSettings } = userSlice.actions;
+export function updateUser(updatedUser: User) {
+  const { account, profile } = updatedUser;
+
+  return async function (dispatch: Dispatch<UnknownAction>) {
+    if (!account.id || !profile.id) throw new Error('Account ID or Profile ID is not defined');
+
+    const updatedAccount: Account = await updateAccountById(account, account.id);
+
+    const updatedProfile: Profile = await updateProfileById(profile, profile.id);
+
+    const updatedUser: User = { account: updatedAccount, profile: updatedProfile };
+
+    dispatch({ type: 'user/updateUser', payload: updatedUser });
+  };
+}
+
+// export const {  } = userSlice.actions;
 
 export default userSlice.reducer;

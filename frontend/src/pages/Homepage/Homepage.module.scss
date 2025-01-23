@@ -2,4 +2,10 @@
   height: 100vh; /* To be removed ... */
   display: grid;
   grid-template-columns: 25% 50% 25%;
+
+  .navLink {
+    all: unset;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
 }

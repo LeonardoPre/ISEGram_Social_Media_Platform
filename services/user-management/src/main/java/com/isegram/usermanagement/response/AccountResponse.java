@@ -6,6 +6,8 @@ public class AccountResponse {
 
     private int id;
 
+    private int profileId;
+
     private String username;
 
     private String email;
@@ -18,6 +20,10 @@ public class AccountResponse {
 
     public int getId() {
         return id;
+    }
+
+    public int getProfileId() {
+        return profileId;
     }
 
     public String getUsername() {
@@ -42,6 +48,10 @@ public class AccountResponse {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public void setProfileId(int profileId) {
+        this.profileId = profileId;
     }
 
     public void setUsername(String username) {
