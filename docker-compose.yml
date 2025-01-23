@@ -78,6 +78,8 @@ services:
     container_name: newsfeed-service
     ports:
       - "8083:8081"
+    environment:
+      - POST_MANAGEMENT_SERVICE_URL=http://post-service:8082/posts
     depends_on:
       - post-service
     links:
