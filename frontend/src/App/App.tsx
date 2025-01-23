@@ -1,10 +1,26 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { loadUser } from '../redux/slices/userSlice';
 import { Profile, Homepage, PageNotFound, Login, Register, CheckAuth } from '../pages';
 import styles from './App.module.css';
 import AuthProvider from '../hooks/AuthProvider';
-import PrivateRoute from '../Routes/PrivateRoute';
+import PrivateRoute from '../routes/PrivateRoute';
+
+// Simulate user after auth.
+const profileId = 5;
 
 export default function App() {
+  const dispatch = useDispatch();
+
+  // TODO: Fix type warnings.
+
+  const user = useSelector((store) => store.user);
+
+  useEffect(() => {
+    dispatch(loadUser(profileId));
+  }, []);
+
   return (
     <div className={styles.app}>
       <BrowserRouter>
@@ -15,8 +31,8 @@ export default function App() {
             <Route path="/*" element={<PageNotFound />}></Route>
             <Route element={<PrivateRoute />}>
               <Route path="/auth" element={<CheckAuth />}></Route>
-              <Route path="/" element={<Homepage />}></Route>
-              <Route path="/profile" element={<Profile />}></Route>
+              <Route path="/" element={<Homepage loggedUser={user} />}></Route>
+              <Route path="/profile" element={<Profile loggedUser={user} />}></Route>
             </Route>
           </Routes>
         </AuthProvider>

@@ -1,10 +1,19 @@
 import { NavLink } from 'react-router-dom';
 import { BsBoxArrowInLeft } from 'react-icons/bs';
-import profilePic from '../../assets/profile-pic.png';
+import { User } from '../../types/userService';
+import { ProfileSettings } from '../../features/UserProfile';
 import styles from './Profile.module.css';
-import { ProfileSettings } from '../../components/ProfileSettings/ProfileSetting';
 
-export function Profile() {
+type Props = {
+  loggedUser: User;
+};
+
+export function Profile({ loggedUser }: Props) {
+  const {
+    account: { username },
+    profile: { firstName, lastName, avatarUrl },
+  } = loggedUser;
+
   return (
     <div className={styles.profilePage}>
       <div className={styles.profile}>
@@ -13,19 +22,22 @@ export function Profile() {
           <NavLink className={styles.navLink} to="/">
             <BsBoxArrowInLeft className={styles.navLinkIcon} />
           </NavLink>
+
           <div className={styles.profileContent}>
             <div className={styles.imgWrapper}>
-              <img className={styles.profileImage} src={profilePic} alt="Profile Pic" />
+              <img className={styles.profileImage} src={avatarUrl} alt="Profile Pic" />
             </div>
             <div className={styles.infoWrapper}>
-              <p className={styles.profileName}>Max Mustermann</p>
-              <p className={styles.profileUsername}>@max_mustermann</p>
+              <p className={styles.profileName}>
+                {firstName} {lastName}
+              </p>
+              <p className={styles.profileUsername}>{`@${username}`}</p>
             </div>
           </div>
         </header>
 
         {/* SETTINGS */}
-        <ProfileSettings />
+        <ProfileSettings loggedUser={loggedUser} />
       </div>
     </div>
   );

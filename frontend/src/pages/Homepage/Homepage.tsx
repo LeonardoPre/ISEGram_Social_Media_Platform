@@ -1,15 +1,23 @@
 // TODO: refactor imports
-import LeftMenu from '../../components/LeftMenu/LeftMenu';
-import RightMenu from '../../components/RightMenu/RightMenu';
-import Feed from '../../components/Feed/Feed';
+import LeftMenu from '../../ui/LeftMenu/LeftMenu';
+import RightMenu from '../../ui/RightMenu/RightMenu';
+import { ProfileCard } from '../../features/UserProfile';
+import { Feed } from '../../features/NewsFeed';
 import styles from './Homepage.module.css';
+import { User } from '../../types/userService';
 
-export function Homepage() {
+type Props = {
+  loggedUser: User;
+};
+
+export function Homepage({ loggedUser }: Props) {
   return (
     <div className={styles.homepage}>
       <LeftMenu />
       <Feed />
-      <RightMenu />
+      <RightMenu>
+        <ProfileCard loggedUser={loggedUser} />
+      </RightMenu>
     </div>
   );
 }

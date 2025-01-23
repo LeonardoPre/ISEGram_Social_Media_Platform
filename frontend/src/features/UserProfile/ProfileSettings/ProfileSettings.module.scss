@@ -1,0 +1,82 @@
+.profileSettings {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: var(--color-background-100);
+  box-shadow: rgba(17, 17, 26, 0.1) 0px 0px 16px;
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .title {
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+
+    .subtitle {
+      color: var(--color-text-500);
+      font-weight: 300;
+    }
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, auto);
+    gap: 1rem;
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+
+    .detail {
+      display: flex;
+      flex-direction: column;
+
+      label {
+        font-weight: 500;
+        font-style: italic;
+      }
+
+      input {
+        all: unset;
+        font: inherit;
+        color: inherit;
+        padding: 0.6rem;
+        margin-top: 0.6rem;
+        border: 1px solid var(--color-contrast-300);
+        border-radius: 0.3rem;
+        transition:
+          transform 0.5s,
+          border 0.3s;
+
+        &::placeholder {
+          color: var(--color-text-900);
+        }
+
+        &:focus {
+          transform: translateY(-1px);
+        }
+
+        &:disabled {
+          cursor: not-allowed;
+          border: 1px solid var(--color-text-300);
+
+          &::placeholder {
+            color: var(--color-text-700);
+          }
+        }
+      }
+    }
+  }
+
+  .formActions {
+    display: flex;
+    flex-direction: row-reverse;
+
+    &.editing {
+      gap: 1rem;
+    }
+  }
+}

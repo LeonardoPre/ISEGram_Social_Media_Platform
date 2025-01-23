@@ -1,0 +1,81 @@
+.profileCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem;
+  position: relative;
+
+  &:hover {
+    background-color: var(--color-background-200);
+  }
+
+  .statusBadge {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    background-color: var(--color-contrast-700);
+    color: var(--color-background-100);
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+
+  .imgWrapper {
+    height: 200px;
+    width: 200px;
+    border: 2px solid;
+    border-radius: 50%;
+    border-color: var(--color-contrast-700);
+    overflow: hidden;
+
+    .profileImage {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  .infoWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .profileName {
+      display: flex;
+      justify-content: center;
+      font-weight: bold;
+      gap: 0.4rem;
+    }
+
+    .username {
+      display: flex;
+      justify-content: center;
+      color: var(--color-text-500);
+      font-style: italic;
+      font-size: 0.8rem;
+    }
+
+    .details {
+      margin-top: 1rem;
+
+      dl {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        text-align: center;
+        gap: 1rem;
+
+        .detailItem dt {
+          color: var(--color-text-500);
+        }
+
+        .detailItem dd {
+          font-weight: bold;
+        }
+      }
+    }
+  }
+}
