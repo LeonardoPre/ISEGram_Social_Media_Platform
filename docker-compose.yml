@@ -1,6 +1,6 @@
 version: "3.8"
 services:
-  postgres-post-service:
+  post-service-db:
     image: postgres
     container_name: post-service-db
     restart: always
@@ -41,7 +41,7 @@ services:
       - ./services/authentication/app/credentials.db:/app/credentials.db
     command: flask --debug run -h 0.0.0.0
 
-  postgres-user-service:
+  user-service-db:
     image: postgres
     container_name: user-service-db
     restart: always
