@@ -95,3 +95,7 @@ services:
       - user-service
       - post-service
       - newsfeed-service
+
+volumes:
+  post-service-db-data:
+  user-service-db-data:
