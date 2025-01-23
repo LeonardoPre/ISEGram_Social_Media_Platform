@@ -1,10 +1,5 @@
-import { IconType } from 'react-icons';
 import styles from './SearchBar.module.css';
 
-type Props = {
-  icon: IconType;
-};
-
-export function SearchBar({ icon: Icon }: Props) {
+export function SearchBar() {
   return <input className={styles.input} type="text" placeholder="Search"></input>;
 }

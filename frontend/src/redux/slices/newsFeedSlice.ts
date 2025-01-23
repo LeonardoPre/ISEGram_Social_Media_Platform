@@ -1,1 +1,1 @@
-const initialStateNewsFeed = {};
+// const initialStateNewsFeed = {};

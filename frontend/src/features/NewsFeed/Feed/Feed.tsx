@@ -1,5 +1,4 @@
 import { FaPlus } from 'react-icons/fa';
-import { IoIosSearch } from 'react-icons/io';
 import { Button, Divider, SearchBar } from '../../../ui';
 import { FeedPost } from '../FeedPost/FeedPost';
 import styles from './Feed.module.scss';
@@ -30,7 +29,7 @@ export function Feed() {
         <Button icon={FaPlus} onClick={handleOpenModal}>
           Create a new post
         </Button>
-        <SearchBar icon={IoIosSearch} />
+        <SearchBar />
       </header>
 
       <Divider />

@@ -15,7 +15,7 @@ export function RegistrationForm({ serviceUrl }: Props) {
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [submitClicked, setSubmitClicked] = useState(false);
-  const [successMessage, setSuccessMessage] = useState('');
+  // const [successMessage, setSuccessMessage] = useState('');
 
   const [tempEmail, setTempEmail] = useState('');
   const [tempPassword, setTempPassword] = useState('');
@@ -112,7 +112,7 @@ export function RegistrationForm({ serviceUrl }: Props) {
           onChange={handleTempConfirmPasswordChange}
         />
         {passwordError && <div className={styles.error}>{passwordError}</div>}
-        {successMessage && <div className={styles.success}>{successMessage}</div>}
+        {/* {successMessage && <div className={styles.success}>{successMessage}</div>} */}
         <div className={styles.buttonContainer}>
           <Button label="Register" type="submit" className={`${styles.submit} btn btn-primary`} />
           <Link to="/login" className={`${styles.link} link-opacity-75-hover`}>
