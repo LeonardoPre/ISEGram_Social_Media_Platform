@@ -11,7 +11,7 @@ import { User } from '../types/userService';
 import { RootState } from '../redux/store';
 
 // Simulate user after auth.
-const accountId = 12;
+const accountId = 1;
 
 export default function App() {
   const dispatch = useAppDispatch();
