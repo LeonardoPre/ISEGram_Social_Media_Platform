@@ -5,6 +5,19 @@ const API_BASE_URL_PROFILES = 'http://localhost:8081/profiles';
 
 // Accounts
 
+export async function getAllAccounts(): Promise<Account[]> {
+  try {
+    const response = await fetch(API_BASE_URL_ACCOUNTS);
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    const data: Account[] = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error('Error during the GET request:', error);
+    throw error;
+  }
+}
+
 export async function getAccountById(accountId: number): Promise<Account> {
   try {
     const response = await fetch(`${API_BASE_URL_ACCOUNTS}/${accountId}`);
@@ -39,6 +52,19 @@ export async function updateAccountById(
 }
 
 // Profiles
+
+export async function getAllProfiles(): Promise<Profile[]> {
+  try {
+    const response = await fetch(API_BASE_URL_PROFILES);
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    const data: Profile[] = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error('Error during the GET request:', error);
+    throw error;
+  }
+}
 
 export async function getProfileById(profileId: number): Promise<Profile> {
   try {
