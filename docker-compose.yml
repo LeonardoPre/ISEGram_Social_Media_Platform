@@ -37,7 +37,7 @@ services:
       dockerfile: Dockerfile
     container_name: authentication-service
     ports:
-      - "5000:5000"
+      - "5001:5000"
     volumes:
       - ./services/authentication/app/credentials.db:/app/credentials.db
     command: flask --debug run -h 0.0.0.0
@@ -71,7 +71,6 @@ services:
       - postgres-user-service
     links:
       - postgres-user-service:5432
-
 
   newsfeed-service:
     build:
