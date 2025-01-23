@@ -12,7 +12,7 @@ services:
     ports:
       - 5433:5432
     volumes:
-      - ./services/post-management/postgres/data:/var/lib/postgresql/data
+      - post-service-db-data:/var/lib/postgresql/data
 
   post-service:
     build:
@@ -53,7 +53,7 @@ services:
     ports:
       - 5432:5432
     volumes:
-      - ./services/user-management/postgres/data:/var/lib/postgresql/data
+      - user-service-db-data:/var/lib/postgresql/data
 
   user-service:
     build:
