@@ -23,7 +23,7 @@ export function Homepage({ loggedUser }: Props) {
           <ProfileCard loggedUser={loggedUser} />
         </NavLink>
         <Divider />
-        <SuggestionsList />
+        <SuggestionsList loggedUser={loggedUser} />
       </RightMenu>
     </div>
   );
