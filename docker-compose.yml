@@ -1,6 +1,19 @@
 version: "3.8"
 services:
-  # TODO: Add Api-Gateway
+
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - authentication-service
+      - user-service
+      - post-service
+      - newsfeed-service
+
 
   post-service-db:
     image: postgres
