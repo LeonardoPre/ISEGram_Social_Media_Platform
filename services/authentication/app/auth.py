@@ -23,6 +23,17 @@ CORS(app)
 db = CredentialsDB()
 jwt = JWTManager(app)
 
+@app.route('/health', methods=['GET'])
+def health_check():
+    """
+    Check if the app is live.
+
+    Returns:
+        Response: JSON response with a success message indicating the app is live.
+    """
+    return jsonify({'message': 'The app is live!'}), 200
+
+
 @app.route('/user/login', methods=['POST'])
 def login():
     """
@@ -45,7 +56,7 @@ def login():
     # Create a new access token
     access_token = create_access_token(identity=email, expires_delta=datetime.timedelta(days=1))
     return jsonify(access_token=access_token)
-    
+
 
 @app.route('/user/register', methods=['POST'])
 def register():
@@ -75,7 +86,6 @@ def register():
     return jsonify({'message': 'Account Created'}), 201
 
 
-
 @app.route('/user/verify', methods=['GET'])
 @jwt_required()
 def verify():
@@ -100,6 +110,7 @@ def reset_password():
         Response: JSON response indicating that the feature is not implemented.
     """
     return jsonify({'message': 'Not implemented'}), 501
+
 
 @app.route('/password/change', methods=['POST'])
 def change_password():
