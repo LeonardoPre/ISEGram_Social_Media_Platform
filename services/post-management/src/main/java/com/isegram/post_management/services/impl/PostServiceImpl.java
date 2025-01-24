@@ -52,4 +52,15 @@ public class PostServiceImpl implements PostService {
     public List<PostEntity> findUserPosts(Long userId) {
         return postRepository.findPostsOfASpecificUser(userId);
     }
+
+    @Override
+    public void increaseCommentCount(PostEntity postEntity){
+        Integer increasedCount = postEntity.getComments_count() + 1;
+        postRepository.increaseCommentCount(increasedCount, postEntity);
+    }
+
+    public void increaseLikeCount(PostEntity postEntity){
+        Integer increasedCount = postEntity.getLikes_count() + 1;
+        postRepository.increaseLikeCount(increasedCount, postEntity);
+    }
 }

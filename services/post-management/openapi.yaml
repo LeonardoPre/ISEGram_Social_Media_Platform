@@ -510,7 +510,7 @@ components:
         sharedWith:
           type: string # Here should be an array of profile objects. Cannot add because profile object is in a separate file
         likesCount:
-          type: integer
+          type: string
         commentsCount:
           type: integer
     Comment:

@@ -17,4 +17,10 @@ public interface PostService {
     void delete(Long id);
 
     List<PostEntity> findUserPosts(Long userId);
+
+    void increaseCommentCount(PostEntity postEntity);
+
+    //void decreaseCommentCount(PostEntity postEntity);
+
+    void increaseLikeCount(PostEntity postEntity);
 }

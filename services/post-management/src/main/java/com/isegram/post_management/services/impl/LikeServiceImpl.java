@@ -1,6 +1,7 @@
 package com.isegram.post_management.services.impl;
 
 import com.isegram.post_management.domain.entities.LikeEntity;
+import com.isegram.post_management.domain.entities.PostEntity;
 import com.isegram.post_management.services.LikeService;
 import com.isegram.post_management.repositories.LikeRepository;
 import org.springframework.stereotype.Service;
@@ -24,4 +25,7 @@ public class LikeServiceImpl implements LikeService {
         likeRepository.deleteById(id);
 
     }
+
+    @Override
+    public Integer checkIfLikeAlreadyExists(PostEntity postEntity, Long userId) {return likeRepository.checkIfLikeAlreadyExists(postEntity, userId);}
 }

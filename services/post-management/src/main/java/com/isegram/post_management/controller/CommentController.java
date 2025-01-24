@@ -35,6 +35,7 @@ public class CommentController {
         PostEntity postEntity = optionalPostEntity.get();
         commentEntity.setPostEntity(postEntity);
         CommentEntity savedCommentEntity = commentService.save(commentEntity);
+        postService.increaseCommentCount(postEntity);
         return new ResponseEntity<>(savedCommentEntity, HttpStatus.CREATED);
     }
 

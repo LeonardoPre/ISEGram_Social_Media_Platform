@@ -32,8 +32,15 @@ public class LikeController {
         }
 
         PostEntity postEntity = optionalPostEntity.get();
+
+        //check if like already exists and deny the request if so
+        if(likeService.checkIfLikeAlreadyExists(postEntity, likeEntity.getUser_id()) > 0){
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
+        }
+
         likeEntity.setPostEntity(postEntity);
         LikeEntity savedLikeEntity = likeService.save(likeEntity);
+        postService.increaseLikeCount(postEntity);
         return new ResponseEntity<>(savedLikeEntity, HttpStatus.CREATED);
     }
 
