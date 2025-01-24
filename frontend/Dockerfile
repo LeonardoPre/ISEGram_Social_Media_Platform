@@ -6,8 +6,12 @@ COPY package.json .
 
 RUN yarn install
 
+RUN yarn global add serve
+
 COPY . .
 
-EXPOSE 5173
+RUN yarn build
 
-CMD [ "yarn", "run", "start" ]
+EXPOSE 3000
+
+CMD ["serve", "-s", "dist"]

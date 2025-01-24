@@ -20,9 +20,9 @@ public class UserAppConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**") // Apply CORS to all endpoints
-                        .allowedOrigins("http://localhost:5173") // Allow requests from frontend origin. Update this to
+                        .allowedOrigins("http://localhost:3000") // Allow requests from frontend origin. Update this to
                                                                  // the production frontend URL when deploying.
-                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // Allow specific HTTP methods
+                        .allowedMethods("GET", "POST", "PUT", "DELETE")
                         .allowedHeaders("*") // Allow all headers
                         .allowCredentials(true); // Allow cookies or credentials
             }

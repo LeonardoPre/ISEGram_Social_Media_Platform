@@ -17,9 +17,9 @@ export function FeedPostFooter({ createdAt, likesCount }: Props) {
     setIsLiked((isLiked) => !isLiked);
   }
 
-  function handleComment(comment: string) {
-    console.log(comment);
-  }
+  // function handleComment(comment: string) {
+  //   console.log(comment);
+  // }
 
   return (
     <footer className={styles.postFooter}>

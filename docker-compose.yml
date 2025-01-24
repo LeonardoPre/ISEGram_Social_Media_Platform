@@ -1,6 +1,8 @@
 version: "3.8"
 services:
-  postgres-post-service:
+  # TODO: Add Api-Gateway
+
+  post-service-db:
     image: postgres
     container_name: post-service-db
     restart: always
@@ -12,7 +14,7 @@ services:
     ports:
       - 5433:5432
     volumes:
-      - ./services/post-management/postgres/data:/var/lib/postgresql/data
+      - post-service-db-data:/var/lib/postgresql/data
 
   post-service:
     build:
@@ -20,29 +22,28 @@ services:
       dockerfile: Dockerfile
     container_name: post-service
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://post-service-db:5432/post_management #jdbc:postgresql://localhost:5432/post_management
+      SPRING_DATASOURCE_URL: jdbc:postgresql://post-service-db:5432/post_management
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: password
     ports:
       - "8082:8082"
     depends_on:
-      - postgres-post-service
+      - post-service-db
     links:
-      - postgres-post-service:5432
+      - post-service-db:5432
 
   authentication-service:
-    image: authentication-service
     build:
       context: ./services/authentication
       dockerfile: Dockerfile
     container_name: authentication-service
     ports:
-      - "5000:5000"
+      - "5001:5000"
     volumes:
       - ./services/authentication/app/credentials.db:/app/credentials.db
     command: flask --debug run -h 0.0.0.0
 
-  postgres-user-service:
+  user-service-db:
     image: postgres
     container_name: user-service-db
     restart: always
@@ -54,7 +55,7 @@ services:
     ports:
       - 5432:5432
     volumes:
-      - ./services/user-management/postgres/data:/var/lib/postgresql/data
+      - user-service-db-data:/var/lib/postgresql/data
 
   user-service:
     build:
@@ -62,16 +63,15 @@ services:
       dockerfile: Dockerfile
     container_name: user-service
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://user-service-db:5432/user_management #jdbc:postgresql://localhost:5432/post_management
+      SPRING_DATASOURCE_URL: jdbc:postgresql://user-service-db:5432/user_management
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: password
     ports:
       - "8081:8081"
     depends_on:
-      - postgres-user-service
+      - user-service-db
     links:
-      - postgres-user-service:5432
-
+      - user-service-db:5432
 
   newsfeed-service:
     build:
@@ -80,20 +80,26 @@ services:
     container_name: newsfeed-service
     ports:
       - "8083:8081"
+    environment:
+      - POST_MANAGEMENT_SERVICE_URL=http://post-service:8082/posts
     depends_on:
       - post-service
     links:
       - post-service:8082
 
   frontend:
-    image: frontend
     build:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: frontend
-    environment:
-      - USER_MANAGEMENT_SERVICE_URL=http://post-service:8082/posts
     ports:
       - "3000:3000"
-    volumes:
-      - ./services/frontend/volume:/var/lib/frontend/data
+    depends_on:
+      - authentication-service
+      - user-service
+      - post-service
+      - newsfeed-service
+
+volumes:
+  post-service-db-data:
+  user-service-db-data:

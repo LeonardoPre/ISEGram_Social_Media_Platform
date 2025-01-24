@@ -1,4 +1,4 @@
-import { BiLock } from 'react-icons/bi';
+// import { BiLock } from 'react-icons/bi';
 import { User } from '../../../types/userService';
 import styles from './ProfileCard.module.scss';
 
