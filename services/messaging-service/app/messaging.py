@@ -32,8 +32,12 @@ socketio = SocketIO(app, cors_allowed_origins="*")
 # In-memory dictionary to track connected users and their session IDs
 users = {}
 
+
 @app.route('/messages', methods=['GET'])
 def get_messages():
+    """
+    Get all messages between two users. This endpoint should be called with the query parameters user_1 and user_2
+    """
     user_1 = request.args.get('user_1')
     user_2 = request.args.get('user_2')
     messages = Message.query.filter(
@@ -42,13 +46,16 @@ def get_messages():
             (Message.from_uid == user_2) & (Message.to_uid == user_1)
         )
     ).all()
-    return jsonify([message.__dict__ for message in messages])
+    print([type(message.as_dict) for message in messages])
+    print("\n\n\n")
+    return jsonify([message.as_dict for message in messages])
 
 @app.route('/messages/all', methods=['GET'])
 def get_all_messages():
+    """Get all messages of the database"""
     #for debugging
     messages = Message.query.all()
-    return jsonify([message.__dict__ for message in messages])
+    return jsonify([message.as_dict for message in messages])
 
 @app.route('/messages', methods=['POST'])
 def send_message():
@@ -63,7 +70,7 @@ def send_message():
     print(new_message.as_dict)
     db.session.add(new_message)
     db.session.commit()
-    return jsonify(new_message.__dict__)
+    return jsonify(new_message.as_dict)
 
 
 @app.route('/message/unread', methods=['GET'])

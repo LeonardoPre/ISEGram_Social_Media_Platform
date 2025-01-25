@@ -1,9 +1,8 @@
-create table if not exists messages (
-id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-from_uid bigint,
-to_uid bigint,
-message_text varchar(255),
-sent_dt timestamp,
-read_status varchar(255)
+CREATE TABLE IF NOT EXISTS messages (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    from_uid BIGINT,
+    to_uid BIGINT,
+    message_text VARCHAR(255),
+    sent_dt TIMESTAMP,
+    read_status VARCHAR(255)
 );
-
