@@ -19,18 +19,6 @@ def health_check():
     return jsonify({'message': 'The app is live!'}), 200
 
 
-@auth_bp.route('/login', methods=['POST'])
-def login():
-    email = request.json.get('email')
-    password = request.json.get('password')
-    user = db.get(email)
-    if user is None or not verify_password(password, user['password']):
-        return jsonify({'error': 'Unauthorized'}), 401
-
-    access_token = create_access_token(identity=email, expires_delta=timedelta(days=1))
-    return jsonify(access_token=access_token)
-
-
 @auth_bp.route('/register', methods=['POST'])
 def register():
     email = request.json.get('email')
@@ -49,6 +37,18 @@ def register():
     password_hash = get_password_hash(password)
     db.add(email, password_hash, created_at)
     return jsonify({'message': 'Account Created'}), 201
+
+
+@auth_bp.route('/login', methods=['POST'])
+def login():
+    email = request.json.get('email')
+    password = request.json.get('password')
+    user = db.get(email)
+    if user is None or not verify_password(password, user['password']):
+        return jsonify({'error': 'Unauthorized'}), 401
+
+    access_token = create_access_token(identity=email, expires_delta=timedelta(days=1))
+    return jsonify(access_token=access_token)
 
 
 @auth_bp.route('/verify', methods=['GET'])
