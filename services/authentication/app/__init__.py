@@ -2,20 +2,29 @@ from flask import Flask
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
 
 db = SQLAlchemy()
 jwt = JWTManager()
+migrate = Migrate()
 
 def create_app():
+    """
+    Flask application factory for the Auth service.
+    """
     app = Flask(__name__)
+
+    # Load configuration
     app.config.from_object('config.Config')
 
+    # Initialize extensions
     CORS(app)
-
     db.init_app(app)
     jwt.init_app(app)
+    migrate.init_app(app, db)
 
-    from .auth import auth_bp
+    # Import and register blueprints
+    from .auth.routes import auth_bp
     app.register_blueprint(auth_bp, url_prefix='/user')
 
     return app
