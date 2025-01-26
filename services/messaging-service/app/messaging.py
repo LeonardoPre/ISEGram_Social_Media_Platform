@@ -1,19 +1,15 @@
 import os
-import json
-import requests
-from datetime import datetime, timezone
 
 from flask import Flask, jsonify, request
-from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from sqlalchemy import or_
-from sqlalchemy.orm import relationship
-from flask_socketio import SocketIO, emit, join_room, leave_room, send, ConnectionRefusedError
+from flask_socketio import SocketIO, emit
 from flask_cors import CORS
 
 from models.db import db  # Import the db instance
 from models.message import Message  # Import the Message model
 from models.user_status import UserStatus  # Import the UserStatus model
+from models.current_time import get_current_time
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ['DATABASE_URL']  # Update with actual database URI
@@ -33,6 +29,7 @@ socketio = SocketIO(app, cors_allowed_origins="*")
 users = {}
 
 
+#Restful
 @app.route('/messages', methods=['GET'])
 def get_messages():
     """
@@ -56,6 +53,12 @@ def get_all_messages():
     #for debugging
     messages = Message.query.all()
     return jsonify([message.as_dict for message in messages])
+
+@app.route('/userstatus/all', methods=['GET'])
+def get_all_user_status():
+    """Get all user status of the database"""
+    user_status = UserStatus.query.all()
+    return jsonify([status.as_dict for status in user_status])
 
 @app.route('/messages', methods=['POST'])
 def send_message():
@@ -88,54 +91,75 @@ def get_unread_messages():
     ).all()
     return jsonify([message.as_dict for message in messages])
 
+################# SOCKET IO #################
+
 @socketio.on("connect")
-def connect(data):
-    username = data.get('email')
+def connect():
+    """
+    Handle the connection event when a user connects to the socket
+    Parameters:
+    - email: user's email address
+    """
+    username = request.args.get('email')
+    print(f"User {username} connected")
     if username:
         users[username] = request.sid
         user_status = UserStatus.query.filter_by(user_id=username).first()
         if user_status:
             user_status.is_online = True
-            user_status.last_seen = datetime.now(timezone.utc)
+            user_status.last_seen = get_current_time()
+            user_status.session_id = request.sid
         else:
-            new_status = UserStatus(user_id=username, is_online=True)
+            new_status = UserStatus(user_id=username, is_online=True, session_id=request.sid)
             db.session.add(new_status)
         db.session.commit()
     else:
         raise ValueError('Username is required')
 
 @socketio.on('disconnect')
-def disconnect(data):
-    username = data.get('username')
-    if username:
-        if username in users:
-            del users[username]
-        user_status = UserStatus.query.filter_by(user_id=username).first()
-        if user_status:
-            user_status.is_online = False
-            user_status.last_seen = datetime.now(timezone.utc)
-            db.session.commit()
-    else:
-        raise ValueError('Username is required')
+def disconnect():
+    try: 
+        username = request.args.get('email')
+        print(f"User {username} disconnected") 
+        if username:
+            if username in users:
+                del users[username]
+            user_status = UserStatus.query.filter_by(user_id=username).first()
+            if user_status:
+                user_status.is_online = False
+                print("User is offline")
+                user_status.last_seen = get_current_time()
+                print(user_status.as_dict)
+                db.session.commit()
+                print("User status updated")
+        else:
+            raise ValueError('Username is required')
+    except Exception as e:
+        print(f"Error during disconnect: {e}")
+
 
 @socketio.on('private_message')
 def handle_private_message(data):
+    print("new private message")
     recipient = data.get('recipient')
     message = data.get('message')
     sender = data.get('username')
     
     if recipient and message and sender:
-        if recipient in users:
-            emit('private_message', {'message': message, 'from': sender}, room=users[recipient])
+        print("users: ", users.keys())
+        print("recipient: ", recipient)
+        if recipient in users.keys():
+            emit('private_message', {'message': message, 'from': sender}, to=users[recipient])
             store_message_in_db(sender, recipient, message, read_status='Read')
         else:
+            print("Recipient not connected")
             # Store the message in the database
             store_message_in_db(sender, recipient, message, read_status='Unread')
     else:
         raise ValueError('Recipient, message, and sender are required')
 
-def store_message_in_db(sender, recipient, message, status='Unread'):
-    new_message = Message(from_uid=sender, to_uid=recipient, message_text=message, read_status=status)
+def store_message_in_db(sender, recipient, message, read_status='Unread'):
+    new_message = Message(from_uid=sender, to_uid=recipient, message_text=message, read_status=read_status)
     db.session.add(new_message)
     db.session.commit()
 
