@@ -13,4 +13,4 @@ services:
       - ${POSTGRES_PORT}:5432
     volumes:
       - ./postgres/data:/docker-entrypoint-initdb.d
-      - ./postgres/init.sql:/docker-entrypoint-initdb.d/data/init.sql
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
