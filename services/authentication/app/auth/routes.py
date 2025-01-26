@@ -1,14 +1,12 @@
 import requests
-from flask import jsonify, request
+from flask import Blueprint, jsonify, request, current_app
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
-from werkzeug.security import generate_password_hash
 from datetime import datetime, timedelta
 import re
-from . import auth_bp
-from .utils import get_password_hash, verify_password
-from ..models import CredentialsDB
+from ..models import User
+from .. import db
 
-db = CredentialsDB()
+auth_bp = Blueprint('auth', __name__)
 
 USER_MANAGEMENT_SERVICE_URL = "http://localhost:8081/accounts"
 
@@ -30,49 +28,54 @@ def register():
     username = request.json.get('username')
 
     if not email or not password or not username:
-        return jsonify({'error': 'an email, a password, and an username are required'}), 400
+        return jsonify({'error': 'An email, a password, and a username are required'}), 400
 
     if not re.match(r"[^@]+@[^@]+\.[^@]+", email):
-        return jsonify({'error': 'invalid email'}), 400
+        return jsonify({'error': 'Invalid email'}), 400
 
-    if db.get(email):
-        return jsonify({'error': 'email already exists'}), 400
-    
-    password_hash = generate_password_hash(password)
+    user = User.query.filter_by(email=email).first()
+    if user:
+        return jsonify({'error': 'Email already exists'}), 400
 
-    # Save user credentials in the Auth Service database
-    # TODO: Create DB for Auth.service 
-    created_at = datetime.now().strftime('%m/%d/%Y')
-    db.add(email, password_hash, created_at)
+    user = User(email=email)
+    user.set_password(password)
 
-    # Call the user management service to create a user account
+    try:
+        db.session.add(user)
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'error': 'Database error', 'details': str(e)}), 500
+
+    # Call the user management service to create the account
     account_payload = {
         "username": username,
         "email": email,
     }
-    
+
     try:
         response = requests.post(USER_MANAGEMENT_SERVICE_URL, json=account_payload)
         response.raise_for_status()
         created_account = response.json()
     except requests.exceptions.RequestException as e:
+        db.session.delete(user)
+        db.session.commit()
         return jsonify({'error': 'Failed to create account in User Management Service', 'details': str(e)}), 500
 
     return jsonify({'message': 'Account Created', 'account': created_account}), 201
-
-
 
 
 @auth_bp.route('/login', methods=['POST'])
 def login():
     email = request.json.get('email')
     password = request.json.get('password')
-    user = db.get(email)
-    if user is None or not verify_password(password, user['password']):
+
+    user = User.query.filter_by(email=email).first()
+    if user is None or not user.check_password(password):
         return jsonify({'error': 'Unauthorized'}), 401
 
     access_token = create_access_token(identity=email, expires_delta=timedelta(days=1))
-    return jsonify(access_token=access_token)
+    return jsonify(access_token=access_token), 200
 
 
 @auth_bp.route('/verify', methods=['GET'])
@@ -93,11 +96,17 @@ def change_password():
     password = request.json.get('password')
     new_password = request.json.get('newPassword')
 
-    user = db.get(email)
-    if user is None or not verify_password(password, user['password']):
+    user = User.query.filter_by(email=email).first()
+    if user is None or not user.check_password(password):
         return jsonify({'error': 'Unauthorized'}), 401
 
-    new_password_hash = get_password_hash(new_password)
-    db.delete(email)
-    db.add(email, new_password_hash, user['created_at'])
+    user.set_password(new_password)
+
+    try:
+        db = current_app.extensions['sqlalchemy'].db  # Access db from current app context
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'error': 'Database error', 'details': str(e)}), 500
+
     return jsonify({'message': 'Password changed successfully'}), 200
