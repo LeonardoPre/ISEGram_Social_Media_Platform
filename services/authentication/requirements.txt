@@ -3,3 +3,4 @@ bcrypt
 flask-cors
 Flask-JWT-Extended
 Flask-SQLAlchemy
+requests
