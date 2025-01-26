@@ -14,5 +14,7 @@ public interface AccountRepository extends JpaRepository<Account, Integer> {
 
     // Additional custom query methods:
 
-    Account findByUsername(String username); // Example: Find account by username
+    Account findByUsername(String username); // Find account by username
+
+    boolean existsByEmail(String email); // Ensure uniqueness of an email
 }
