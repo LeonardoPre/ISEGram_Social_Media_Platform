@@ -29,19 +29,38 @@ services:
       - "8082:8082"
     depends_on:
       - post-service-db
-    links:
-      - post-service-db:5432
+
+  authentication-service-db:
+    image: postgres
+    container_name: authentication-service-db
+    restart: always
+    environment:
+      POSTGRES_DB: auth_management
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_ROOT_PASSWORD: password
+    ports:
+      - 5434:5432
+    volumes:
+      - authentication-service-db-data:/var/lib/postgresql/data
 
   authentication-service:
     build:
       context: ./services/authentication
       dockerfile: Dockerfile
     container_name: authentication-service
+    restart: always
+    environment:
+      FLASK_APP: run.py
+      FLASK_ENV: production
+      DATABASE_URI: postgresql://postgres:password@authentication-service-db:5432/auth_management
+      DB_HOST: authentication-service-db
+      DB_PORT: 5432
     ports:
-      - "5001:5000"
-    volumes:
-      - ./services/authentication/app/credentials.db:/app/credentials.db
-    command: flask --debug run -h 0.0.0.0
+      - "5001:5001"
+    depends_on:
+      - authentication-service-db
+    entrypoint: ["/app/entrypoint.sh"]
 
   user-service-db:
     image: postgres
@@ -70,8 +89,6 @@ services:
       - "8081:8081"
     depends_on:
       - user-service-db
-    links:
-      - user-service-db:5432
 
   newsfeed-service:
     build:
@@ -103,3 +120,4 @@ services:
 volumes:
   post-service-db-data:
   user-service-db-data:
+  authentication-service-db-data:
