@@ -7,3 +7,5 @@ requests
 flask-sqlalchemy
 flask-migrate
 psycopg2-binary
+itsdangerous
+flask-mail

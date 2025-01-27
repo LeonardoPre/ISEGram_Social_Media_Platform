@@ -1,10 +1,12 @@
 import requests
-from flask import Blueprint, jsonify, request, current_app
+import re
+from flask import Blueprint, jsonify, request, current_app, url_for, render_template
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
 from datetime import datetime, timedelta
-import re
+
 from ..models import User
 from .. import db
+from .email_verification import confirm_token, generate_token, send_email
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -61,6 +63,13 @@ def register():
         db.session.delete(user)
         db.session.commit()
         return jsonify({'error': 'Failed to create account in User Management Service', 'details': str(e)}), 500
+    
+    # Send email confirmation
+    token = generate_token(user.email)
+    confirm_url = url_for("confirm", token=token, _external=True)
+    html = render_template("../templates/confirm_email.html", confirm_url=confirm_url)
+    subject = "Isegram:Please confirm your email"
+    send_email(user.email, subject, html)
 
     return jsonify({'message': 'Account Created', 'account': created_account}), 201
 
@@ -73,15 +82,47 @@ def login():
     user = User.query.filter_by(email=email).first()
     if user is None or not user.check_password(password):
         return jsonify({'error': 'Unauthorized'}), 401
+    
+    #if user has not confirmed his email yet
+    if user.is_confirmed is False:
+        return jsonify({'error': 'Email not confirmed'}), 401
 
     access_token = create_access_token(identity=email, expires_delta=timedelta(days=1))
     return jsonify(access_token=access_token), 200
 
 
+@auth_bp.route("/confirm")
+def confirm_email(token):
+    email = confirm_token(token)
+    if email is False:
+        return jsonify({'message': 'The confirmation link is invalid or has expired'}), 401
+
+    user = User.query.filter_by(email=email).first_or_404("User not found")
+    
+    if user.is_confirmed:
+        return jsonify({'message': 'Email already confirmed'}), 200
+
+    user.is_confirmed = True
+    try:
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'error': 'Database error', 'details': str(e)}), 500
+
+    return jsonify({'message': 'Email confirmed successfully'}), 200
+    
+
+
 @auth_bp.route('/verify', methods=['GET'])
 @jwt_required()
 def verify():
+    """
+    Verify the JWT token and check if the user's email is confirmed.
+    """
     current_user = get_jwt_identity()
+    user = User.query.filter_by(email=current_user).first_or_404("User not found")
+    if not user.is_confirmed:
+        return jsonify({'error': 'Email not confirmed'}), 401
     return jsonify({'message': 'Token is valid', 'user': current_user}), 200
 
 
