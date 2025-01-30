@@ -54,8 +54,6 @@ services:
       FLASK_APP: run.py
       FLASK_ENV: production
       DATABASE_URI: postgresql://postgres:password@authentication-service-db:5432/auth_management
-      DB_HOST: authentication-service-db
-      DB_PORT: 5432
     ports:
       - "5001:5001"
     depends_on:
