@@ -2,12 +2,16 @@ FROM python:3.13.0-slim-bullseye
 
 WORKDIR /app
 
-COPY app /app/
 
-RUN pip install --no-cache-dir -r /app/requirements.txt
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+RUN apt-get update && apt-get install -y netcat && rm -rf /var/lib/apt/lists/*
 
-EXPOSE 8083
+COPY . .
 
-ENV FLASK_APP=auth.py
+EXPOSE 5001
 
-CMD ["flask", "--debug", "run", "-h", "0.0.0.0"]
+ENV FLASK_APP=run.py
+ENV FLASK_ENV=production
+
+ENTRYPOINT ["/app/entrypoint.sh"]

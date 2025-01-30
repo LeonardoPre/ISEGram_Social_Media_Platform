@@ -6,6 +6,17 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   background-color: #fff;
   margin: 0 auto;
+
+  .buttonContainer {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .linkToRegistration {
+    all: unset;
+  }
 }
 
 .heading {
@@ -25,14 +36,6 @@
   border-radius: 8px;
   color: white;
   cursor: pointer;
-}
-
-.buttonContainer {
-  margin-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px; /* Space between buttons */
-  vertical-align: middle;
 }
 
 .error {

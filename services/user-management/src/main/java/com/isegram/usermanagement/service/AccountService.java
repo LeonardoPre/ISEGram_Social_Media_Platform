@@ -13,6 +13,7 @@ import com.isegram.usermanagement.entity.Account;
 import com.isegram.usermanagement.repository.AccountRepository;
 import com.isegram.usermanagement.response.AccountResponse;
 
+import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
 
 /*
@@ -69,6 +70,10 @@ public class AccountService {
     }
 
     public AccountResponse createAccount(Account newAccount) {
+
+        if (accountRepository.existsByEmail(newAccount.getEmail())) {
+            throw new EntityExistsException("An account with this email already exists");
+        }
 
         newAccount.setCreatedAt(LocalDateTime.now());
         newAccount.setUpdatedAt(LocalDateTime.now());

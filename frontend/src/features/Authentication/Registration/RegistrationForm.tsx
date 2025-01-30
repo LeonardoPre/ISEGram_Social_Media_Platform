@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../InputCredentials/FormButton';
-import styles from '../Form.module.css';
+import styles from '../Form.module.scss';
 import { Link, useNavigate } from 'react-router-dom';
 
 type Props = {

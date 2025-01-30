@@ -1,0 +1,11 @@
+Flask
+bcrypt
+flask-cors
+Flask-JWT-Extended
+Flask-SQLAlchemy
+requests
+flask-sqlalchemy
+flask-migrate
+psycopg2-binary
+itsdangerous
+flask-mail

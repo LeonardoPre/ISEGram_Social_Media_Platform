@@ -23,9 +23,6 @@ export default function App() {
     if (!user.account.id) dispatch(loadUser(accountId));
   }, [user, dispatch]);
 
-  // TODO: Build better loading screen ...
-  if (!user.account.id) return <div>Loading...</div>;
-
   return (
     <div className={styles.app}>
       <BrowserRouter>

@@ -2,71 +2,76 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
-import { Button } from '../InputCredentials/FormButton';
-import styles from '../Form.module.css';
+import { Button } from '../../../ui';
 import { useAuth } from '../../../hooks/AuthProvider';
+import styles from '../Form.module.scss';
 
 export const LoginForm = () => {
   const { loginAction } = useAuth();
-  const [tempEmail, setTempEmail] = useState('');
-  const [tempPassword, setTempPassword] = useState('');
-  const [emailError, setEmailError] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
 
   const handleTempEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setTempEmail(e.target.value);
-    setEmailError('');
-    setErrorMessage('');
+    setEmail(e.target.value);
+    setError('');
+    setError('');
   };
 
   const handleTempPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setTempPassword(e.target.value);
-    setErrorMessage('');
+    setPassword(e.target.value);
+    setError('');
   };
 
+  // TODO: (Optional) Valide in backend?
   const validateEmail = (email: string) => {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(String(email).toLowerCase());
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!validateEmail(tempEmail)) {
-      setEmailError('Invalid email address');
+
+    if (!validateEmail(email)) {
+      setError('Invalid email address');
       return;
     }
-    const success = await loginAction({ email: tempEmail, password: tempPassword });
-    if (!success) {
-      setErrorMessage('Email or Password is wrong!');
-    }
+
+    const success = await loginAction({ email: email, password: password });
+
+    if (!success) setError('Email or Password is wrong!');
   };
 
   return (
-    <div className={styles.card}>
-      <form onSubmit={handleSubmit}>
-        <EmailInput
-          id="emailForm"
-          label="Email address"
-          placeholder="Enter email"
-          value={tempEmail}
-          onChange={handleTempEmailChange}
-        />
-        {emailError && <div className={styles.error}>{emailError}</div>}
-        <PasswordInput
-          id="passwordForm"
-          label="Password"
-          placeholder="Password"
-          value={tempPassword}
-          onChange={handleTempPasswordChange}
-        />
-        {errorMessage && <div className={styles.error}>{errorMessage}</div>}
-        <div className={styles.buttonContainer}>
-          <Button label="Submit" type="submit" className={`${styles.submit} btn btn-primary`} />
-          <Link to="/register" className={`${styles.linkButton} btn btn-secondary`}>
+    <form className={styles.card} onSubmit={handleSubmit} id="login-form">
+      <EmailInput
+        id="emailForm"
+        label="Email address"
+        placeholder="Enter email"
+        value={email}
+        onChange={handleTempEmailChange}
+      />
+
+      <PasswordInput
+        id="passwordForm"
+        label="Password"
+        placeholder="Password"
+        value={password}
+        onChange={handleTempPasswordChange}
+      />
+
+      {error && <div className={styles.error}>{error}</div>}
+
+      <div className={styles.buttonContainer}>
+        <Button type="submit" form="login-form">
+          Login
+        </Button>
+        <Button>
+          <Link to="/register" className={styles.linkToRegistration}>
             Create New Account
           </Link>
-        </div>
-      </form>
-    </div>
+        </Button>
+      </div>
+    </form>
   );
 };
