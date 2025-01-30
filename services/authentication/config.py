@@ -10,7 +10,7 @@ class Config:
     SECURITY_PASSWORD_SALT = os.getenv("SECURITY_PASSWORD_SALT", default="au719a12dadjß0aaaaaaaa")
 
     # Database configuration
-    SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URI', 'postgresql://postgres:password@localhost:5434/auth_management')
+    SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URI', 'postgresql://postgres:password@authentication-service-db:5434/auth_management')
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     #Mail Logic
