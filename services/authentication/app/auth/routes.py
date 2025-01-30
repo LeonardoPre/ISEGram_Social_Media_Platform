@@ -10,7 +10,7 @@ from .email_verification import confirm_token, generate_token, send_email
 
 auth_bp = Blueprint('auth', __name__)
 
-USER_MANAGEMENT_SERVICE_URL = "http://localhost:8081/accounts"
+USER_MANAGEMENT_SERVICE_URL = "http://user-service:8081/accounts"
 
 @auth_bp.route('/health', methods=['GET'])
 def health_check():
