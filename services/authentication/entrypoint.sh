@@ -1,13 +1,19 @@
-#!/bin/bash
+#!/bin/sh
+
 echo "Waiting for the database to be ready..."
-while ! nc -z $DB_HOST $DB_PORT; do
-  sleep 1
+
+# Wait until the database is available
+until nc -z -v -w30 authentication-service-db 5432; do
+  echo "Waiting for database..."
+  sleep 5
 done
+
 echo "Database is ready!"
 
-# Run migrations only if necessary
+# Run migrations
 echo "Running database migrations..."
-flask db upgrade || echo "Migrations are already applied."
+flask db upgrade
 
+# Start the application
 echo "Starting Flask app..."
 exec flask run --host=0.0.0.0 --port=5001
