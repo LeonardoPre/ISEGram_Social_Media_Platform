@@ -85,9 +85,11 @@ def login():
     if user is None or not user.check_password(password):
         return jsonify({'error': 'Unauthorized'}), 401
     
-    #if user has not confirmed his email yet
-    if user.is_confirmed is False:
-        return jsonify({'error': 'Email not confirmed'}), 401
+    # Commented out until email verification is fixed.
+
+    # If user has not confirmed his email yet
+    # if user.is_confirmed is False:
+    #     return jsonify({'error': 'Email not confirmed'}), 401
 
     access_token = create_access_token(identity=email, expires_delta=timedelta(days=1))
     return jsonify(access_token=access_token), 200
@@ -105,6 +107,7 @@ def confirm_email(token):
         return jsonify({'message': 'Email already confirmed'}), 200
 
     user.is_confirmed = True
+    
     try:
         db.session.commit()
     except Exception as e:
