@@ -2,16 +2,16 @@ FROM python:3.13.0-slim-bullseye
 
 WORKDIR /app
 
+
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
-RUN apt-get update && apt-get install -y netcat && apt-get clean
+RUN apt-get update && apt-get install -y netcat && rm -rf /var/lib/apt/lists/*
 
 COPY . .
 
 EXPOSE 5001
 
 ENV FLASK_APP=run.py
-ENV FLASK_ENV=development
+ENV FLASK_ENV=production
 
-CMD ["flask", "run", "--host=0.0.0.0", "--port=5001"]
+ENTRYPOINT ["/app/entrypoint.sh"]
