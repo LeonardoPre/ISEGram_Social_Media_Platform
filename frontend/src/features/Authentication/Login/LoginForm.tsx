@@ -43,35 +43,37 @@ export const LoginForm = () => {
   };
 
   return (
-    <form className={styles.card} onSubmit={handleSubmit} id="login-form">
-      <EmailInput
-        id="emailForm"
-        label="Email address"
-        placeholder="Enter email"
-        value={email}
-        onChange={handleTempEmailChange}
-      />
+    <div className={styles.formWrapper}>
+      <p className={styles.title}>Login</p>
 
-      <PasswordInput
-        id="passwordForm"
-        label="Password"
-        placeholder="Password"
-        value={password}
-        onChange={handleTempPasswordChange}
-      />
+      <form className={styles.form} onSubmit={handleSubmit} id="login-form">
+        <EmailInput
+          id="email-input"
+          placeholder="Enter your email"
+          value={email}
+          onChange={handleTempEmailChange}
+        />
 
-      {error && <div className={styles.error}>{error}</div>}
+        <PasswordInput
+          id="password-input"
+          placeholder="Enter your password"
+          value={password}
+          onChange={handleTempPasswordChange}
+        />
 
-      <div className={styles.buttonContainer}>
-        <Button type="submit" form="login-form">
-          Login
-        </Button>
-        <Button>
-          <Link to="/register" className={styles.linkToRegistration}>
-            Create New Account
-          </Link>
-        </Button>
-      </div>
-    </form>
+        {error && <div className={styles.error}>{error}</div>}
+
+        <div className={styles.buttonContainer}>
+          <Button type="submit" form="login-form">
+            Login
+          </Button>
+          <Button>
+            <Link to="/register" className={styles.link}>
+              Create New Account
+            </Link>
+          </Button>
+        </div>
+      </form>
+    </div>
   );
 };
