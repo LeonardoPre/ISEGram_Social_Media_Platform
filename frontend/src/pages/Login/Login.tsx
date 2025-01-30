@@ -8,7 +8,7 @@ export const Login = () => {
         <span className={styles.ise}>ISE</span>
         <span className={styles.gram}>gram</span>
       </div>
-      <LoginForm />;
+      <LoginForm />
     </div>
   );
 };
