@@ -64,12 +64,14 @@ def register():
         db.session.commit()
         return jsonify({'error': 'Failed to create account in User Management Service', 'details': str(e)}), 500
     
+    # TODO: Fix bug
+    
     # Send email confirmation
-    token = generate_token(user.email)
-    confirm_url = url_for("confirm", token=token, _external=True)
-    html = render_template("../templates/confirm_email.html", confirm_url=confirm_url)
-    subject = "Isegram:Please confirm your email"
-    send_email(user.email, subject, html)
+    # token = generate_token(user.email)
+    # confirm_url = url_for("confirm", token=token, _external=True)
+    # html = render_template("../templates/confirm_email.html", confirm_url=confirm_url)
+    # subject = "Isegram:Please confirm your email"
+    # send_email(user.email, subject, html)
 
     return jsonify({'message': 'Account Created', 'account': created_account}), 201
 
@@ -111,7 +113,6 @@ def confirm_email(token):
 
     return jsonify({'message': 'Email confirmed successfully'}), 200
     
-
 
 @auth_bp.route('/verify', methods=['GET'])
 @jwt_required()
