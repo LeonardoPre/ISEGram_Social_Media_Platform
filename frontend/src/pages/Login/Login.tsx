@@ -4,7 +4,10 @@ import styles from './Login.module.scss';
 export const Login = () => {
   return (
     <div className={styles.loginPage}>
-      <h1 className={styles.heading}>ISEgram</h1>
+      <div className={styles.heading}>
+        <span className={styles.ise}>ISE</span>
+        <span className={styles.gram}>gram</span>
+      </div>
       <LoginForm />;
     </div>
   );

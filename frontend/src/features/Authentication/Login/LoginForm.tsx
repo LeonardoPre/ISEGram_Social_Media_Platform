@@ -12,17 +12,6 @@ export const LoginForm = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  const handleTempEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setEmail(e.target.value);
-    setError('');
-    setError('');
-  };
-
-  const handleTempPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPassword(e.target.value);
-    setError('');
-  };
-
   // TODO: (Optional) Valide in backend?
   const validateEmail = (email: string) => {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -49,25 +38,29 @@ export const LoginForm = () => {
       <form className={styles.form} onSubmit={handleSubmit} id="login-form">
         <EmailInput
           id="email-input"
-          placeholder="Enter your email"
+          placeholder="✉️ Enter your email"
           value={email}
-          onChange={handleTempEmailChange}
+          onChange={(e) => {
+            setEmail(e.target.value);
+          }}
         />
 
         <PasswordInput
           id="password-input"
-          placeholder="Enter your password"
+          placeholder="🔑 Enter your password"
           value={password}
-          onChange={handleTempPasswordChange}
+          onChange={(e) => {
+            setPassword(e.target.value);
+          }}
         />
 
         {error && <div className={styles.error}>{error}</div>}
 
         <div className={styles.buttonContainer}>
-          <Button type="submit" form="login-form">
+          <Button type="submit" form="login-form" style={{ borderRadius: '0.5rem' }}>
             Login
           </Button>
-          <Button>
+          <Button style={{ borderRadius: '0.5rem' }}>
             <Link to="/register" className={styles.link}>
               Create New Account
             </Link>
