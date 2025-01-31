@@ -67,10 +67,13 @@ export function RegistrationForm() {
         {/* {successMessage && <div className={styles.success}>{successMessage}</div>} */}
 
         <div className={styles.buttonContainer}>
-          <Button type="submit" form="registration-form" style={{ borderRadius: '0.5rem' }}>
+          <Button
+            type="submit"
+            form="registration-form"
+            style={{ borderRadius: '0.5rem', fontSize: '1rem' }}>
             Register
           </Button>
-          <Button style={{ borderRadius: '0.5rem' }}>
+          <Button style={{ borderRadius: '0.5rem', fontSize: '1rem' }}>
             <Link to="/login" className={styles.link}>
               Already have an account? Login
             </Link>

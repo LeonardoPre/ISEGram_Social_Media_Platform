@@ -57,10 +57,13 @@ export const LoginForm = () => {
         {error && <div className={styles.error}>{error}</div>}
 
         <div className={styles.buttonContainer}>
-          <Button type="submit" form="login-form" style={{ borderRadius: '0.5rem' }}>
+          <Button
+            type="submit"
+            form="login-form"
+            style={{ borderRadius: '0.5rem', fontSize: '1rem' }}>
             Login
           </Button>
-          <Button style={{ borderRadius: '0.5rem' }}>
+          <Button style={{ borderRadius: '0.5rem', fontSize: '1rem' }}>
             <Link to="/register" className={styles.link}>
               Create New Account
             </Link>
