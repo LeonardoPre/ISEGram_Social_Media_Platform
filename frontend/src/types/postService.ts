@@ -1,6 +1,6 @@
 export type Post = {
-  postId: string;
-  profileId: string;
+  postId: string | null;
+  profileId: string | null;
   body: string; // For now just text posts.
   createdAt: Date;
   updatedAt: Date;
