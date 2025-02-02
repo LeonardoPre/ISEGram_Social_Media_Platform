@@ -1,14 +1,7 @@
 import { createSlice, UnknownAction } from '@reduxjs/toolkit';
 import { Dispatch } from 'react';
 import { Post } from '../../types/postService';
-import {
-  //getAllPosts,
-  getPostById,
-  //getPostsByUserId,
-  //  createPost,
-  //  updatePostById,
-  //  deletePostById,
-} from '../../services/apiPostManagement';
+import { getPostById, createPost } from '../../services/apiPostManagement';
 
 // Initialize the state.
 
@@ -17,10 +10,10 @@ type postState = Post;
 const initialState: postState = {
   postId: null,
   profileId: null,
-  body: '[body]',
-  createdAt: new Date('2024-05-02T17:13:00.616Z'),
-  updatedAt: new Date('2024-05-02T17:13:00.616Z'),
-  sharedWith: '[sharedWith]',
+  body: 'What are you thinking about?',
+  createdAt: null,
+  updatedAt: null,
+  sharedWith: 'None',
   likesCount: 0,
   commentsCount: 0,
 };
@@ -67,36 +60,28 @@ export function loadPost(postId: number) {
         return;
       }
 
-      //const profileData = await getPostById(postData.id);
-
       const post: Post = postData;
 
       dispatch({ type: 'post/loadPost', payload: post });
     } catch (error) {
       console.error('Failed to load post:', error);
-
-      // TODO: Optional: Dispatch an error action
-      // dispatch({ type: 'user/loadUserFailed', error });
     }
   };
 }
 
-/* export function updateUser(updatedUser: User) {
-  const { account, profile } = updatedUser;
-
+export function createNewPost(newPost: Post) {
   return async function (dispatch: Dispatch<UnknownAction>) {
-    if (!account.id || !profile.id) throw new Error('Account ID or Profile ID is not defined');
+    if (!newPost.profileId) throw new Error('Profile ID not provided for the post.');
+    try {
+      const postData = await createPost(newPost);
 
-    const updatedAccount: Account = await updateAccountById(account, account.id);
+      const post: Post = postData;
 
-    const updatedProfile: Profile = await updateProfileById(profile, profile.id);
-
-    const updatedUser: User = { account: updatedAccount, profile: updatedProfile };
-
-    dispatch({ type: 'user/updateUser', payload: updatedUser });
+      dispatch({ type: 'post/createPost', payload: post });
+    } catch (error) {
+      console.error('Failed to create post:', error);
+    }
   };
-} */
-
-//export const { loadPost } = postSlice.actions;
+}
 
 export default postSlice.reducer;

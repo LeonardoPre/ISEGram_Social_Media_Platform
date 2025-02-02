@@ -1,6 +1,6 @@
 import { Post } from '../types/postService';
 
-const API_BASE_URL_POSTS = 'http://localhost:8080/posts';
+const API_BASE_URL_POSTS = 'http://localhost:8082/posts';
 //const API_BASE_URL_PROFILES = 'http://localhost:8081/profiles';
 
 // Accounts
@@ -10,6 +10,7 @@ export async function getAllPosts(): Promise<Post[]> {
     const response = await fetch(API_BASE_URL_POSTS);
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
     const data: Post[] = await response.json();
+    console.log(data);
 
     return data;
   } catch (error) {

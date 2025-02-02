@@ -12,6 +12,6 @@ import java.util.List;
 @Repository
 public interface LikeRepository extends CrudRepository<LikeEntity, Long> {
 
-    @Query("SELECT count(l) from LikeEntity l where l.postEntity = ?1 and l.user_id = ?2")
+    @Query("SELECT count(l) from LikeEntity l where l.postEntity = ?1 and l.profileId = ?2")
     Integer checkIfLikeAlreadyExists(PostEntity postEntity, Long userId);
 }

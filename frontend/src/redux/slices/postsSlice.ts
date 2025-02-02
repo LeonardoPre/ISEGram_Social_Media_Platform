@@ -27,6 +27,7 @@ export function loadAllPosts() {
   return async function (dispatch: Dispatch<UnknownAction>) {
     try {
       const postData = await getAllPosts();
+      console.log(postData);
 
       if (!postData || postData.length === 0) {
         console.error('No post found in the database.');
@@ -34,6 +35,7 @@ export function loadAllPosts() {
       }
 
       const posts: Post[] = postData;
+      console.log(posts);
 
       dispatch({ type: 'posts/loadPosts', payload: posts });
     } catch (error) {

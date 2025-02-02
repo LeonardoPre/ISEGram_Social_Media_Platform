@@ -2,6 +2,12 @@ import { MouseEventHandler, useState } from 'react';
 import { FormGroup, FormControlLabel, Switch } from '@mui/material';
 import { Button } from '../../../ui';
 import styles from './CreatePostModal.module.scss';
+import { Post } from '../../../types/postService';
+import { createNewPost } from '../../../redux/slices/postSlice';
+import { useAppDispatch } from '../../../redux/store';
+import { RootState } from '../../../redux/store';
+import { useSelector } from 'react-redux';
+//import { create } from '@mui/material/styles/createTransitions';
 
 type Props = {
   isOpen: boolean;
@@ -9,7 +15,35 @@ type Props = {
 };
 
 export function CreatePostModal({ isOpen, onClose }: Props) {
+  const dispatch = useAppDispatch();
   const [isPrivate, setIsPrivate] = useState(false);
+  const [body, setBody] = useState("");
+
+  const userId = useSelector((state: RootState) => state.user.profile.id);
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault(); // Prevent default form submission behavior
+
+    if (!userId) {
+      console.error("User ID is missing.");
+      return;
+    }
+
+    const newPost: Post = {
+      postId: null,
+      profileId: userId,
+      body: body,
+      createdAt: null,
+      updatedAt: null,
+      sharedWith: 'None',
+      likesCount: 0,
+      commentsCount: 0,
+    };
+
+    dispatch(createNewPost(newPost)); // Dispatch Redux action
+    setBody("");
+    onClose(); // Close modal after post creation
+  }
 
   function handlePrivacyState() {
     setIsPrivate((isPrivate) => !isPrivate);
@@ -29,10 +63,10 @@ export function CreatePostModal({ isOpen, onClose }: Props) {
             label={`${isPrivate ? 'Private' : 'Public'}`}
           />
         </FormGroup>
-        <input className={styles.input} placeholder="What are you thinking about?" />
+        <input className={styles.input} placeholder="What's on your mind?" value={body} onChange={(e) => setBody(e.target.value)}/>
         <div className={styles.actionsContainer}>
           <Button onClick={onClose}>Cancel</Button>
-          <Button>Create</Button>
+          <Button onClick={handleSubmit}>Create</Button>
         </div>
       </div>
     </div>

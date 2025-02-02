@@ -7,23 +7,40 @@ import styles from './Feed.module.scss';
 //import { dummyPosts } from '../../../assets/dummyData';
 import { CreatePostModal } from '../CreatePostModal/CreatePostModal';
 import { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-//import { getAllPosts } from '../../../services/apiPostManagement';
-import { loadAllPosts } from '../../../redux/slices/postsSlice';
-//import { Post } from '../../../types/postService';
+import { Post } from '../../../types/postService';
+import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/store';
+
+const API_BASE_URL_POSTS = 'http://localhost:8082/posts';
 
 export function Feed() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const dispatch = useDispatch();
-  const posts = useSelector((state: RootState) => state.posts);
-  const [isLoading] = useState(true);
-  const [error] = useState<string | null>(null);
+
+  const [error, setError] = useState();
+  const [isLoading, setIsLoading] = useState(false);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const user = useSelector((state: RootState) => state.user.profile.id);
 
   useEffect(() => {
 
-    loadAllPosts();
-  }, [dispatch]); // Runs once on mount
+    const fetchPosts = async() => {
+
+      setIsLoading(true);
+
+      try{
+        const response = await fetch(`${API_BASE_URL_POSTS}/user/${user}`);
+        const posts = (await response.json()) as Post[];
+        console.log(posts);
+        setPosts(posts);
+      } catch (e: any) {
+        setError(e);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchPosts();
+  }, []); 
 
   function handleOpenModal() {
     setIsModalOpen(true);
@@ -48,7 +65,7 @@ export function Feed() {
 
       <Divider />
 
-      <CreatePostModal isOpen={isModalOpen} onClose={handleCloseModal} />
+      <CreatePostModal isOpen={isModalOpen} onClose={handleCloseModal}/>
 
       {/*
        * 3. Add filter bar to modify the post array
