@@ -1,0 +1,72 @@
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Take up half of the chat bar */
+    border-top: 1px solid #ddd;
+    background-color: #fff;
+}
+
+.chat-header {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    background-color: var(--color-background-100);
+}
+
+.chat-history {
+    flex: 1;
+    overflow-y: auto; /* Make the chat history scrollable */
+    padding: 10px;
+}
+
+.chat-message {
+    display: block; /* Ensure each message is a block element */
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 50%; /* At most half the chat bar */
+    word-wrap: break-word; /* Break long words to fit within the max-width */
+}
+
+.chat-message.sent {
+    background-color: var(--color-contrast-700);
+    align-self: flex-end; /* Align sent messages to the right */
+    text-align: right;
+    color: white;
+}
+
+.chat-message.received {
+    background-color: #f1f0f0;
+    align-self: flex-end; /* Align received messages to the right */
+    text-align: left;
+    margin-left: auto; /* Push received messages to the right */
+}
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    background-color: #fff;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 10px;
+    font-size: 1.2em; /* Increased font size */
+}
+
+.chat-input button {
+    padding: 10px 20px;
+    border: 2px solid black; /* Added black outline */
+    background-color: var(--color-primary);
+    color: black;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2em; /* Increased font size */
+}
+
+.chat-input button:hover {
+    background-color: var(--color-primary-dark);
+}
