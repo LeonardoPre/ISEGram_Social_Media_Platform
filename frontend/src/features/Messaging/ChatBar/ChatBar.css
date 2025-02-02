@@ -1,0 +1,70 @@
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+.leftMenu {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 25%; /* Fixed width of 25% */
+    height: 100vh; /* Full height of the viewport */
+    background-color: var(--color-background-100);
+    color: var(--color-text-dark);
+    border-right: 1px solid #ddd;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    border-radius: 0.5rem;
+    margin: 0.5rem;
+}
+
+.chat-list {
+    flex: 1;
+    overflow-y: auto; /* Make the chat list scrollable */
+    padding: 10px;
+}
+
+.chat-item {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.chat-item:hover {
+    background-color: #e0e0e0;
+}
+
+.chat-name {
+    font-weight: bold;
+}
+
+.chat-last-message {
+    color: #888;
+    font-size: 0.9em;
+}
+
+.chat-window-container {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #ddd;
+    background-color: #fff;
+    transition: height 0.3s ease;
+    height: 50%; /* Take up half of the chat bar */
+}
+
+.chat-window-container.minimized {
+    height: 30px; /* Height when minimized */
+}
+
+.minimize-button {
+    align-self: flex-end;
+    padding: 5px 10px;
+    margin: 10px;
+    border: none;
+    background-color: grey;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.minimize-button:hover {
+    background-color: var(--color-primary-dark);
+}

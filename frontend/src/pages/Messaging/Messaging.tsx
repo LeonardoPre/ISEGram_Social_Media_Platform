@@ -1,5 +1,64 @@
-//for debugging only
+import React, { useState } from 'react';
+import ChatBar from '../../features/Messaging/ChatBar/ChatBar';
 
-export const Messaging = () => {
-  return <h1>ISEgram</h1>;
+interface Chat {
+  id: number;
+  name: string;
+  lastMessage: string;
+}
+
+interface Message {
+  id: number;
+  text: string;
+  sender: string;
+  chatId: number;
+}
+
+export const Messaging: React.FC = () => {
+  const [chats, setChats] = useState<Chat[]>([
+    { id: 1, name: 'Leo', lastMessage: 'Hello' },
+    { id: 2, name: 'Bob', lastMessage: 'Hi' },
+  ]);
+
+  const [messages, setMessages] = useState<Message[]>([
+    { id: 1, text: 'Hello', sender: 'Leo', chatId: 1 },
+    { id: 2, text: 'Hi', sender: 'Bob', chatId: 2 },
+  ]);
+
+  const [selectedChatId, setSelectedChatId] = useState<number | null>(null);
+  const [isChatWindowMinimized, setIsChatWindowMinimized] = useState<boolean>(false);
+
+  const handleSelectChat = (chatId: number) => {
+    setSelectedChatId(chatId);
+  };
+
+  const handleSendMessage = (message: string) => {
+    if (selectedChatId !== null) {
+      setMessages([
+        ...messages,
+        { id: messages.length + 1, text: message, sender: 'You', chatId: selectedChatId },
+      ]);
+    }
+  };
+
+  const toggleChatWindow = () => {
+    setIsChatWindowMinimized(!isChatWindowMinimized);
+  };
+
+  const filteredMessages =
+    selectedChatId !== null ? messages.filter((msg) => msg.chatId === selectedChatId) : [];
+
+  return (
+    <ChatBar
+      chats={chats}
+      messages={filteredMessages}
+      selectedChatId={selectedChatId}
+      onSelectChat={handleSelectChat}
+      onSendMessage={handleSendMessage}
+      isChatWindowMinimized={isChatWindowMinimized}
+      toggleChatWindow={toggleChatWindow}
+    />
+  );
 };
+
+export default Messaging;
