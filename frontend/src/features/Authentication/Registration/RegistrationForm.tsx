@@ -3,7 +3,7 @@ import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../../../ui';
 import styles from '../Form.module.scss';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link /*, useNavigate*/ } from 'react-router-dom';
 import { UsernameInput } from '../InputCredentials/UsernameInput';
 import { RootState, useAppDispatch } from '../../../redux/store';
 import { registerNewUser } from '../../../redux/slices/authenticationSlice';
@@ -11,7 +11,7 @@ import { NewUserCredentials } from '../../../types/authenticationService';
 import { useSelector } from 'react-redux';
 
 export function RegistrationForm() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate(); // TODO: Maybe navigate to create profile page?
   const dispatch = useAppDispatch();
   const { message } = useSelector((store: RootState) => store.authentication);
 

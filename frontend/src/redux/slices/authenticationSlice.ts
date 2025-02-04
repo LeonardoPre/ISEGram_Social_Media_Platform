@@ -74,11 +74,13 @@ export function registerNewUser(newUserCredentials: NewUserCredentials) {
 
       dispatch({ type: 'authentication/setMessage', payload: message });
     } catch (error: unknown) {
-      console.error('Failed to register user:', error);
+      let errorMessage = 'Registration failed!';
+
+      if (error instanceof Error) errorMessage = error.message;
 
       dispatch({
         type: 'authentication/setError',
-        payload: error.response?.data?.message || 'Registration failed!',
+        payload: errorMessage,
       });
     }
   };
@@ -91,11 +93,13 @@ export function authenticateUser(credentials: LoginCredentials) {
       dispatch({ type: 'authentication/setAccessToken', payload: access_token });
       dispatch(verifyTokenFromStorage());
     } catch (error: unknown) {
-      console.error('Failed to login user:', error);
+      let errorMessage = 'Login failed!';
+
+      if (error instanceof Error) errorMessage = error.message;
 
       dispatch({
         type: 'authentication/setError',
-        payload: error.response?.data?.message || 'Login failed!',
+        payload: errorMessage,
       });
     }
   };
