@@ -12,7 +12,7 @@ export function EmailInput({ id, placeholder, value, onChange }: Props) {
   return (
     <input
       className={styles.input}
-      type="email"
+      type="text"
       id={id}
       placeholder={placeholder}
       value={value}
