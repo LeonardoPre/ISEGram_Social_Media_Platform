@@ -1,13 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../../../ui';
 import styles from '../Form.module.scss';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link /*, useNavigate*/ } from 'react-router-dom';
 import { UsernameInput } from '../InputCredentials/UsernameInput';
+import { RootState, useAppDispatch } from '../../../redux/store';
+import { registerNewUser } from '../../../redux/slices/authenticationSlice';
+import { NewUserCredentials } from '../../../types/authenticationService';
+import { useSelector } from 'react-redux';
 
 export function RegistrationForm() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate(); // TODO: Maybe navigate to create profile page?
+  const dispatch = useAppDispatch();
+  const { message } = useSelector((store: RootState) => store.authentication);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -23,10 +29,13 @@ export function RegistrationForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateEmail(email)) return;
+    if (!validateEmail(email)) {
+      setError('Enter a valid Email!');
+      return;
+    }
 
-    const newUser = { email, password, username };
-    console.log(newUser);
+    const newUserCredentials: NewUserCredentials = { email, password, username };
+    dispatch(registerNewUser(newUserCredentials));
   };
 
   return (
@@ -42,7 +51,6 @@ export function RegistrationForm() {
             setEmail(e.target.value);
           }}
         />
-        {error && <div className={styles.error}>{error}</div>}
 
         <PasswordInput
           id="password-input"
@@ -64,13 +72,18 @@ export function RegistrationForm() {
 
         {error && <div className={styles.error}>{error}</div>}
 
+        {message && <div className={styles.error}>{message}</div>}
+
         {/* {successMessage && <div className={styles.success}>{successMessage}</div>} */}
 
         <div className={styles.buttonContainer}>
-          <Button type="submit" form="registration-form" style={{ borderRadius: '0.5rem' }}>
+          <Button
+            type="submit"
+            form="registration-form"
+            style={{ borderRadius: '0.5rem', fontSize: '1rem' }}>
             Register
           </Button>
-          <Button style={{ borderRadius: '0.5rem' }}>
+          <Button style={{ borderRadius: '0.5rem', fontSize: '1rem' }}>
             <Link to="/login" className={styles.link}>
               Already have an account? Login
             </Link>

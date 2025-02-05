@@ -39,7 +39,7 @@ def register():
     if user:
         return jsonify({'error': 'Email already exists'}), 400
 
-    user = User(email=email)
+    user = User(email=email, username=username)
     user.set_password(password)
 
     try:
@@ -125,9 +125,14 @@ def verify():
     """
     current_user = get_jwt_identity()
     user = User.query.filter_by(email=current_user).first_or_404("User not found")
-    if not user.is_confirmed:
-        return jsonify({'error': 'Email not confirmed'}), 401
-    return jsonify({'message': 'Token is valid', 'user': current_user}), 200
+
+    # Commented out until email verification is fixed.
+
+    # if not user.is_confirmed:
+    #     return jsonify({'error': 'Email not confirmed'}), 401
+    
+    return jsonify({'message': 'Token is valid', 'user': {"email": current_user, "username": user.username}}), 200
+
 
 
 @auth_bp.route('/password/reset', methods=['POST'])

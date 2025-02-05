@@ -109,7 +109,7 @@ const userSlice = createSlice({
   },
 });
 
-// Custom action creators returning thunks:
+// Custom thunk action creator:
 
 export function loadUser(accountId: number) {
   return async function (dispatch: Dispatch<UnknownAction>) {
