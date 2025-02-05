@@ -1,5 +1,6 @@
 package com.isegram.usermanagement.service;
 
+import java.lang.classfile.ClassFile.Option;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -67,6 +68,25 @@ public class AccountService {
         });
 
         return accountResponse;
+    }
+
+    public Optional<AccountResponse> getAccountByEmail(String email) {
+
+        Optional<Account> account = accountRepository.findByEmail(email);
+
+        Optional<AccountResponse> accountResponse = account.map(acc -> {
+
+            AccountResponse intermediaryAccountResponse = modelMapper.map(acc, AccountResponse.class);
+
+            if (acc.getProfile() != null) {
+                intermediaryAccountResponse.setProfileId(acc.getProfile().getProfileId());
+            }
+
+            return intermediaryAccountResponse;
+        });
+
+        return accountResponse;
+
     }
 
     public AccountResponse createAccount(Account newAccount) {

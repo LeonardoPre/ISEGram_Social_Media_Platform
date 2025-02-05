@@ -1,5 +1,7 @@
 package com.isegram.usermanagement.repository;
 
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import com.isegram.usermanagement.entity.Account;
 
@@ -15,6 +17,8 @@ public interface AccountRepository extends JpaRepository<Account, Integer> {
     // Additional custom query methods:
 
     Account findByUsername(String username); // Find account by username
+
+    Optional<Account> findByEmail(String email); // Find account by email
 
     boolean existsByEmail(String email); // Ensure uniqueness of an email
 }
