@@ -6,40 +6,46 @@ import { Profile, Homepage, PageNotFound, Login, Register } from '../pages';
 import { User } from '../types/userService';
 import { RootState } from '../redux/store';
 import { verifyTokenFromStorage } from '../redux/slices/authenticationSlice';
+import { AuthenticatedUser } from '../types/authenticationService';
+import { loadUser } from '../redux/slices/userSlice';
+import { CreateProfile } from '../pages/CreateProfile/CreateProfile';
 import styles from './App.module.scss';
+
+// TODO:
+// Fix Homepage view.
+// Add loading screens for images
+// Enhance error handling.
 
 export default function App() {
   const dispatch = useAppDispatch();
 
   const user: User = useSelector((store: RootState) => store.user);
-  const isTokenValid: boolean = useSelector(
-    (store: RootState) => store.authentication.isTokenVerified
+  const { isTokenVerified, email }: AuthenticatedUser = useSelector(
+    (store: RootState) => store.authentication
   );
 
   useEffect(() => {
-    // Auto-login user if token exists
-
     dispatch(verifyTokenFromStorage());
-
-    // TODO: Load user by Email when token is valid.
-  }, [dispatch]);
+    if (email) dispatch(loadUser(email));
+  }, [dispatch, email]);
 
   return (
     <div className={styles.app}>
       <BrowserRouter>
         <Routes>
-          <Route path="/login" element={isTokenValid ? <Navigate to="/" /> : <Login />} />
-          <Route path="/register" element={isTokenValid ? <Navigate to="/" /> : <Register />} />
+          <Route path="/login" element={isTokenVerified ? <Navigate to="/" /> : <Login />} />
+          <Route path="/register" element={isTokenVerified ? <Navigate to="/" /> : <Register />} />
+          <Route path="/create-profile" element={<CreateProfile />} />
           <Route path="/*" element={<PageNotFound />} />
 
           {/* Private Routes */}
           <Route
             path="/"
-            element={isTokenValid ? <Homepage loggedUser={user} /> : <Navigate to="/login" />}
+            element={isTokenVerified ? <Homepage loggedUser={user} /> : <Navigate to="/login" />}
           />
           <Route
             path="/profile"
-            element={isTokenValid ? <Profile loggedUser={user} /> : <Navigate to="/login" />}
+            element={isTokenVerified ? <Profile loggedUser={user} /> : <Navigate to="/login" />}
           />
         </Routes>
       </BrowserRouter>

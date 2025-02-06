@@ -31,10 +31,18 @@ const authenticationSlice = createSlice({
   reducers: {
     setMessage(state, action: PayloadAction<string>) {
       state.message = action.payload;
+      state.error = null;
     },
 
     setError(state, action) {
       state.error = action.payload;
+      state.message = null;
+    },
+
+    setRegistrationSuccess(state, action: PayloadAction<RegistrationResponse>) {
+      state.username = action.payload.account.username;
+      state.message = action.payload.message;
+      localStorage.setItem('createProfileForAccountId', String(action.payload.account.id));
     },
 
     setVerification(state, action: PayloadAction<VerificationResponse>) {
@@ -70,9 +78,13 @@ export const { setMessage, setError, setVerification, setAccessToken, logoutUser
 export function registerNewUser(newUserCredentials: NewUserCredentials) {
   return async function (dispatch: AppDispatch) {
     try {
-      const { message }: RegistrationResponse = await registerUser(newUserCredentials);
+      const registrationResponse: RegistrationResponse = await registerUser(newUserCredentials);
 
-      dispatch({ type: 'authentication/setMessage', payload: message });
+      // TODO: Show success message in UI.
+
+      dispatch({ type: 'authentication/setRegistrationSuccess', payload: registrationResponse });
+
+      return true;
     } catch (error: unknown) {
       let errorMessage = 'Registration failed!';
 
@@ -82,6 +94,8 @@ export function registerNewUser(newUserCredentials: NewUserCredentials) {
         type: 'authentication/setError',
         payload: errorMessage,
       });
+
+      return false;
     }
   };
 }
@@ -92,10 +106,14 @@ export function authenticateUser(credentials: LoginCredentials) {
       const { access_token }: AccessToken = await loginUser(credentials);
       dispatch({ type: 'authentication/setAccessToken', payload: access_token });
       dispatch(verifyTokenFromStorage());
+
+      // TODO: Dispatch succes message.
     } catch (error: unknown) {
       let errorMessage = 'Login failed!';
 
       if (error instanceof Error) errorMessage = error.message;
+
+      // TODO: If login fails, catch the "Unauthorized" error.
 
       dispatch({
         type: 'authentication/setError',

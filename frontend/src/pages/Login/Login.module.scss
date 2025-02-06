@@ -2,39 +2,4 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-
-  .heading {
-    display: flex;
-    justify-content: center;
-    font-size: 100px;
-    text-align: center;
-    margin: 50px;
-
-    .ise {
-      font-style: italic;
-      font-weight: 500;
-      background: linear-gradient(90deg, #b71c1c, #ea80fc, var(--color-contrast-700));
-      background-size: 300% 100%;
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      animation: gradientMove 5s linear infinite;
-    }
-
-    @keyframes gradientMove {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
-    }
-
-    .gram {
-      font-weight: 200;
-    }
-  }
 }

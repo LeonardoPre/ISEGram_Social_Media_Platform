@@ -2,41 +2,50 @@ import React, { useState } from 'react';
 import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../../../ui';
-import styles from '../Form.module.scss';
-import { Link /*, useNavigate*/ } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { UsernameInput } from '../InputCredentials/UsernameInput';
 import { RootState, useAppDispatch } from '../../../redux/store';
-import { registerNewUser } from '../../../redux/slices/authenticationSlice';
+import { registerNewUser, setError } from '../../../redux/slices/authenticationSlice';
 import { NewUserCredentials } from '../../../types/authenticationService';
 import { useSelector } from 'react-redux';
+import styles from '../Form.module.scss';
 
 export function RegistrationForm() {
-  // const navigate = useNavigate(); // TODO: Maybe navigate to create profile page?
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const { message } = useSelector((store: RootState) => store.authentication);
+  const { error } = useSelector((store: RootState) => store.authentication);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [username, setUsername] = useState('');
-  const [error, setError] = useState('');
-  // const [successMessage, setSuccessMessage] = useState('');
 
   const validateEmail = (email: string) => {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(String(email).toLowerCase());
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
     if (!validateEmail(email)) {
-      setError('Enter a valid Email!');
+      dispatch(setError('Invalid Email Format!'));
       return;
     }
 
     const newUserCredentials: NewUserCredentials = { email, password, username };
-    dispatch(registerNewUser(newUserCredentials));
-  };
+
+    const isUserRegistered = await dispatch(registerNewUser(newUserCredentials));
+
+    if (isUserRegistered) {
+      //TODO: Dispatch success message
+
+      navigate('/create-profile');
+    } else {
+      //TODO: Dispact error
+
+      console.error('User cannot be registered!');
+    }
+  }
 
   return (
     <div className={styles.formWrapper}>
@@ -71,10 +80,6 @@ export function RegistrationForm() {
         />
 
         {error && <div className={styles.error}>{error}</div>}
-
-        {message && <div className={styles.error}>{message}</div>}
-
-        {/* {successMessage && <div className={styles.success}>{successMessage}</div>} */}
 
         <div className={styles.buttonContainer}>
           <Button

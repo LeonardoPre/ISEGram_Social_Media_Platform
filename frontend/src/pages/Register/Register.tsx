@@ -1,13 +1,11 @@
 import { RegistrationForm } from '../../features/Authentication';
+import { Logo } from '../../ui';
 import styles from './Register.module.scss';
 
 export const Register = () => {
   return (
     <div className={styles.registrationPage}>
-      <div className={styles.heading}>
-        <span className={styles.ise}>ISE</span>
-        <span className={styles.gram}>gram</span>
-      </div>
+      <Logo />
       <RegistrationForm />;
     </div>
   );

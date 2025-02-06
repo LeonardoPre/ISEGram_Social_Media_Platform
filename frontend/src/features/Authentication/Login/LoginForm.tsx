@@ -3,10 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
 import { Button } from '../../../ui';
-import styles from '../Form.module.scss';
 import { RootState, useAppDispatch } from '../../../redux/store';
 import { authenticateUser, setError } from '../../../redux/slices/authenticationSlice';
 import { useSelector } from 'react-redux';
+import styles from '../Form.module.scss';
 
 export const LoginForm = () => {
   const dispatch = useAppDispatch();
@@ -21,14 +21,14 @@ export const LoginForm = () => {
     return re.test(String(email).toLowerCase());
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (!validateEmail(email)) return dispatch(setError('Invalid Email!'));
+    if (!validateEmail(email)) return dispatch(setError('Invalid Email Format!'));
 
     const user = { email, password };
     dispatch(authenticateUser(user));
-  };
+  }
 
   if (isTokenVerified) navigate('/');
 
