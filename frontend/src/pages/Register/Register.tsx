@@ -1,11 +1,12 @@
 import { RegistrationForm } from '../../features/Authentication';
-import styles from './Register.module.css';
+import { Logo } from '../../ui';
+import styles from './Register.module.scss';
 
 export const Register = () => {
   return (
-    <>
-      <h1 className={styles.heading}>ISEgram</h1>
-      <RegistrationForm serviceUrl="http://localhost:8083" />;
-    </>
+    <div className={styles.registrationPage}>
+      <Logo />
+      <RegistrationForm />;
+    </div>
   );
 };

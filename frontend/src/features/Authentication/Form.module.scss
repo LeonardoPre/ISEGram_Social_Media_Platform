@@ -1,70 +1,54 @@
-.card {
+.formWrapper {
   width: 22rem;
-  padding: 20px;
   border: 1px solid #ccc;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   background-color: #fff;
   margin: 0 auto;
+  overflow: hidden;
 
-  .buttonContainer {
+  .title {
+    padding: 0.5rem;
+    font-size: 2rem;
+    text-align: center;
+    background-color: var(--color-contrast-700);
+    color: var(--color-text-300);
+  }
+
+  .form {
+    padding: 0rem 1rem 1rem 1rem;
     margin-top: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+
+    .error {
+      color: #d9534f;
+      background-color: rgba(217, 83, 79, 0.15);
+      border: 2px solid #d9534f;
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: center;
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+
+      &::before {
+        content: '⚠️';
+        font-size: 1rem;
+      }
+    }
+
+    .buttonContainer {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .link {
+      all: unset;
+    }
   }
-
-  .linkToRegistration {
-    all: unset;
-  }
-}
-
-.heading {
-  font-family: Arial;
-  font-weight: bold;
-  font-size: 40px;
-  text-align: center;
-  margin-bottom: 20px;
-  color: var(--color-contrast-600);
-}
-
-.submit {
-  font-size: medium;
-  background-color: var(--color-contrast-600);
-  padding: 10px;
-  border-width: 0;
-  border-radius: 8px;
-  color: white;
-  cursor: pointer;
-}
-
-.error {
-  color: red;
-  margin-top: 5px;
-}
-
-.maintext {
-  color: black;
-  text-align: center;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  font-weight: bold;
-  font-family: Arial;
-}
-
-.linkButton {
-  font-size: medium;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  color: inherit;
-  padding: 10px;
-  border-radius: 8px;
-  background-color: lightgrey;
-  color: black;
-}
-
-.link {
-  text-align: center;
 }

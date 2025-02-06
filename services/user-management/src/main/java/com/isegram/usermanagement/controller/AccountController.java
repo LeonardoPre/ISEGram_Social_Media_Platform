@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.isegram.usermanagement.entity.Account;
@@ -56,8 +57,16 @@ public class AccountController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // Get a single account by username
-    // ...
+    // Get a single account by email
+
+    @GetMapping("/accounts/by-email")
+    public ResponseEntity<AccountResponse> getAccountByEmail(@RequestParam("email") String email) {
+
+        Optional<AccountResponse> accountResponse = accountService.getAccountByEmail(email);
+
+        return accountResponse.map(response -> ResponseEntity.ok().body(response))
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
 
     // Create an account
 

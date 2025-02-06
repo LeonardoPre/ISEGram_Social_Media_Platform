@@ -1,26 +1,22 @@
 import React from 'react';
-import styles from './Input.module.css';
+import styles from './Input.module.scss';
 
 type Props = {
   id: string;
-  label: string;
   placeholder: string;
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 };
 
-export function PasswordInput({ id, label, placeholder, value, onChange }: Props) {
+export function PasswordInput({ id, placeholder, value, onChange }: Props) {
   return (
-    <div className={styles['formGroup']}>
-      <label htmlFor={id}>{label}</label>
-      <input
-        type="password"
-        className={styles['formControl']}
-        id={id}
-        placeholder={placeholder}
-        value={value}
-        onChange={onChange}
-      />
-    </div>
+    <input
+      className={styles.input}
+      type="password"
+      id={id}
+      placeholder={placeholder}
+      value={value}
+      onChange={onChange}
+    />
   );
 }
