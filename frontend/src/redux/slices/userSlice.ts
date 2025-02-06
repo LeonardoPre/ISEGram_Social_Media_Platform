@@ -118,8 +118,6 @@ export function loadUser(accountEmail: string) {
     try {
       const account: Account = await getAccountByEmail(accountEmail);
 
-      console.log('Fetched account: ', account);
-
       if (!account.profileId) {
         console.error('No profileId found for account: ', accountEmail);
         return;
