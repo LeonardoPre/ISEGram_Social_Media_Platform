@@ -33,3 +33,14 @@ export type Profile = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type NewProfileRequest = {
+  accountId: number;
+  firstName: string;
+  lastName: string;
+  bio?: string;
+  avatarUrl?: string;
+  website?: string;
+  location?: string;
+  privacyStatus?: string;
+};
