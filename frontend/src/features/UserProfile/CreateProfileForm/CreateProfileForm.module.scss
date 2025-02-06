@@ -1,0 +1,110 @@
+.createProfileForm {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  margin: 2rem 10rem;
+  border-radius: 10px;
+  background-color: var(--color-background-100);
+  box-shadow: rgba(17, 17, 26, 0.1) 0px 0px 16px;
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .title {
+      color: var(--color-contrast-700);
+      font-size: 2rem;
+      font-weight: 400;
+
+      .username {
+        font-weight: 600;
+        font-style: italic;
+      }
+    }
+
+    .subtitle {
+      color: var(--color-contrast-700);
+      font-size: 1.3rem;
+      font-weight: 400;
+    }
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, auto);
+    gap: 1rem;
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+
+    .detail {
+      display: flex;
+      flex-direction: column;
+
+      &.image {
+        grid-column: span 2;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .imgWrapper {
+        height: 200px;
+        width: 200px;
+        border: 2px solid;
+        border-radius: 50%;
+        border-color: var(--color-contrast-700);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .profileImage {
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: cover;
+          object-position: center;
+        }
+      }
+
+      label {
+        font-weight: 500;
+        font-style: italic;
+      }
+
+      input {
+        all: unset;
+        font: inherit;
+        color: inherit;
+        padding: 0.6rem;
+        margin-top: 0.6rem;
+        border: 1px solid var(--color-contrast-300);
+        border-radius: 0.3rem;
+        transition:
+          transform 0.5s,
+          border 0.3s;
+        color: var(--color-text-900);
+
+        &:focus {
+          transform: translateY(-1px);
+        }
+
+        &:disabled {
+          border: 1px solid var(--color-text-300);
+
+          color: var(--color-text-700);
+        }
+      }
+    }
+  }
+
+  .formActions {
+    display: flex;
+    flex-direction: row-reverse;
+
+    &.editing {
+      gap: 1rem;
+    }
+  }
+}
