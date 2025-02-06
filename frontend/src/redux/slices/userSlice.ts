@@ -8,7 +8,7 @@ import {
   updateAccountById,
   updateProfileById,
 } from '../../services/apiUserManagement';
-import { AppDispatch } from '../store';
+// import { AppDispatch } from '../store';
 
 // Initialize the state.
 
@@ -156,7 +156,7 @@ export function updateUser(updatedUser: User) {
 }
 
 export function createProfile(newProfile: NewProfileRequest) {
-  return async function (dispatch: AppDispatch) {
+  return async function (/*dispatch: AppDispatch*/) {
     try {
       const createdProfile: Profile = await postProfile(newProfile);
       localStorage.removeItem('createProfileForAccountId');
