@@ -1,11 +1,12 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import {
   AuthenticatedUser,
-  NewUserCredentials,
+  RegistrationCredentials,
   RegistrationResponse,
   LoginCredentials,
   VerificationResponse,
-  AccessToken,
+  LoginResponse,
+  RegistrationSuccess,
 } from '../../types/authenticationService';
 import { registerUser, loginUser, verifyUser } from '../../services/apiAuthenticationService';
 import { AppDispatch } from '../store';
@@ -39,9 +40,9 @@ const authenticationSlice = createSlice({
       state.message = null;
     },
 
-    setRegistrationSuccess(state, action: PayloadAction<RegistrationResponse>) {
+    setRegistrationSuccess(state, action: PayloadAction<RegistrationSuccess>) {
       state.username = action.payload.account.username;
-      state.message = action.payload.message;
+      state.error = null;
       localStorage.setItem('createProfileForAccountId', String(action.payload.account.id));
     },
 
@@ -75,17 +76,20 @@ export const { setMessage, setError, setVerification, setAccessToken, logoutUser
 
 // Custom thunk action creators
 
-export function registerNewUser(newUserCredentials: NewUserCredentials) {
+export function registerNewUser(registrationCredentials: RegistrationCredentials) {
   return async function (dispatch: AppDispatch) {
     try {
-      const registrationResponse: RegistrationResponse = await registerUser(newUserCredentials);
+      const registrationResponse: RegistrationResponse =
+        await registerUser(registrationCredentials);
 
-      // TODO: Show success message in UI.
+      if ('error' in registrationResponse) throw new Error(registrationResponse.error);
 
+      // TODO: Dispatch success message.
+      // ...
       dispatch({ type: 'authentication/setRegistrationSuccess', payload: registrationResponse });
 
       return true;
-    } catch (error: unknown) {
+    } catch (error) {
       let errorMessage = 'Registration failed!';
 
       if (error instanceof Error) errorMessage = error.message;
@@ -103,22 +107,28 @@ export function registerNewUser(newUserCredentials: NewUserCredentials) {
 export function authenticateUser(credentials: LoginCredentials) {
   return async function (dispatch: AppDispatch) {
     try {
-      const { access_token }: AccessToken = await loginUser(credentials);
-      dispatch({ type: 'authentication/setAccessToken', payload: access_token });
+      const loginResponse: LoginResponse = await loginUser(credentials);
+
+      if ('error' in loginResponse) throw new Error(loginResponse.error);
+
+      dispatch({ type: 'authentication/setAccessToken', payload: loginResponse.accessToken });
       dispatch(verifyTokenFromStorage());
 
-      // TODO: Dispatch succes message.
-    } catch (error: unknown) {
+      // TODO: Dispatch success message.
+      // ...
+
+      return true;
+    } catch (error) {
       let errorMessage = 'Login failed!';
 
       if (error instanceof Error) errorMessage = error.message;
-
-      // TODO: If login fails, catch the "Unauthorized" error.
 
       dispatch({
         type: 'authentication/setError',
         payload: errorMessage,
       });
+
+      return false;
     }
   };
 }

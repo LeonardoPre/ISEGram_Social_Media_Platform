@@ -1,6 +1,12 @@
 import { createSlice, PayloadAction, UnknownAction } from '@reduxjs/toolkit';
 import { Dispatch } from 'react';
-import { Account, NewProfileRequest, Profile, User } from '../../types/userService';
+import {
+  Account,
+  ProfileRequest,
+  Profile,
+  User,
+  ProfileCreationResponse,
+} from '../../types/userService';
 import {
   getAccountByEmail,
   getProfileById,
@@ -8,7 +14,7 @@ import {
   updateAccountById,
   updateProfileById,
 } from '../../services/apiUserManagement';
-// import { AppDispatch } from '../store';
+import { AppDispatch } from '../store';
 
 // Initialize the state.
 
@@ -153,19 +159,31 @@ export function updateUser(updatedUser: User) {
   };
 }
 
-export function createProfile(newProfile: NewProfileRequest) {
-  return async function (/*dispatch: AppDispatch*/) {
+export function createProfile(newProfile: ProfileRequest) {
+  return async function (dispatch: AppDispatch) {
     try {
-      const createdProfile: Profile = await postProfile(newProfile);
-      localStorage.removeItem('createProfileForAccountId');
+      const profileCreationResponse: ProfileCreationResponse = await postProfile(newProfile);
+
+      if ('error' in profileCreationResponse) throw new Error(profileCreationResponse.error);
 
       // TODO: Dispatch success message (Notification service slice).
+      // ...
 
-      console.log('createdProfile: ', createdProfile);
+      console.log('createdProfile: ', profileCreationResponse);
+
+      localStorage.removeItem('createProfileForAccountId');
 
       return true;
     } catch (error) {
-      console.error('Failed to create profile:', error);
+      let errorMessage = 'Login failed!';
+
+      if (error instanceof Error) errorMessage = error.message;
+
+      dispatch({
+        type: 'authentication/setError',
+        payload: errorMessage,
+      });
+
       return false;
     }
   };
