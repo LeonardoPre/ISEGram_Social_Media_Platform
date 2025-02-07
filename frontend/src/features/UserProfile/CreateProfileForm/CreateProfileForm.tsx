@@ -21,6 +21,7 @@ export function CreateProfileForm() {
   // Random profile pic.
   // TODO: Add loading screen?
   const avatarUrl = 'https://avatar.iran.liara.run/public';
+  const [isImageLoading, setIsImageLoading] = useState(true);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -52,7 +53,7 @@ export function CreateProfileForm() {
     <div className={styles.createProfileForm}>
       <header className={styles.header}>
         <p className={styles.title}>
-          Welcome <span className={styles.username}>{username}</span>! ✨
+          Welcome <span className={styles.username}>{username}</span> !
         </p>
         <p className={styles.subtitle}>
           We&apos;re excited to have you here! Before you dive in, let&apos;s set up your profile so
@@ -63,7 +64,14 @@ export function CreateProfileForm() {
       <form id="create-profile-form" onSubmit={handleSubmit}>
         <div className={`${styles.detail} ${styles.image}`}>
           <div className={styles.imgWrapper}>
-            <img className={styles.profileImage} src={avatarUrl} alt="Profile Pic" />
+            {isImageLoading && <div className={styles.loader}></div>}
+            <img
+              className={`${styles.profileImage} ${isImageLoading ? styles.hidden : ''}`}
+              src={avatarUrl}
+              alt="Profile Pic"
+              onLoad={() => setIsImageLoading(false)}
+              onError={() => setIsImageLoading(false)}
+            />
           </div>
         </div>
 
