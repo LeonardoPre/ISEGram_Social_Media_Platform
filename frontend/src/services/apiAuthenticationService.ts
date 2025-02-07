@@ -1,49 +1,77 @@
 import {
-  NewUserCredentials,
+  RegistrationCredentials,
   RegistrationResponse,
   LoginCredentials,
   VerificationResponse,
   AccessToken,
+  LoginResponse,
+  RegistrationSuccess,
+  RegistrationError,
+  LoginError,
+  LoginSuccess,
 } from '../types/authenticationService';
 
 const API_BASE_URL_AUTH = 'http://localhost:5001/user';
 
-export async function registerUser(credentials: NewUserCredentials): Promise<RegistrationResponse> {
+export async function registerUser(
+  credentials: RegistrationCredentials
+): Promise<RegistrationResponse> {
   try {
     const response = await fetch(`${API_BASE_URL_AUTH}/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(credentials),
     });
-    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-    const data: RegistrationResponse = await response.json();
 
-    return data;
+    if (!response.ok) {
+      const { error } = await response.json();
+      const registrationResponse: RegistrationError = { type: 'error', error };
+      return registrationResponse;
+    }
+
+    const { account, message } = await response.json();
+    const registrationResponse: RegistrationSuccess = { type: 'success', account, message };
+
+    return registrationResponse;
   } catch (error) {
-    // TODO: Return error response
+    let errorMessage = 'An unknown error occurred';
 
-    console.error('Error during the POST request:', error);
-    throw error;
+    if (error instanceof Error && error.name === 'TypeError')
+      errorMessage = 'Unable to reach the server.';
+
+    const loginResponse: RegistrationError = { type: 'error', error: errorMessage };
+
+    return loginResponse;
   }
 }
 
-// TODO: Add error when user doesn't exist.
-
-export async function loginUser(credentials: LoginCredentials): Promise<AccessToken> {
+export async function loginUser(credentials: LoginCredentials): Promise<LoginResponse> {
   try {
     const response = await fetch(`${API_BASE_URL_AUTH}/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(credentials),
     });
-    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-    const accessToken: AccessToken = await response.json();
-    console.log(accessToken);
 
-    return accessToken;
+    if (!response.ok) {
+      const { error } = await response.json();
+      const loginResponse: LoginError = { type: 'error', error };
+      return loginResponse;
+    }
+
+    const { access_token: accessToken } = await response.json();
+    const loginResponse: LoginSuccess = { type: 'success', accessToken };
+
+    return loginResponse;
   } catch (error) {
-    console.error('Error during the POST request:', error);
-    throw error;
+    let errorMessage = 'An unknown error occurred';
+
+    if (error instanceof Error && error.name === 'TypeError')
+      errorMessage = 'Unable to reach the server.';
+
+    const loginResponse: LoginError = { type: 'error', error: errorMessage };
+
+    return loginResponse;
   }
 }
 
