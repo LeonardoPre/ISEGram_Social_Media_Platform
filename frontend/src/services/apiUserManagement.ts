@@ -1,4 +1,11 @@
-import { Account, NewProfileRequest, Profile } from '../types/userService';
+import {
+  Account,
+  ProfileRequest,
+  Profile,
+  ProfileCreationResponse,
+  ProfileCreationError,
+  ProfileCreationSuccess,
+} from '../types/userService';
 
 const API_BASE_URL_ACCOUNTS = 'http://localhost:8081/accounts';
 const API_BASE_URL_PROFILES = 'http://localhost:8081/profiles';
@@ -92,20 +99,32 @@ export async function getProfileById(profileId: number): Promise<Profile> {
   }
 }
 
-export async function postProfile(newProfile: NewProfileRequest) {
+export async function postProfile(newProfile: ProfileRequest): Promise<ProfileCreationResponse> {
   try {
     const response = await fetch(`${API_BASE_URL_PROFILES}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newProfile),
     });
-    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-    const data: Profile = await response.json();
+    if (!response.ok) {
+      const { error } = await response.json();
+      const profileCreationResponse: ProfileCreationError = { type: 'error', error };
+      return profileCreationResponse;
+    }
 
-    return data;
+    const profile: Profile = await response.json();
+    const profileCreationResponse: ProfileCreationSuccess = { type: 'success', profile };
+
+    return profileCreationResponse;
   } catch (error) {
-    console.error('Error during the POST request:', error);
-    throw error;
+    let errorMessage = 'An unknown error occurred';
+
+    if (error instanceof Error && error.name === 'TypeError')
+      errorMessage = 'Unable to reach the server.';
+
+    const profileCreationResponse: ProfileCreationError = { type: 'error', error: errorMessage };
+
+    return profileCreationResponse;
   }
 }
 

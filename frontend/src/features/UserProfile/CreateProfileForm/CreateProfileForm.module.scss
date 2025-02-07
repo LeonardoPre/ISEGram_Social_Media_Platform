@@ -1,8 +1,8 @@
 .createProfileForm {
   display: flex;
   flex-direction: column;
-  padding: 1rem;
-  margin: 2rem 10rem;
+  padding: 1.5rem;
+  margin: 0rem 10rem;
   border-radius: 10px;
   background-color: var(--color-background-100);
   box-shadow: rgba(17, 17, 26, 0.1) 0px 0px 16px;
@@ -11,15 +11,23 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    box-shadow: rgba(33, 35, 38, 0.1) 0px 10px 10px -10px;
 
     .title {
       color: var(--color-contrast-700);
       font-size: 2rem;
       font-weight: 400;
+      margin-bottom: 0.4rem;
 
       .username {
+        background-color: var(--color-contrast-700);
+        color: var(--color-background-100);
         font-weight: 600;
-        font-style: italic;
+        border-radius: 1rem;
+        padding: 0.3rem;
+        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
       }
     }
 
@@ -52,19 +60,43 @@
       .imgWrapper {
         height: 200px;
         width: 200px;
-        border: 2px solid;
+        border: 2px solid var(--color-contrast-700);
         border-radius: 50%;
-        border-color: var(--color-contrast-700);
         overflow: hidden;
         display: flex;
         align-items: center;
         justify-content: center;
+        position: relative;
 
         .profileImage {
           max-width: 100%;
           max-height: 100%;
           object-fit: cover;
           object-position: center;
+          transition: opacity 0.3s ease-in-out;
+        }
+
+        .hidden {
+          opacity: 0;
+        }
+
+        .loader {
+          width: 40px;
+          height: 40px;
+          border: 4px solid rgba(255, 255, 255, 0.3);
+          border-top-color: var(--color-contrast-700);
+          border-radius: 50%;
+          animation: spin 0.8s linear infinite;
+          position: absolute;
+        }
+
+        @keyframes spin {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
         }
       }
 
@@ -100,11 +132,33 @@
   }
 
   .formActions {
-    display: flex;
-    flex-direction: row-reverse;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
 
     &.editing {
       gap: 1rem;
+    }
+
+    .error {
+      width: fit-content;
+      color: #d9534f;
+      background-color: rgba(217, 83, 79, 0.15);
+      border: 2px solid #d9534f;
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+
+      &::before {
+        content: '⚠️';
+        font-size: 1rem;
+      }
     }
   }
 }

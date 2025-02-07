@@ -1,5 +1,3 @@
-// Types for the authentication state slice
-
 import { Account } from './userService';
 
 export type AuthenticatedUser = {
@@ -11,21 +9,44 @@ export type AuthenticatedUser = {
   accessToken: string | null;
 };
 
-export type NewUserCredentials = {
-  email: string;
-  password: string;
-  username: string;
-};
-
-export type RegistrationResponse = {
-  account: Account;
-  message: string;
-};
+// Login types
 
 export type LoginCredentials = {
   email: string;
   password: string;
 };
+
+export type LoginSuccess = {
+  type: 'success';
+  accessToken: string;
+};
+
+export type LoginError = {
+  type: 'error';
+  error: string;
+};
+
+export type LoginResponse = LoginSuccess | LoginError;
+
+// Registration types
+
+export type RegistrationCredentials = {
+  email: string;
+  password: string;
+  username: string;
+};
+
+export type RegistrationSuccess = {
+  type: 'success';
+  account: Account;
+  message: string;
+};
+
+export type RegistrationError = { type: 'error'; error: string };
+
+export type RegistrationResponse = RegistrationSuccess | RegistrationError;
+
+// Verification types
 
 export type AccessToken = {
   access_token: string;
