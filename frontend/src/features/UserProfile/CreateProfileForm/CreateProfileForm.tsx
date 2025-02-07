@@ -9,13 +9,13 @@ import { useSelector } from 'react-redux';
 
 export function CreateProfileForm() {
   const dispatch = useAppDispatch();
-  const { username } = useSelector((store: RootState) => store.authentication);
+  const { username, error } = useSelector((store: RootState) => store.authentication);
   const navigate = useNavigate();
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [location, setLocation] = useState('');
-  const [website, setWebsite] = useState('https://...'); // TODO: validate website?
+  const [website, setWebsite] = useState('https://...'); // TODO: Add website validation?
   const [bio, setBio] = useState('');
 
   // Random profile pic.
@@ -94,11 +94,12 @@ export function CreateProfileForm() {
       </form>
 
       <div className={styles.formActions}>
+        <div className={`${error ? styles.error : ''}`}>{error ? error : ''}</div>
         <Button
           type="submit"
           form="create-profile-form"
           icon={BsSave2}
-          style={{ width: '10rem', height: '3em', fontSize: '1rem' }}>
+          style={{ width: '10rem', height: '3em', fontSize: '1rem', marginLeft: 'auto' }}>
           Save
         </Button>
       </div>
