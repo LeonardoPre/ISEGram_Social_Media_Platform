@@ -6,7 +6,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { UsernameInput } from '../InputCredentials/UsernameInput';
 import { RootState, useAppDispatch } from '../../../redux/store';
 import { registerNewUser, setError } from '../../../redux/slices/authenticationSlice';
-import { NewUserCredentials } from '../../../types/authenticationService';
+import { RegistrationCredentials } from '../../../types/authenticationService';
 import { useSelector } from 'react-redux';
 import styles from '../Form.module.scss';
 
@@ -32,7 +32,7 @@ export function RegistrationForm() {
       return;
     }
 
-    const newUserCredentials: NewUserCredentials = { email, password, username };
+    const newUserCredentials: RegistrationCredentials = { email, password, username };
 
     const isUserRegistered = await dispatch(registerNewUser(newUserCredentials));
 
