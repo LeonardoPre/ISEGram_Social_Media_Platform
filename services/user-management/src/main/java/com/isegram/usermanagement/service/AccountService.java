@@ -69,6 +69,22 @@ public class AccountService {
         return accountResponse;
     }
 
+    //for activity pub
+    public Optional<AccountResponse> getAccountByUsername(String username) {
+        Account account = accountRepository.findByUsername(username);
+        Optional<Account> optionalAccount = Optional.ofNullable(account);
+    
+        return optionalAccount.map(acc -> {
+            AccountResponse accountResponse = modelMapper.map(acc, AccountResponse.class);
+    
+            if (acc.getProfile() != null) {
+                accountResponse.setProfileId(acc.getProfile().getProfileId());
+            }
+    
+            return accountResponse;
+        });
+    }
+    
     public AccountResponse createAccount(Account newAccount) {
 
         if (accountRepository.existsByEmail(newAccount.getEmail())) {

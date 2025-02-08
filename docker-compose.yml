@@ -128,6 +128,20 @@ services:
       - post-service
       - newsfeed-service
 
+
+#adding the activitypub service
+  activitypub-service:
+    build:
+      context: ./services/activitypub-service
+      dockerfile: Dockerfile
+    container_name: activitypub-service
+    ports:
+      - "5002:5002"
+    environment:
+      - USER_MGMT_SERVICE_URL=http://user-service:8081
+    depends_on:
+      - user-service
+
 volumes:
   post-service-db-data:
   user-service-db-data:
