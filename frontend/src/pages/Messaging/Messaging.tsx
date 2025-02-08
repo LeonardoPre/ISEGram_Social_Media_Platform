@@ -14,7 +14,7 @@ interface Message {
   chatId: number;
 }
 
-export const Messaging: React.FC = () => {
+const Messaging: React.FC = () => {
   const [chats, setChats] = useState<Chat[]>([
     { id: 1, name: 'Leo', lastMessage: 'Hello' },
     { id: 2, name: 'Bob', lastMessage: 'Hi' },
