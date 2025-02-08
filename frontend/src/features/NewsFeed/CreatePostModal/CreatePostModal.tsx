@@ -30,7 +30,7 @@ export function CreatePostModal({ isOpen, onClose }: Props) {
     }
 
     const newPost: Post = {
-      postId: null,
+      id: null,
       profileId: userId,
       body: body,
       createdAt: null,

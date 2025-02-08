@@ -8,7 +8,7 @@ import { getPostById, createPost } from '../../services/apiPostManagement';
 type postState = Post;
 
 const initialState: postState = {
-  postId: null,
+  id: null,
   profileId: null,
   body: 'What are you thinking about?',
   createdAt: null,
@@ -25,7 +25,7 @@ const postSlice = createSlice({
   initialState,
   reducers: {
     loadPost(state, action) {
-      state.postId = action.payload.postId;
+      state.id = action.payload.postId;
       state.profileId = action.payload.profileId;
       state.body = action.payload.body;
       state.createdAt = action.payload.createdAt;
@@ -36,7 +36,7 @@ const postSlice = createSlice({
     },
 
     updatePost(state, action) {
-      state.postId = action.payload.postId;
+      state.id = action.payload.postId;
       state.profileId = action.payload.profileId;
       state.body = action.payload.body;
       state.createdAt = action.payload.createdAt;
@@ -55,7 +55,7 @@ export function loadPost(postId: number) {
     try {
       const postData = await getPostById(postId);
 
-      if (!postData.postId) {
+      if (!postData.id) {
         console.error('No post found for id:', postId);
         return;
       }
