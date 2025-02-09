@@ -55,12 +55,12 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public void increaseCommentCount(PostEntity postEntity){
-        Integer increasedCount = postEntity.getComments_count() + 1;
+        Integer increasedCount = postEntity.getCommentsCount() + 1;
         postRepository.increaseCommentCount(increasedCount, postEntity);
     }
 
     public void increaseLikeCount(PostEntity postEntity){
-        Integer increasedCount = postEntity.getLikes_count() + 1;
+        Integer increasedCount = postEntity.getLikesCount() + 1;
         postRepository.increaseLikeCount(increasedCount, postEntity);
     }
 }

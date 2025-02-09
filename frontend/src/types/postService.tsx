@@ -1,9 +1,9 @@
 export type Post = {
-  postId: string;
-  profileId: string;
+  id: number | null;
+  profileId: number | null;
   body: string; // For now just text posts.
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string | null;
+  updatedAt: string | null;
   sharedWith: string;
   likesCount: number;
   commentsCount: number;

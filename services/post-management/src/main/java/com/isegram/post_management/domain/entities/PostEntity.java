@@ -17,20 +17,20 @@ public class PostEntity {
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "post_id_seq")
     private Long id;
 
-    private Long user_id;
+    private Long profileId;
 
     private String body;
 
     @CreationTimestamp
-    private String created_at;
+    private String createdAt;
 
     @UpdateTimestamp
-    private String updated_at;
+    private String updatedAt;
 
-    private String shared_with;
+    private String sharedWith;
 
-    private Integer likes_count;
+    private Integer likesCount;
 
-    private Integer comments_count;
+    private Integer commentsCount;
 
 }

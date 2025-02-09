@@ -19,6 +19,6 @@ public class LikeEntity {
     @JoinColumn(name = "post_id", nullable = false)
     private PostEntity postEntity;
 
-    private Long user_id;
+    private Long profileId;
 
 }
