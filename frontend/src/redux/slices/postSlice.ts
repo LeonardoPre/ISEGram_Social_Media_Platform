@@ -11,7 +11,7 @@ const initialState: postState = {
   id: null,
   profileId: null,
   body: 'What are you thinking about?',
-  createdAt: null,
+  createdAt: '2024-06-18T08:22:00.616Z',
   updatedAt: null,
   sharedWith: 'None',
   likesCount: 0,

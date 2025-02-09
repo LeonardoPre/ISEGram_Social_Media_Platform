@@ -33,7 +33,7 @@ export function CreatePostModal({ isOpen, onClose }: Props) {
       id: null,
       profileId: userId,
       body: body,
-      createdAt: null,
+      createdAt: '2024-06-18T08:22:00.616Z',
       updatedAt: null,
       sharedWith: 'None',
       likesCount: 0,
@@ -77,6 +77,7 @@ export function CreatePostModal({ isOpen, onClose }: Props) {
             Create
           </Button>
         </div>
+        </form>
       </div>
     </div>
   );
