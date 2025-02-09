@@ -19,6 +19,8 @@ export const Messaging: React.FC = () => {
     { id: 1, name: 'Leo', lastMessage: 'Hello' },
     { id: 2, name: 'Bob', lastMessage: 'Hi' },
   ]);
+  //
+  setChats([...chats, { id: chats.length + 1, name: 'Alice', lastMessage: 'Hey' }]);
 
   const [messages, setMessages] = useState<Message[]>([
     { id: 1, text: 'Hello', sender: 'Leo', chatId: 1 },
