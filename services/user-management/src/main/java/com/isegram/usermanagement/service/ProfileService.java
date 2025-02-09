@@ -1,7 +1,9 @@
 package com.isegram.usermanagement.service;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -234,4 +236,18 @@ public class ProfileService {
         profileRepository.deleteById(id);
     }
 
-}
+    public List<ProfileResponse> getFollowees(int userId) { //to get the followees of a user
+    
+    Profile userProfile = profileRepository.findById(userId)
+            .orElseThrow(() -> new RuntimeException("Profile with id " + userId + " not found."));
+
+    return userProfile.getFollowing().stream()
+            .map(followee -> {
+                ProfileResponse res = new ProfileResponse();
+                res.setId(followee.getProfileId());
+                res.setFirstName(followee.getFirstName());
+                res.setLastName(followee.getLastName());
+                res.setAvatarUrl(followee.getAvatarUrl());
+                return res;
+            }).collect(Collectors.toList());
+}}

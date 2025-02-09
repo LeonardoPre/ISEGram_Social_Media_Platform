@@ -2,6 +2,7 @@ package com.isegram.usermanagement.controller;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -14,6 +15,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.isegram.usermanagement.entity.Profile;
+import com.isegram.usermanagement.repository.ProfileRepository;
 import com.isegram.usermanagement.request.CreateProfileRequest;
 import com.isegram.usermanagement.request.FollowRequest;
 import com.isegram.usermanagement.request.UpdateProfileRequest;
@@ -107,5 +110,21 @@ public class ProfileController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
         }
     }
+    @Autowired
+    private ProfileRepository profileRepository;
+
+    //following relation between two users 
+    @GetMapping("/profiles/{id}/following")
+    public ResponseEntity<List<ProfileResponse>> getFollowees(@PathVariable("id") int id) {
+    Profile userProfile = profileRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Profile with id " + id + " is not found."));
+
+    List<ProfileResponse> followees = userProfile.getFollowing().stream()
+            .map(profile -> new ProfileResponse(profile.getProfileId(), profile.getFirstName(), profile.getLastName()))
+            .collect(Collectors.toList());
+
+    return ResponseEntity.ok(followees);
+}
+
 
 }
