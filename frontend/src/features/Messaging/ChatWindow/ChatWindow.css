@@ -19,10 +19,13 @@
 }
 
 .chat-message {
+    font-size: 20px;
     display: block; /* Ensure each message is a block element */
     margin-bottom: 10px;
     padding: 10px;
     border-radius: 10px;
+    width: max-content;
+    writing-mode: horizontal-tb;
     max-width: 50%; /* At most half the chat bar */
     word-wrap: break-word; /* Break long words to fit within the max-width */
 }
@@ -32,13 +35,13 @@
     align-self: flex-end; /* Align sent messages to the right */
     text-align: right;
     color: white;
+    margin-left: auto; 
 }
 
 .chat-message.received {
     background-color: #f1f0f0;
-    align-self: flex-end; /* Align received messages to the right */
+    align-self: flex-start; /* Align received messages to the right */
     text-align: left;
-    margin-left: auto; /* Push received messages to the right */
 }
 
 .chat-input {
