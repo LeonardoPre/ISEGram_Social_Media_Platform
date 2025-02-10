@@ -18,7 +18,7 @@ export function FeedPost({ data }: Props) {
         <p>{body}</p>
       </section>
 
-      <FeedPostFooter createdAt={createdAt} likesCount={likesCount} />
+      <FeedPostFooter createdAt={createdAt ? createdAt : ''} likesCount={likesCount} />
     </article>
   );
 }

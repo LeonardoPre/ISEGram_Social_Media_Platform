@@ -1,7 +1,6 @@
 import { createSlice, UnknownAction } from '@reduxjs/toolkit';
 import { Dispatch } from 'react';
 import { Comment } from '../../types/commentService';
-import { Post } from '../../types/postService';
 import { createCommentForPost } from '../../services/apiCommentManagement';
 
 // Initialize the state.

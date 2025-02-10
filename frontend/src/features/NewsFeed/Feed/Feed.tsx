@@ -16,31 +16,31 @@ const API_BASE_URL_POSTS = 'http://localhost:8082/posts';
 export function Feed() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const [error, setError] = useState();
+  const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [posts, setPosts] = useState<Post[]>([]);
   const user = useSelector((state: RootState) => state.user.profile.id);
 
   useEffect(() => {
-
-    const fetchPosts = async() => {
-
+    const fetchPosts = async () => {
       setIsLoading(true);
 
-      try{
+      if (!user) return;
+
+      try {
         const response = await fetch(`${API_BASE_URL_POSTS}/user/${user}`);
         const posts = (await response.json()) as Post[];
         console.log(posts);
         setPosts(posts);
-      } catch (e: any) {
-        setError(e);
+      } catch (e: unknown) {
+        if (e instanceof Error) setError(e.message);
       } finally {
         setIsLoading(false);
       }
     };
 
     fetchPosts();
-  }, []); 
+  }, [user]);
 
   function handleOpenModal() {
     setIsModalOpen(true);
@@ -65,18 +65,19 @@ export function Feed() {
 
       <Divider />
 
-      <CreatePostModal isOpen={isModalOpen} onClose={handleCloseModal}/>
+      <CreatePostModal isOpen={isModalOpen} onClose={handleCloseModal} />
 
       {/*
        * 3. Add filter bar to modify the post array
        */}
 
-<div className={styles.feedContent}>
+      <div className={styles.feedContent}>
         {isLoading && <p>Loading posts...</p>}
         {error && <p className={styles.error}>Error: {error}</p>}
         {!isLoading &&
           !error &&
-          posts.map((post) => <FeedPost key={post.postId} data={post} />)}
+          posts &&
+          posts.map((post) => <FeedPost key={post.id} data={post} />)}
       </div>
     </div>
   );

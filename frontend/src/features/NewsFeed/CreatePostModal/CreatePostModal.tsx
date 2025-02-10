@@ -1,4 +1,4 @@
-import { MouseEventHandler, useState } from 'react';
+import { useState } from 'react';
 import { FormGroup, FormControlLabel, Switch } from '@mui/material';
 import { Button } from '../../../ui';
 import styles from './CreatePostModal.module.scss';
@@ -11,13 +11,13 @@ import { useSelector } from 'react-redux';
 
 type Props = {
   isOpen: boolean;
-  onClose: MouseEventHandler<HTMLButtonElement>;
+  onClose: () => void;
 };
 
 export function CreatePostModal({ isOpen, onClose }: Props) {
   const dispatch = useAppDispatch();
   const [isPrivate, setIsPrivate] = useState(false);
-  const [body, setBody] = useState("");
+  const [body, setBody] = useState('');
 
   const userId = useSelector((state: RootState) => state.user.profile.id);
 
@@ -25,7 +25,7 @@ export function CreatePostModal({ isOpen, onClose }: Props) {
     e.preventDefault(); // Prevent default form submission behavior
 
     if (!userId) {
-      console.error("User ID is missing.");
+      console.error('User ID is missing.');
       return;
     }
 
@@ -41,7 +41,7 @@ export function CreatePostModal({ isOpen, onClose }: Props) {
     };
 
     dispatch(createNewPost(newPost)); // Dispatch Redux action
-    setBody("");
+    setBody('');
     onClose(); // Close modal after post creation
   }
 
@@ -63,10 +63,19 @@ export function CreatePostModal({ isOpen, onClose }: Props) {
             label={`${isPrivate ? 'Private' : 'Public'}`}
           />
         </FormGroup>
-        <input className={styles.input} placeholder="What's on your mind?" value={body} onChange={(e) => setBody(e.target.value)}/>
+        <form id="post-form" onSubmit={handleSubmit}>
+          <input
+            className={styles.input}
+            placeholder="What's on your mind?"
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+          />
+        </form>
         <div className={styles.actionsContainer}>
           <Button onClick={onClose}>Cancel</Button>
-          <Button onClick={handleSubmit}>Create</Button>
+          <Button type="submit" form="post-form">
+            Create
+          </Button>
         </div>
       </div>
     </div>

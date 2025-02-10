@@ -1,16 +1,16 @@
 import { FaRegComments } from 'react-icons/fa6';
 import styles from './CommentSection.module.scss';
 import { Button } from '../../../../ui';
-
 import { useAppDispatch } from '../../../../redux/store';
 import { RootState } from '../../../../redux/store';
-import { MouseEventHandler, useState } from 'react';
+import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { createNewComment } from '../../../../redux/slices/commentSlice';
+import { Comment } from '../../../../types/commentService';
 
 export function CommentSection() {
   const dispatch = useAppDispatch();
-  const [body, setBody] = useState("");
+  const [body, setBody] = useState('');
 
   const userId = useSelector((state: RootState) => state.user.profile.id);
 
@@ -18,7 +18,7 @@ export function CommentSection() {
     e.preventDefault(); // Prevent default form submission behavior
 
     if (!userId) {
-      console.error("User ID is missing.");
+      console.error('User ID is missing.');
       return;
     }
 
@@ -32,10 +32,8 @@ export function CommentSection() {
     };
 
     dispatch(createNewComment(newComment, 102)); // Dispatch Redux action
-    setBody("");
-
+    setBody('');
   }
-
 
   return (
     <div className={styles.commentSection}>
@@ -43,8 +41,18 @@ export function CommentSection() {
       <button className={styles.viewComments}>
         <FaRegComments />
       </button>
-      <input className={styles.addComment} type="text" placeholder="Write a comment ..." value={body} onChange={(e) => setBody(e.target.value)}></input>
-      <Button onClick={handleSubmit}>Comment</Button>      
+      <form id="comment-form" onSubmit={handleSubmit}>
+        <input
+          className={styles.addComment}
+          type="text"
+          placeholder="Write a comment ..."
+          value={body}
+          onChange={(e) => setBody(e.target.value)}
+        />
+      </form>
+      <Button type="submit" form="comment-form">
+        Comment
+      </Button>
     </div>
   );
 }

@@ -6,7 +6,7 @@ import styles from './FeedPostFooter.module.scss';
 import { CommentSection } from '../CommentSection/CommentSection';
 
 type Props = {
-  createdAt: Date;
+  createdAt: string;
   likesCount: number;
 };
 
