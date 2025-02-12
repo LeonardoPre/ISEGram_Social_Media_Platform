@@ -51,6 +51,24 @@ public class ProfileController {
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.OK).build());
     }
 
+    @GetMapping("/profiles/account/{accountId}")
+    public ResponseEntity<ProfileResponse> getProfileByAccount_Id(@PathVariable("accountId") int accountId) {
+
+        Optional<ProfileResponse> profileResponse = profileService.getProfileByAccountId(accountId);
+
+        return profileResponse
+                .map(response -> ResponseEntity.status(HttpStatus.OK).body(response))
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.OK).build());
+    }
+
+    // // Get a single profile by username.(for activity pub)
+    // @GetMapping("/profiles/username/{username}")
+    // public ResponseEntity<ProfileResponse> getProfileByUsername(@PathVariable String username) {
+    //     Optional<ProfileResponse> profile = profileService.getProfileByUsername(username);
+        
+    //     return profile.map(response -> ResponseEntity.status(HttpStatus.OK).body(response))
+    //                   .orElseGet(() -> ResponseEntity.notFound().build());
+    // }
     // Create a profile.
 
     @PostMapping("/profiles")

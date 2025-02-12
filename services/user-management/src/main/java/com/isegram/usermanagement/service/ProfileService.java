@@ -15,6 +15,7 @@ import com.isegram.usermanagement.repository.AccountRepository;
 import com.isegram.usermanagement.repository.ProfileRepository;
 import com.isegram.usermanagement.request.CreateProfileRequest;
 import com.isegram.usermanagement.request.UpdateProfileRequest;
+import com.isegram.usermanagement.response.AccountResponse;
 import com.isegram.usermanagement.response.ProfileResponse;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -69,7 +70,13 @@ public class ProfileService {
                     return profileResponse;
                 })
                 .collect(Collectors.toList());
+
     }
+    // public Optional<ProfileResponse> getProfileByUsername(String username) {
+    //     return profileRepository.findByUsername(username)
+    //             .map(profile -> modelMapper.map(profile, ProfileResponse.class));
+    // }
+    
 
     public Optional<ProfileResponse> getProfileById(int id) {
         Optional<Profile> profile = profileRepository.findById(id);
@@ -106,6 +113,41 @@ public class ProfileService {
             return profileResponse;
         });
     }
+
+    //get profile by account id
+    public Optional<ProfileResponse> getProfileByAccountId(int accountId) {
+        Optional<Profile> profile = profileRepository.findByAccountId(accountId);
+        return profile.map(prof -> {
+            ProfileResponse profileResponse = new ProfileResponse();
+            profileResponse.setId(prof.getProfileId());
+            profileResponse.setAccountId(prof.getAccount().getId());
+            profileResponse.setFirstName(prof.getFirstName());
+            profileResponse.setLastName(prof.getLastName());
+            profileResponse.setBio(prof.getBio());
+            profileResponse.setAvatarUrl(prof.getAvatarUrl());
+            profileResponse.setWebsite(prof.getWebsite());
+            profileResponse.setLocation(prof.getLocation());
+            profileResponse.setFollowersCount(prof.getFollowersCount());
+            profileResponse.setFollowingCount(prof.getFollowingCount());
+            profileResponse.setPostsCount(prof.getPostsCount());
+            profileResponse.setPrivacyStatus(prof.getPrivacyStatus());
+            profileResponse.setCreatedAt(prof.getCreatedAt());
+            profileResponse.setUpdatedAt(prof.getUpdatedAt());
+            
+            List<Integer> followingIds = prof.getFollowing().stream()
+                    .map(Profile::getProfileId)
+                    .collect(Collectors.toList());
+            List<Integer> followersIds = prof.getFollowers().stream()
+                    .map(Profile::getProfileId)
+                    .collect(Collectors.toList());
+            
+            profileResponse.setFollowing(followingIds);
+            profileResponse.setFollowers(followersIds);
+            
+            return profileResponse;
+        });
+    }
+       
 
     @Transactional
     public ProfileResponse createProfile(@Valid CreateProfileRequest createRequest) {

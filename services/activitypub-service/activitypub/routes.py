@@ -11,7 +11,7 @@ USER_MANAGEMENT_PROFILE_URL = "http://user-service:8081/profiles"
 def get_account_by_username(username):
     """
     Fetch account data from the user management service.
-    Endpoint: GET /accounts/by-username/{username}
+    Endpoint: GET /accounts/username/{username}
     """
     url = f"{USER_MANAGEMENT_ACCOUNT_URL}/username/{username}"
     try:
@@ -24,9 +24,9 @@ def get_account_by_username(username):
 def get_profile_by_account_id(account_id):
     """
     Fetch profile data using the account's id.
-    Endpoint: GET /profiles/{id}
+    Endpoint: GET /account/{id}
     """
-    url = f"{USER_MANAGEMENT_PROFILE_URL}/{account_id}"
+    url = f"{USER_MANAGEMENT_ACCOUNT_URL}/account/{account_id}"
     try:
         response = requests.get(url)
         response.raise_for_status()
@@ -40,13 +40,16 @@ def actor(username):
     Build and return the ActivityPub actor object by combining data
     from the account and profile endpoints.
     """
-    # Fetch account data using the username.
+    # Fetch the account data (includes account id and username)
     account_data = get_account_by_username(username)
-    # Use the account's id to fetch the corresponding profile.
     account_id = account_data.get("id")
+    if not account_id:
+        abort(500, description="Account id missing in account data.")
+    
+    # Fetch the profile data using the account id
     profile_data = get_profile_by_account_id(account_id)
     
-    # Extract username from the account data.
+    # Use the username from account data (fallback to the URL parameter if missing)
     username_value = account_data.get("username", username)
     
     # Combine the data into the ActivityPub actor object.
@@ -67,6 +70,5 @@ def actor(username):
         "followers": f"https://example.com/users/{username_value}/followers",
         "following": f"https://example.com/users/{username_value}/following"
     }
-    
     return jsonify(actor_object)
 
