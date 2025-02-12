@@ -72,10 +72,6 @@ public class ProfileService {
                 .collect(Collectors.toList());
 
     }
-    // public Optional<ProfileResponse> getProfileByUsername(String username) {
-    //     return profileRepository.findByUsername(username)
-    //             .map(profile -> modelMapper.map(profile, ProfileResponse.class));
-    // }
     
 
     public Optional<ProfileResponse> getProfileById(int id) {
@@ -114,7 +110,7 @@ public class ProfileService {
         });
     }
 
-    //get profile by account id
+    //get profile by account id (for activity pub)
     public Optional<ProfileResponse> getProfileByAccountId(int accountId) {
         Optional<Profile> profile = profileRepository.findByAccountId(accountId);
         return profile.map(prof -> {
