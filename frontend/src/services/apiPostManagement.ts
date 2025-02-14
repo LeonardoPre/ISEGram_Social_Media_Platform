@@ -1,9 +1,9 @@
-import { Post } from '../types/postService';
+import { Post, Comment } from '../types/postService';
 
 const API_BASE_URL_POSTS = 'http://localhost:8082/posts';
-//const API_BASE_URL_PROFILES = 'http://localhost:8081/profiles';
+const API_BASE_URL_COMMENTS = 'http://localhost:8082/comments';
 
-// Accounts
+// Posts
 
 export async function getAllPosts(): Promise<Post[]> {
   try {
@@ -32,11 +32,13 @@ export async function getPostById(postId: number): Promise<Post> {
   }
 }
 
-export async function getPostsByUserId(userId: number): Promise<Post[]> {
+export async function getPostsByProfileId(profileId: number): Promise<Post[]> {
   try {
-    const response = await fetch(`${API_BASE_URL_POSTS}/user/${userId}`);
+    const response = await fetch(`${API_BASE_URL_POSTS}/user/${profileId}`);
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
     const data: Post[] = await response.json();
+
+    console.log('posts: ', data);
 
     return data;
   } catch (error) {
@@ -96,6 +98,34 @@ export async function deletePostById(postId: number): Promise<void> {
     }
   } catch (error) {
     console.error('Error during the DELETE request:', error);
+    throw error;
+  }
+}
+
+// Comments
+
+export async function createCommentForPost(
+  createdComment: Comment,
+  postId: number
+): Promise<Comment> {
+  try {
+    const response = await fetch(`${API_BASE_URL_COMMENTS}/post/${postId}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(createdComment),
+    });
+    console.log(JSON.stringify(createdComment));
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data: Comment = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error('Error during the POST request:', error);
     throw error;
   }
 }
