@@ -77,7 +77,6 @@ export function CreatePostModal({ isOpen, onClose }: Props) {
             Create
           </Button>
         </div>
-        </form>
       </div>
     </div>
   );
