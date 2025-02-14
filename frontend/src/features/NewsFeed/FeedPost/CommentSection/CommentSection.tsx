@@ -6,7 +6,7 @@ import { RootState } from '../../../../redux/store';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { createNewComment } from '../../../../redux/slices/commentSlice';
-import { Comment } from '../../../../types/commentService';
+import { Comment } from '../../../../types/postService';
 
 export function CommentSection() {
   const dispatch = useAppDispatch();
