@@ -1,7 +1,7 @@
 import { FaUserPlus } from 'react-icons/fa6';
-import { Button } from '../../../ui';
-import styles from './SuggestedProfile.module.scss';
+import { Button, ProfileImageWrapper } from '../../../ui';
 import { Profile } from '../../../types/userService';
+import styles from './SuggestedProfile.module.scss';
 
 type Props = {
   profile: Profile;
@@ -10,9 +10,8 @@ type Props = {
 export function SuggestedProfile({ profile }: Props) {
   return (
     <li className={styles.suggestedProfileWrapper}>
-      <div className={styles.imgWrapper}>
-        <img className={styles.profileImage} src={profile.avatarUrl} alt="Profile Pic" />
-      </div>
+      <ProfileImageWrapper avatarUrl={profile.avatarUrl} sizeImage="small" />
+
       <div className={styles.infoWrapper}>
         <p className={styles.profileName}>
           {profile.firstName} {profile.lastName}
