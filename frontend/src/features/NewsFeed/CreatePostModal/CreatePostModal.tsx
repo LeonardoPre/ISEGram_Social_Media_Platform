@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { FormGroup, FormControlLabel, Switch } from '@mui/material';
 import { Button } from '../../../ui';
 import styles from './CreatePostModal.module.scss';
-import { Post } from '../../../types/postService';
-import { createNewPost } from '../../../redux/slices/postSlice';
-import { useAppDispatch } from '../../../redux/store';
+// import { Post } from '../../../types/postService';
+// import { useAppDispatch } from '../../../redux/store';
 import { RootState } from '../../../redux/store';
 import { useSelector } from 'react-redux';
 //import { create } from '@mui/material/styles/createTransitions';
@@ -15,7 +14,7 @@ type Props = {
 };
 
 export function CreatePostModal({ isOpen, onClose }: Props) {
-  const dispatch = useAppDispatch();
+  // const dispatch = useAppDispatch();
   const [isPrivate, setIsPrivate] = useState(false);
   const [body, setBody] = useState('');
 
@@ -29,18 +28,20 @@ export function CreatePostModal({ isOpen, onClose }: Props) {
       return;
     }
 
-    const newPost: Post = {
-      id: null,
-      profileId: userId,
-      body: body,
-      createdAt: '2024-06-18T08:22:00.616Z',
-      updatedAt: null,
-      sharedWith: 'None',
-      likesCount: 0,
-      commentsCount: 0,
-    };
+    // const newPost: Post = {
+    //   id: null,
+    //   profileId: userId,
+    //   body: body,
+    //   createdAt: '2024-06-18T08:22:00.616Z',
+    //   updatedAt: null,
+    //   sharedWith: 'None',
+    //   likesCount: 0,
+    //   commentsCount: 0,
+    // };
 
-    dispatch(createNewPost(newPost)); // Dispatch Redux action
+    // TODO: Implement createNewPost action.
+
+    // dispatch(createNewPost(newPost)); // Dispatch Redux action
     setBody('');
     onClose(); // Close modal after post creation
   }
