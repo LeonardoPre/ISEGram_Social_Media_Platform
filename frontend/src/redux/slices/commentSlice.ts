@@ -1,7 +1,9 @@
 import { createSlice, UnknownAction } from '@reduxjs/toolkit';
 import { Dispatch } from 'react';
-import { Comment } from '../../types/commentService';
-import { createCommentForPost } from '../../services/apiCommentManagement';
+import { Comment } from '../../types/postService';
+import { createCommentForPost } from '../../services/apiPostManagement';
+
+// TODO: Remove file.
 
 // Initialize the state.
 
