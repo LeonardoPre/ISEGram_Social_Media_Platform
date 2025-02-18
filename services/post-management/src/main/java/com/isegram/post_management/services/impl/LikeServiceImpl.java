@@ -1,10 +1,13 @@
 package com.isegram.post_management.services.impl;
 
+import com.isegram.post_management.domain.entities.CommentEntity;
 import com.isegram.post_management.domain.entities.LikeEntity;
 import com.isegram.post_management.domain.entities.PostEntity;
 import com.isegram.post_management.services.LikeService;
 import com.isegram.post_management.repositories.LikeRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class LikeServiceImpl implements LikeService {
@@ -28,4 +31,9 @@ public class LikeServiceImpl implements LikeService {
 
     @Override
     public Integer checkIfLikeAlreadyExists(PostEntity postEntity, Long userId) {return likeRepository.checkIfLikeAlreadyExists(postEntity, userId);}
+
+    @Override
+    public Optional<LikeEntity> findOne(Long id) {
+        return likeRepository.findById(id);
+    }
 }

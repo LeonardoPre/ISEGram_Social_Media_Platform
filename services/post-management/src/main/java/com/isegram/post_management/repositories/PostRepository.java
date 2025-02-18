@@ -18,10 +18,10 @@ public interface PostRepository extends CrudRepository<PostEntity, Long> {
     @Transactional
     @Modifying(clearAutomatically = true)
     @Query("UPDATE PostEntity p SET p.commentsCount = ?1 where p = ?2")
-    void increaseCommentCount(Integer increasedCount, PostEntity postEntity);
+    void updateCommentCount(Integer updatedCommentCount, PostEntity postEntity);
 
     @Transactional
     @Modifying(clearAutomatically = true)
     @Query("UPDATE PostEntity p SET p.likesCount = ?1 where p = ?2")
-    void increaseLikeCount(Integer increasedCount, PostEntity postEntity);
+    void updateLikeCount(Integer updatedLikeCount, PostEntity postEntity);
 }

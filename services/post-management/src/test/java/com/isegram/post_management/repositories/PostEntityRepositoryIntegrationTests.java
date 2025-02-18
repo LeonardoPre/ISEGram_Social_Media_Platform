@@ -43,4 +43,16 @@ public class PostEntityRepositoryIntegrationTests {
         assertThat(result.get().getCommentsCount()).isEqualTo(post.getCommentsCount());
 
     }
+
+    @Test
+    public void testThatMultiplePostsCanBeCreatedAndRecalled() {
+        PostEntity post1 = TestDataUtil.createTestPost();
+        underTest.save(post1);
+        PostEntity post2 = TestDataUtil.createAnotherTestPost();
+        underTest.save(post2);
+
+        Iterable<PostEntity> result = underTest.findAll();
+        assertThat(result).hasSize(2);
+        //not checking the objects for now as they don't match because of the timestamps
+    }
 }

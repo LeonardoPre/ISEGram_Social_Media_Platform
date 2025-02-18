@@ -72,6 +72,14 @@ public class CommentController {
 
     @DeleteMapping (path = "/comments/{id}")
     public ResponseEntity deleteComment(@PathVariable("id") Long id) {
+        Optional<CommentEntity> optionalCommentEntity = commentService.findOne(id);
+
+        if(optionalCommentEntity.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        PostEntity postEntity = optionalCommentEntity.get().getPostEntity();
+        postService.decreaseCommentCount(postEntity);
         commentService.delete(id);
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }

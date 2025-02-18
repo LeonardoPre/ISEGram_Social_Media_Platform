@@ -29,10 +29,13 @@ public class PostEntity {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    private String sharedWith;
+    @Builder.Default
+    private String sharedWith = "None";
 
-    private Integer likesCount;
+    @Builder.Default
+    private Integer likesCount = 0;
 
-    private Integer commentsCount;
+    @Builder.Default
+    private Integer commentsCount = 0;
 
 }

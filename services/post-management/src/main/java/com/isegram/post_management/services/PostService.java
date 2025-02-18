@@ -20,7 +20,9 @@ public interface PostService {
 
     void increaseCommentCount(PostEntity postEntity);
 
-    //void decreaseCommentCount(PostEntity postEntity);
+    void decreaseCommentCount(PostEntity postEntity);
 
     void increaseLikeCount(PostEntity postEntity);
+
+    void decreaseLikeCount(PostEntity postEntity);
 }

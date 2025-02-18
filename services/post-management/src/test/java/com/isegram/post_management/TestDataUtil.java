@@ -21,4 +21,14 @@ public final class TestDataUtil {
                 .build();
     }
 
+    public static PostEntity createAnotherTestPost() {
+        return PostEntity.builder()
+                .id(2L)
+                .profileId(3L)
+                .body("This is the second test post!")
+                .createdAt(LocalDateTime.now())
+                .updatedAt(LocalDateTime.now())
+                .build();
+    }
+
 }

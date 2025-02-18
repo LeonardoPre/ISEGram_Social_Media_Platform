@@ -46,6 +46,14 @@ public class LikeController {
 
     @DeleteMapping(path = "/likes/{id}")
     public ResponseEntity deleteLike(@PathVariable("id") Long id) {
+        Optional<LikeEntity> optionalLikeEntity = likeService.findOne(id);
+
+        if(optionalLikeEntity.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        PostEntity postEntity = optionalLikeEntity.get().getPostEntity();
+        postService.decreaseLikeCount(postEntity);
         likeService.delete(id);
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
