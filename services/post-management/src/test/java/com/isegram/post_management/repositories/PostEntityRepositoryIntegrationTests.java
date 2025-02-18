@@ -9,9 +9,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.time.Duration;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
 @ExtendWith(SpringExtension.class)
@@ -31,6 +33,14 @@ public class PostEntityRepositoryIntegrationTests {
         underTest.save(post);
         Optional<PostEntity> result = underTest.findById(post.getId());
         assertThat(result).isPresent();
-        assertThat(result.get()).isEqualTo(post);
+        assertThat(result.get().getId()).isEqualTo(post.getId());
+        assertThat(result.get().getProfileId()).isEqualTo(post.getProfileId());
+        assertThat(result.get().getBody()).isEqualTo(post.getBody());
+        //Since the timestamps do not match exactly, we check that the difference is less than one second
+        assertTrue(Duration.between(result.get().getCreatedAt(), post.getCreatedAt()).getSeconds() < 1);
+        assertThat(result.get().getSharedWith()).isEqualTo(post.getSharedWith());
+        assertThat(result.get().getLikesCount()).isEqualTo(post.getLikesCount());
+        assertThat(result.get().getCommentsCount()).isEqualTo(post.getCommentsCount());
+
     }
 }
