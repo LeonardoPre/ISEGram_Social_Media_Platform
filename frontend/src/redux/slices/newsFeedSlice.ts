@@ -10,6 +10,7 @@ type NewsFeedState = NewsFeed;
 
 const initialState: NewsFeedState = {
   posts: [],
+  isLoading: false,
 };
 
 // Create the slice.
@@ -18,8 +19,13 @@ const newsFeedSlice = createSlice({
   name: 'newsFeed',
   initialState,
   reducers: {
+    loading(state) {
+      state.isLoading = true;
+    },
+
     loadUserPosts(state, action: PayloadAction<Post[]>) {
       state.posts = action.payload;
+      state.isLoading = false;
     },
 
     addNewPost(state, action: PayloadAction<Post>) {
@@ -37,6 +43,8 @@ const newsFeedSlice = createSlice({
 export function loadUserPosts(profileId: number) {
   return async function (dispatch: AppDispatch) {
     try {
+      dispatch({ type: 'newsFeed/loading' });
+
       const posts: Post[] = await getPostsByProfileId(profileId);
 
       dispatch({ type: 'newsFeed/loadUserPosts', payload: posts });

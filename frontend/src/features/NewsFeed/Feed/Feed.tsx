@@ -5,15 +5,15 @@ import { Button, Divider, SearchBar } from '../../../ui';
 import { FeedPost } from '../FeedPost/FeedPost';
 import { CreatePostModal } from '../CreatePostModal/CreatePostModal';
 import { RootState, useAppDispatch } from '../../../redux/store';
-import styles from './Feed.module.scss';
 import { loadUserPosts } from '../../../redux/slices/newsFeedSlice';
+import styles from './Feed.module.scss';
 
 export function Feed() {
   const dispatch = useAppDispatch();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const profileId = useSelector((state: RootState) => state.user.profile.id);
-  const posts = useSelector((state: RootState) => state.newsFeed.posts);
+  const { isLoading, posts } = useSelector((state: RootState) => state.newsFeed);
 
   useEffect(() => {
     if (profileId) dispatch(loadUserPosts(profileId));
@@ -35,9 +35,18 @@ export function Feed() {
       <CreatePostModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
       <div className={styles.feedContent}>
-        {/* {isLoading && <p>Loading posts...</p>} */}
+        {isLoading && <p className={styles.loadingMessage}>Loading posts...</p>}
+
+        {!isLoading && posts.length === 0 && (
+          <div className={styles.noPostsMessage}>
+            <p>Looks like there&apos;s nothing here yet...</p>
+            <p>Be the first to share something amazing! 🚀</p>
+          </div>
+        )}
+
+        {posts.length > 0 && posts.map((post) => <FeedPost key={post.id} data={post} />)}
+
         {/* {error && <p className={styles.error}>Error: {error}</p>} */}
-        {posts && posts.map((post) => <FeedPost key={post.id} data={post} />)}
       </div>
     </div>
   );
