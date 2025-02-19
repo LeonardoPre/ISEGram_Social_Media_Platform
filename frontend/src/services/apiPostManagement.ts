@@ -1,4 +1,4 @@
-import { Post, Comment } from '../types/postService';
+import { Post, Comment, NewPost } from '../types/postService';
 
 const API_BASE_URL_POSTS = 'http://localhost:8082/posts';
 const API_BASE_URL_COMMENTS = 'http://localhost:8082/comments';
@@ -38,8 +38,6 @@ export async function getPostsByProfileId(profileId: number): Promise<Post[]> {
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
     const data: Post[] = await response.json();
 
-    console.log('posts: ', data);
-
     return data;
   } catch (error) {
     console.error('Error during the GET request:', error);
@@ -47,19 +45,17 @@ export async function getPostsByProfileId(profileId: number): Promise<Post[]> {
   }
 }
 
-export async function createPost(createdPost: Post): Promise<Post> {
+export async function createPost(newsFeed: NewPost): Promise<Post> {
   try {
     const response = await fetch(`${API_BASE_URL_POSTS}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(createdPost),
+      body: JSON.stringify(newsFeed),
     });
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
     const data: Post = await response.json();
 
@@ -87,15 +83,15 @@ export async function updatePostById(updatedPost: Post, postId: number): Promise
   }
 }
 
-export async function deletePostById(postId: number): Promise<void> {
+export async function deletePostById(postId: number): Promise<boolean> {
   try {
     const response = await fetch(`${API_BASE_URL_POSTS}/${postId}`, {
       method: 'DELETE',
     });
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+    return true;
   } catch (error) {
     console.error('Error during the DELETE request:', error);
     throw error;

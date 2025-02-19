@@ -1,3 +1,5 @@
+// Post types
+
 export type Post = {
   id: number | null;
   profileId: number | null;
@@ -8,6 +10,13 @@ export type Post = {
   likesCount: number;
   commentsCount: number;
 };
+
+export type NewPost = {
+  profileId: number;
+  body: string;
+};
+
+// Comments types
 
 export type Comment = {
   id: number | null;

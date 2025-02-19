@@ -1,32 +1,40 @@
 import React from 'react';
 import { IconButton, Menu, MenuItem } from '@mui/material';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
+import { useAppDispatch } from '../../../../redux/store';
+import { removePost } from '../../../../redux/slices/newsFeedSlice';
 import styles from './PostActions.module.scss';
 
-const actions = ['edit', 'delete'];
+type Props = {
+  postId: number;
+};
 
-export function PostActions() {
+const actions = ['Edit', 'Delete'];
+
+export function PostActions({ postId }: Props) {
+  const dispatch = useAppDispatch();
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
   function handleActions(action: string) {
     switch (action) {
-      case 'edit':
+      case 'Edit':
         handleEdit();
         break;
 
-      case 'delete':
+      case 'Delete':
         handleDelete();
         break;
     }
   }
 
   function handleEdit() {
+    // TODO: Add edit action
     console.log('Edit post');
   }
 
   function handleDelete() {
-    console.log('Delete post');
+    dispatch(removePost(postId));
   }
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {

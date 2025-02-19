@@ -20,12 +20,10 @@ export function Feed() {
   }, [profileId]);
 
   return (
+    // TODO: Add filter bar to modify the post array
+
     <div className={styles.feed}>
       <header className={styles.feedHeader}>
-        {/*
-         * 1. Enhance reusable Button component.
-         * 2. Update design of header.
-         */}
         <Button icon={FaPlus} onClick={() => setIsModalOpen(true)}>
           Create a new post
         </Button>
@@ -35,10 +33,6 @@ export function Feed() {
       <Divider />
 
       <CreatePostModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-
-      {/*
-       * 3. Add filter bar to modify the post array
-       */}
 
       <div className={styles.feedContent}>
         {/* {isLoading && <p>Loading posts...</p>} */}
