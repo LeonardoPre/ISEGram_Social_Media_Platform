@@ -19,6 +19,7 @@ export function CreateProfileForm() {
   const [bio, setBio] = useState('');
 
   // Generate random profile pic from API.
+  // FIXME: Bug when creating the profile. Component gets re-rendered when new image.
   const randomProfileNumber = Math.floor(Math.random() * 100) + 1;
   const avatarUrl = `https://avatar.iran.liara.run/public/${randomProfileNumber}`;
 
