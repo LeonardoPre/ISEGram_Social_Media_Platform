@@ -10,7 +10,7 @@
 
   .feedHeader {
     display: grid;
-    grid-template-columns: 30% 70%;
+    grid-template-columns: 30% auto;
     align-items: center;
     gap: 1rem;
     padding: 0.5rem;
