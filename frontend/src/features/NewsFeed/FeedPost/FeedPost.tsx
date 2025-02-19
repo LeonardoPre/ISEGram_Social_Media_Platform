@@ -48,7 +48,7 @@ export function FeedPost({ data }: Props) {
 
   return (
     <article className={styles.post}>
-      <FeedPostHeader profileInformation={postProfile} postId={data.id} />
+      {data.id && <FeedPostHeader profileInformation={postProfile} postId={data.id} />}
 
       <section className={styles.postContent}>
         <p>{body}</p>
