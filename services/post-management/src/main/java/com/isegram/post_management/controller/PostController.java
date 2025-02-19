@@ -1,7 +1,6 @@
 package com.isegram.post_management.controller;
 
 import com.isegram.post_management.domain.dto.PostDto;
-import com.isegram.post_management.domain.entities.LikeEntity;
 import com.isegram.post_management.domain.entities.PostEntity;
 import com.isegram.post_management.mappers.Mapper;
 import com.isegram.post_management.services.LikeService;
@@ -18,13 +17,11 @@ import java.util.stream.Collectors;
 public class PostController {
 
     private PostService postService;
-    private LikeService likeService;
 
     private Mapper<PostEntity, PostDto> postMapper;
 
     public PostController(PostService postService, LikeService likeService, Mapper<PostEntity, PostDto> postMapper) {
         this.postService = postService;
-        this.likeService = likeService;
         this.postMapper = postMapper;
     }
 
