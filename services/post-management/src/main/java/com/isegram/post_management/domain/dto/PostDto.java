@@ -24,10 +24,13 @@ public class PostDto {
 
     @UpdateTimestamp
     private String updatedAt;
+
     private String sharedWith;
 
-    private Integer likesCount;
+    @Builder.Default
+    private Integer likesCount = 0;
 
-    private Integer commentsCount;
+    @Builder.Default
+    private Integer commentsCount = 0;
 
 }

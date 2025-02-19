@@ -1,23 +1,32 @@
-import profilePic from '../../../../assets/profile-pic.png';
+import { ProfileImageWrapper } from '../../../../ui';
 import { PostActions } from '../PostActions/PostActions';
 import styles from './FeedPostHeader.module.scss';
 
-export function FeedPostHeader() {
+type Props = {
+  profileInformation: Record<string, string | null>;
+  postId: number;
+};
+
+export function FeedPostHeader({ profileInformation, postId }: Props) {
   return (
     <header className={styles.postHeader}>
       {/* Profile */}
       <div className={styles.profileWrapper}>
-        <div className={styles.imgWrapper}>
-          <img className={styles.profileImage} src={profilePic} alt="Profile Pic" />
-        </div>
+        <ProfileImageWrapper
+          sizeImage="small"
+          avatarUrl={profileInformation.avatarUrl ? profileInformation.avatarUrl : ''}
+        />
+
         <div className={styles.infoWrapper}>
-          <p className={styles.profileName}>Max Mustermann</p>
-          <p className={styles.profileUsername}>@max_mustermann</p>
+          <p className={styles.profileName}>
+            {profileInformation.firstName} {profileInformation.lastName}
+          </p>
+          <p className={styles.profileUsername}>@{profileInformation.username}</p>
         </div>
       </div>
 
       {/* Post Actions */}
-      <PostActions />
+      <PostActions postId={postId} />
     </header>
   );
 }

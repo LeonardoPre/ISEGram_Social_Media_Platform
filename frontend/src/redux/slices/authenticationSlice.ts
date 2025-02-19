@@ -74,7 +74,7 @@ const authenticationSlice = createSlice({
 export const { setMessage, setError, setVerification, setAccessToken, logoutUser } =
   authenticationSlice.actions;
 
-// Custom thunk action creators
+// Custom thunk action creators.
 
 export function registerNewUser(registrationCredentials: RegistrationCredentials) {
   return async function (dispatch: AppDispatch) {

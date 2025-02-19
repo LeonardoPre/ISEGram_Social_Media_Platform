@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { FormGroup, FormControlLabel, Switch } from '@mui/material';
 import { Button } from '../../../ui';
-import styles from './CreatePostModal.module.scss';
-import { Post } from '../../../types/postService';
-import { createNewPost } from '../../../redux/slices/postSlice';
 import { useAppDispatch } from '../../../redux/store';
 import { RootState } from '../../../redux/store';
 import { useSelector } from 'react-redux';
-//import { create } from '@mui/material/styles/createTransitions';
+import { NewPost } from '../../../types/postService';
+import { addNewPost } from '../../../redux/slices/newsFeedSlice';
+import styles from './CreatePostModal.module.scss';
 
 type Props = {
   isOpen: boolean;
@@ -17,36 +16,27 @@ type Props = {
 export function CreatePostModal({ isOpen, onClose }: Props) {
   const dispatch = useAppDispatch();
   const [isPrivate, setIsPrivate] = useState(false);
-  const [body, setBody] = useState('');
+  const [postContent, setPostContent] = useState('');
 
-  const userId = useSelector((state: RootState) => state.user.profile.id);
+  const profileId = useSelector((state: RootState) => state.user.profile.id);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); // Prevent default form submission behavior
 
-    if (!userId) {
+    if (!profileId) {
       console.error('User ID is missing.');
       return;
     }
 
-    const newPost: Post = {
-      id: null,
-      profileId: userId,
-      body: body,
-      createdAt: null,
-      updatedAt: null,
-      sharedWith: 'None',
-      likesCount: 0,
-      commentsCount: 0,
+    const newPost: NewPost = {
+      profileId: profileId,
+      body: postContent,
     };
 
-    dispatch(createNewPost(newPost)); // Dispatch Redux action
-    setBody('');
+    dispatch(addNewPost(newPost));
+    setPostContent('');
+    setIsPrivate(false);
     onClose(); // Close modal after post creation
-  }
-
-  function handlePrivacyState() {
-    setIsPrivate((isPrivate) => !isPrivate);
   }
 
   if (!isOpen) return null;
@@ -55,22 +45,30 @@ export function CreatePostModal({ isOpen, onClose }: Props) {
     <div className={styles.modalOverlay}>
       <div className={styles.modalContent}>
         <p className={styles.title}>Create New Post</p>
+
         <FormGroup>
           <FormControlLabel
             control={
-              <Switch className={styles.switch} checked={isPrivate} onChange={handlePrivacyState} />
+              <Switch
+                className={styles.switch}
+                checked={isPrivate}
+                onChange={() => setIsPrivate(!isPrivate)}
+              />
             }
             label={`${isPrivate ? 'Private' : 'Public'}`}
           />
         </FormGroup>
+
         <form id="post-form" onSubmit={handleSubmit}>
           <input
             className={styles.input}
             placeholder="What's on your mind?"
-            value={body}
-            onChange={(e) => setBody(e.target.value)}
+            value={postContent}
+            onChange={(e) => setPostContent(e.target.value)}
+            required
           />
         </form>
+
         <div className={styles.actionsContainer}>
           <Button onClick={onClose}>Cancel</Button>
           <Button type="submit" form="post-form">

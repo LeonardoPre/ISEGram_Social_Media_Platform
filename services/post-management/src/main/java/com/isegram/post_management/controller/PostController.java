@@ -1,7 +1,6 @@
 package com.isegram.post_management.controller;
 
 import com.isegram.post_management.domain.dto.PostDto;
-import com.isegram.post_management.domain.entities.LikeEntity;
 import com.isegram.post_management.domain.entities.PostEntity;
 import com.isegram.post_management.mappers.Mapper;
 import com.isegram.post_management.services.LikeService;
@@ -18,13 +17,11 @@ import java.util.stream.Collectors;
 public class PostController {
 
     private PostService postService;
-    private LikeService likeService;
 
     private Mapper<PostEntity, PostDto> postMapper;
 
     public PostController(PostService postService, LikeService likeService, Mapper<PostEntity, PostDto> postMapper) {
         this.postService = postService;
-        this.likeService = likeService;
         this.postMapper = postMapper;
     }
 
@@ -60,11 +57,10 @@ public class PostController {
     @GetMapping(path = "/posts/user/{user_id}")
     public ResponseEntity<List<PostDto>> getPostsByUser(@PathVariable("user_id") Long user_id) {
         List<PostEntity> userPosts = postService.findUserPosts(user_id);
-        if (userPosts.isEmpty()) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-        return new ResponseEntity<>(userPosts.stream().map(postMapper::mapTo).collect(Collectors.toList()),
-                HttpStatus.OK);
+
+        List<PostDto> postDtos = userPosts.stream().map(postMapper::mapTo).collect(Collectors.toList());
+
+        return new ResponseEntity<>(postDtos, HttpStatus.OK);
     }
 
     @PutMapping(path = "/posts/{id}")

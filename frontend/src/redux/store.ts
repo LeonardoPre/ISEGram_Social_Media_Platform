@@ -1,16 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit';
+import { useDispatch } from 'react-redux';
 import userReducer from './slices/userSlice';
 import authenticationReducer from './slices/authenticationSlice';
-import postReducer from './slices/postSlice';
-import postsReducer from './slices/postsSlice';
-import { useDispatch } from 'react-redux';
+import newsFeedReducer from './slices/newsFeedSlice';
 
 const store = configureStore({
   reducer: {
     user: userReducer,
     authentication: authenticationReducer,
-    post: postReducer,
-    posts: postsReducer,
+    newsFeed: newsFeedReducer,
   },
 });
 
