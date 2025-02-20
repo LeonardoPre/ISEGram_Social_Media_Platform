@@ -1,6 +1,5 @@
 version: "3.8"
 services:
-
   api-gateway:
     build:
       context: ./services/api-gateway
@@ -13,7 +12,6 @@ services:
       - user-service
       - post-service
       - newsfeed-service
-
 
   post-service-db:
     image: postgres
@@ -34,12 +32,10 @@ services:
       context: ./services/post-management
       dockerfile: Dockerfile
     container_name: post-service
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://post-service-db:5432/post_management
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: password
     ports:
-      - "8082:8082"
+      - "${POST_SERVICE_PORT}:${POST_SERVICE_PORT}"
+    env_file:
+      - .env
     depends_on:
       - post-service-db
 
@@ -92,12 +88,10 @@ services:
       context: ./services/user-management
       dockerfile: Dockerfile
     container_name: user-service
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://user-service-db:5432/user_management
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: password
     ports:
-      - "8081:8081"
+      - "${USER_SERVICE_PORT}:${USER_SERVICE_PORT}"
+    env_file:
+      - .env
     depends_on:
       - user-service-db
 
@@ -121,7 +115,9 @@ services:
       dockerfile: Dockerfile
     container_name: frontend
     ports:
-      - "3000:3000"
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
+    env_file:
+      - .env
     depends_on:
       - authentication-service
       - user-service
