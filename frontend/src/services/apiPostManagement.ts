@@ -1,7 +1,7 @@
 import { Post, Comment, NewPost } from '../types/postService';
 
-const API_BASE_URL_POSTS = 'http://localhost:8082/posts';
-const API_BASE_URL_COMMENTS = 'http://localhost:8082/comments';
+const API_BASE_URL_POSTS: string = import.meta.env.VITE_API_BASE_URL_POSTS;
+const API_BASE_URL_COMMENTS: string = import.meta.env.VITE_API_BASE_URL_COMMENTS;
 
 // Posts
 

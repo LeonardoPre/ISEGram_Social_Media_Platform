@@ -4,11 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "start": "vite --open",
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "start": "vite --mode development --open",
+    "dev": "vite --mode development",
+    "build": "tsc -b && vite build --mode production",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "preview": "vite preview --mode production",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },

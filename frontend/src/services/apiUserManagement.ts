@@ -7,8 +7,8 @@ import {
   ProfileCreationSuccess,
 } from '../types/userService';
 
-const API_BASE_URL_ACCOUNTS = 'http://localhost:8081/accounts';
-const API_BASE_URL_PROFILES = 'http://localhost:8081/profiles';
+const API_BASE_URL_ACCOUNTS: string = import.meta.env.VITE_API_BASE_URL_ACCOUNTS;
+const API_BASE_URL_PROFILES: string = import.meta.env.VITE_API_BASE_URL_PROFILES;
 
 // Accounts
 
