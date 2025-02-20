@@ -11,7 +11,7 @@ import {
   LoginSuccess,
 } from '../types/authenticationService';
 
-const API_BASE_URL_AUTH = 'http://localhost:5001/user';
+const API_BASE_URL_AUTH: string = import.meta.env.VITE_API_BASE_URL_AUTH;
 
 export async function registerUser(
   credentials: RegistrationCredentials
