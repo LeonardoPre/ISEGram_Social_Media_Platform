@@ -1,38 +1,129 @@
-# ISEgram
+# Project Environment Setup Guide
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Welcome to the ISEgram project 🚀! Before running the application, you need to set up environment variables correctly. This guide will walk you through configuring the required `.env` files.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## Root `.env` File
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+At the root level, you need to define the ports used by different services in the `docker-compose.yml` file. Create a `.env` file at the root and add the following:
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```ini
+# Frontend
+FRONTEND_PORT=3000
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# User Service
+USER_SERVICE_PORT=8081
+USER_SERVICE_DB_PORT=5432
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+# Post Service
+POST_SERVICE_PORT=8082
+POST_SERVICE_DB_PORT=5433
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+# Auth Service
+AUTH_SERVICE_PORT=5001
+AUTH_SERVICE_DB_PORT=5434
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Service-Specific `.env` Files
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Inside the `envs/` directory, create the following `.env` files and populate them accordingly.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### `envs/post-service.env`
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```ini
+# Post Service
+POST_SERVICE_SPRING_DATASOURCE_URL=jdbc:postgresql://post-service-db:5432/post_management
+POST_SERVICE_SPRING_DATASOURCE_USERNAME=<POST_SERVICE_DB_USERNAME>
+POST_SERVICE_SPRING_DATASOURCE_PASSWORD=<POST_SERVICE_DB_PASSWORD>
 
-## License
-For open source projects, say how it is licensed.
+POSTGRES_DB=post_management
+POSTGRES_USER=<POSTGRES_USER>
+POSTGRES_PASSWORD=<POSTGRES_PASSWORD>
+POSTGRES_ROOT_PASSWORD=<POSTGRES_ROOT_PASSWORD>
+```
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### `envs/user-service.env`
+
+```ini
+# User Service
+USER_SERVICE_SPRING_DATASOURCE_URL=jdbc:postgresql://user-service-db:5432/user_management
+USER_SERVICE_SPRING_DATASOURCE_USERNAME=<USER_SERVICE_DB_USERNAME>
+USER_SERVICE_SPRING_DATASOURCE_PASSWORD=<USER_SERVICE_DB_PASSWORD>
+
+POSTGRES_DB=user_management
+POSTGRES_USER=<POSTGRES_USER>
+POSTGRES_PASSWORD=<POSTGRES_PASSWORD>
+POSTGRES_ROOT_PASSWORD=<POSTGRES_ROOT_PASSWORD>
+```
+
+### `envs/auth-service.env`
+
+```ini
+# Auth Service
+FLASK_APP=run.py
+FLASK_ENV=production
+AUTH_SERVICE_DATABASE_URI=postgresql://<AUTH_SERVICE_DB_USERNAME>:<AUTH_SERVICE_DB_PASSWORD>@authentication-service-db:5432/auth_management
+
+POSTGRES_DB=auth_management
+POSTGRES_USER=<POSTGRES_USER>
+POSTGRES_PASSWORD=<POSTGRES_PASSWORD>
+POSTGRES_ROOT_PASSWORD=<POSTGRES_ROOT_PASSWORD>
+```
+
+## Frontend `.env` Files
+
+The frontend folder contains multiple environment files depending on the deployment mode.
+
+### `frontend/.env.production`
+
+```ini
+# User Service APIs
+VITE_API_BASE_URL_ACCOUNTS=http://localhost:8081/accounts
+VITE_API_BASE_URL_PROFILES=http://localhost:8081/profiles
+
+# Post Service APIs
+VITE_API_BASE_URL_POSTS=http://localhost:8082/posts
+VITE_API_BASE_URL_COMMENTS=http://localhost:8082/comments
+
+# Authentication Service APIs
+VITE_API_BASE_URL_AUTH=http://localhost:5001/user
+```
+
+### `frontend/.env.development`
+
+```ini
+# User Service APIs
+VITE_API_BASE_URL_ACCOUNTS=http://localhost:8081/accounts
+VITE_API_BASE_URL_PROFILES=http://localhost:8081/profiles
+
+# Post Service APIs
+VITE_API_BASE_URL_POSTS=http://localhost:8082/posts
+VITE_API_BASE_URL_COMMENTS=http://localhost:8082/comments
+
+# Authentication Service APIs
+VITE_API_BASE_URL_AUTH=http://localhost:5001/user
+```
+
+## Setting Up the Environment
+
+1. **Clone the repository:**
+   ```sh
+   git clone <repository-url>
+   cd <project-folder>
+   ```
+2. **Create the `.env` files** as described above if they are not present.
+3. **Ensure Docker is installed** and running on your machine.
+4. **Start the services using Docker Compose:**
+   ```sh
+   docker-compose up --build
+   ```
+5. **Access the frontend** at `http://localhost:3000`.
+
+## Troubleshooting
+
+- If services fail to connect to the database, ensure that Docker containers are running correctly using:
+  ```sh
+  docker ps
+  ```
+- If ports are already in use, change them in the root `.env` file and update corresponding service configurations.
+
+With these steps, you should have your project up and running. Happy coding!
