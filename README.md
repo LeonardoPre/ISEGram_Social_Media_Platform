@@ -25,7 +25,7 @@ AUTH_SERVICE_DB_PORT=5434
 
 ## Service-Specific `.env` Files
 
-Inside the `envs/` directory, create the following `.env` files and populate them accordingly.
+Create a `envs/` root level directory. Inside create the following `.env` files and populate them accordingly.
 
 ### `envs/post-service.env`
 
