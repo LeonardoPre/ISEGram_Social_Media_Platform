@@ -5,3 +5,7 @@
 .vscode
 
 node_modules
+
+.env
+
+envs
