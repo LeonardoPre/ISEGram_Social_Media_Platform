@@ -7,6 +7,10 @@ import { RootState, useAppDispatch } from '../../../redux/store';
 import { createProfile } from '../../../redux/slices/userSlice';
 import styles from './CreateProfileForm.module.scss';
 
+// Generate random profile pic from API.
+const randomProfileNumber = Math.floor(Math.random() * 100) + 1;
+const avatarUrl = `https://avatar.iran.liara.run/public/${randomProfileNumber}`;
+
 export function CreateProfileForm() {
   const dispatch = useAppDispatch();
   const { username, error } = useSelector((store: RootState) => store.authentication);
@@ -17,11 +21,6 @@ export function CreateProfileForm() {
   const [location, setLocation] = useState('');
   const [website, setWebsite] = useState('https://...'); // TODO: Add website validation?
   const [bio, setBio] = useState('');
-
-  // Generate random profile pic from API.
-  // FIXME: Bug when creating the profile. Component gets re-rendered when new image.
-  const randomProfileNumber = Math.floor(Math.random() * 100) + 1;
-  const avatarUrl = `https://avatar.iran.liara.run/public/${randomProfileNumber}`;
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
