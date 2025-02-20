@@ -11,3 +11,5 @@ node_modules
 envs
 
 __pycache__
+
+.venv
