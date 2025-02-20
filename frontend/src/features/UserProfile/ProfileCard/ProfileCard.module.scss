@@ -23,22 +23,6 @@
     font-weight: bold;
   }
 
-  .imgWrapper {
-    height: 200px;
-    width: 200px;
-    border: 2px solid;
-    border-radius: 50%;
-    border-color: var(--color-contrast-700);
-    overflow: hidden;
-
-    .profileImage {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-  }
-
   .infoWrapper {
     display: flex;
     flex-direction: column;

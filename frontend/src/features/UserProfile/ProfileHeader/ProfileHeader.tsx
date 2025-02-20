@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { BsBoxArrowInLeft } from 'react-icons/bs';
 import { User } from '../../../types/userService';
+import { ProfileImageWrapper } from '../../../ui';
 import styles from './ProfileHeader.module.scss';
 
 type Props = {
@@ -23,9 +24,8 @@ export function ProfileHeader({ loggedUser }: Props) {
       </NavLink>
 
       <div className={styles.profileContent}>
-        <div className={styles.imgWrapper}>
-          <img className={styles.profileImage} src={avatarUrl} alt="Profile Pic" />
-        </div>
+        <ProfileImageWrapper avatarUrl={avatarUrl} sizeImage="medium" />
+
         <div className={styles.infoWrapper}>
           <p className={styles.profileName}>
             {firstName} {lastName}

@@ -12,16 +12,16 @@ import java.util.List;
 @Repository
 public interface PostRepository extends CrudRepository<PostEntity, Long> {
 
-    @Query("SELECT p from PostEntity p where p.user_id = ?1")
+    @Query("SELECT p from PostEntity p where p.profileId = ?1")
     List<PostEntity> findPostsOfASpecificUser(Long user_id);
 
     @Transactional
     @Modifying(clearAutomatically = true)
-    @Query("UPDATE PostEntity p SET p.comments_count = ?1 where p = ?2")
+    @Query("UPDATE PostEntity p SET p.commentsCount = ?1 where p = ?2")
     void increaseCommentCount(Integer increasedCount, PostEntity postEntity);
 
     @Transactional
     @Modifying(clearAutomatically = true)
-    @Query("UPDATE PostEntity p SET p.likes_count = ?1 where p = ?2")
+    @Query("UPDATE PostEntity p SET p.likesCount = ?1 where p = ?2")
     void increaseLikeCount(Integer increasedCount, PostEntity postEntity);
 }

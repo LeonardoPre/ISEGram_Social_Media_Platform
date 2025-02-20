@@ -1,11 +1,15 @@
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
 import { BsSave2 } from 'react-icons/bs';
-import { Button } from '../../../ui';
+import { Button, ProfileImageWrapper } from '../../../ui';
 import { useNavigate } from 'react-router';
 import { RootState, useAppDispatch } from '../../../redux/store';
 import { createProfile } from '../../../redux/slices/userSlice';
 import styles from './CreateProfileForm.module.scss';
-import { useSelector } from 'react-redux';
+
+// Generate random profile pic from API.
+const randomProfileNumber = Math.floor(Math.random() * 100) + 1;
+const avatarUrl = `https://avatar.iran.liara.run/public/${randomProfileNumber}`;
 
 export function CreateProfileForm() {
   const dispatch = useAppDispatch();
@@ -17,11 +21,6 @@ export function CreateProfileForm() {
   const [location, setLocation] = useState('');
   const [website, setWebsite] = useState('https://...'); // TODO: Add website validation?
   const [bio, setBio] = useState('');
-
-  // Random profile pic.
-  // TODO: Add loading screen?
-  const avatarUrl = 'https://avatar.iran.liara.run/public';
-  const [isImageLoading, setIsImageLoading] = useState(true);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,16 +62,7 @@ export function CreateProfileForm() {
 
       <form id="create-profile-form" onSubmit={handleSubmit}>
         <div className={`${styles.detail} ${styles.image}`}>
-          <div className={styles.imgWrapper}>
-            {isImageLoading && <div className={styles.loader}></div>}
-            <img
-              className={`${styles.profileImage} ${isImageLoading ? styles.hidden : ''}`}
-              src={avatarUrl}
-              alt="Profile Pic"
-              onLoad={() => setIsImageLoading(false)}
-              onError={() => setIsImageLoading(false)}
-            />
-          </div>
+          <ProfileImageWrapper avatarUrl={avatarUrl} sizeImage="large" />
         </div>
 
         <div className={styles.detail}>

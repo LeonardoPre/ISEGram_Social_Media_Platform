@@ -21,14 +21,14 @@ public class CommentEntity {
     @JoinColumn(name = "post_id", nullable = false)
     private PostEntity postEntity;
 
-    private Long user_id;
+    private Long profileId;
 
     private String body;
 
     @CreationTimestamp
-    private String created_at;
+    private String createdAt;
 
     @UpdateTimestamp
-    private String updated_at;
+    private String updatedAt;
 
 }
