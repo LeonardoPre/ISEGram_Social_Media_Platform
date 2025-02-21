@@ -113,9 +113,20 @@ VITE_API_BASE_URL_AUTH=http://localhost:5001/user
 2. **Create the `.env` files** as described above if they are not present.
 3. **Ensure Docker is installed** and running on your machine.
 4. **Start the services using Docker Compose:**
+
+- To start the services without Locust, run the following command:
+
    ```sh
-   docker-compose up --build
+   docker compose -f docker-compose.yml up
    ```
+   This will start only the services without the locust container.
+
+- To start all services, including Locust, run the following command:
+
+   ```sh 
+   docker compose up
+   ```
+   This will start all services, including the locust container for load testing.
 5. **Access the frontend** at `http://localhost:3000`.
 
 ## Troubleshooting
