@@ -111,14 +111,6 @@ services:
       - post-service
       - newsfeed-service
 
-  locust:
-    image: locustio/locust
-    ports:
-     - "8089:8089"
-    volumes:
-      - ./load_testing:/load_testing
-    command: -f /load_testing/locustfile.py -H http://localhost:8080
-  
 volumes:
   post-service-db-data:
   user-service-db-data:
