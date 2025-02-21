@@ -106,12 +106,15 @@ VITE_API_BASE_URL_AUTH=http://localhost:5001/user
 ## Setting Up the Environment
 
 1. **Clone the repository:**
+
    ```sh
    git clone <repository-url>
    cd <project-folder>
    ```
 2. **Create the `.env` files** as described above if they are not present.
+
 3. **Ensure Docker is installed** and running on your machine.
+
 4. **Start the services using Docker Compose:**
 
 - To start the services without Locust, run the following command:
@@ -132,6 +135,7 @@ VITE_API_BASE_URL_AUTH=http://localhost:5001/user
 ## Troubleshooting
 
 - If services fail to connect to the database, ensure that Docker containers are running correctly using:
+
   ```sh
   docker ps
   ```
