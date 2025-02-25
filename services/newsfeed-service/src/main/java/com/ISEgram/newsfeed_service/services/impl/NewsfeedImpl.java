@@ -1,8 +1,9 @@
 package com.ISEgram.newsfeed_service.services.impl;
 
 import com.ISEgram.newsfeed_service.services.NewsfeedService;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
-// generated classes
 import org.openapitools.model.Post;
 import org.openapitools.model.Feed;
 import org.openapitools.model.Preferences;
@@ -14,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.time.OffsetDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -199,22 +201,95 @@ private List<Long> getFolloweeIds(Long userId) {
     private List<Post> fetchPosts(String url) {
         try {
             log.info("Fetching posts from URL={}", url);
-            ResponseEntity<List<Post>> response = restTemplate.exchange(
+            
+            ResponseEntity<List<Map<String, Object>>> response = restTemplate.exchange(
                 url,
                 HttpMethod.GET,
                 null,
-                new ParameterizedTypeReference<List<Post>>() {}
+                new ParameterizedTypeReference<List<Map<String, Object>>>() {}
             );
+    
             if (!response.getStatusCode().is2xxSuccessful()) {
                 log.error("Failed fetching posts: {}", response.getStatusCode());
                 return Collections.emptyList();
             }
-            return response.getBody();
+    
+            List<Map<String, Object>> postData = response.getBody();
+            if (postData == null) {
+                log.error("Response body is null for the URL={}", url);
+                return Collections.emptyList();
+            }
+   
+            List<Post> posts = postData.stream() //converting into post object
+                .map(this::convertPost)
+                .collect(Collectors.toList());
+    
+            log.info("Successfully fetched {} posts from URL={}", posts.size(), url);
+            return posts;
+    
         } catch (Exception e) {
             log.error("Error fetching posts from URL={}", url, e);
             return Collections.emptyList();
         }
     }
+    
+
+
+private static final DateTimeFormatter timeStamp = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSS");
+
+private Post convertPost(Map<String, Object> mapPost) {
+    Post post = new Post();
+    
+    try {
+        post.setId(handleLongValue(mapPost, "id"));
+        post.setUserId(handleLongValue(mapPost, "user_id"));
+
+        post.setBody((String) mapPost.get("body"));
+
+        if (mapPost.containsKey("created_at") && mapPost.get("created_at") != null) {
+            String creationTime = mapPost.get("created_at").toString();
+            try {
+                LocalDateTime localDateTime = LocalDateTime.parse(creationTime, timeStamp);
+                post.setCreatedAt(localDateTime.atOffset(java.time.ZoneOffset.UTC)); 
+            } catch (Exception e) {
+                log.warn("Failed to parse created_at: {}", creationTime, e);
+            }
+        }
+
+        if (mapPost.containsKey("updated_at") && mapPost.get("updated_at") != null) {
+            String updateTime = mapPost.get("updated_at").toString();
+            try {
+                LocalDateTime localDateTime = LocalDateTime.parse(updateTime, timeStamp);
+                post.setUpdatedAt(localDateTime.atOffset(java.time.ZoneOffset.UTC)); 
+            } catch (Exception exc) {
+                log.warn("Failed to parse updated_at: {}", updateTime, exc);
+            }
+        }
+
+            post.setLikesCount(handleIntegerValue(mapPost, "likes_count"));
+            post.setCommentsCount(handleIntegerValue(mapPost,"comments_count"));
+
+    } catch (Exception err) {
+        log.error("Error when mapping post data: {}", mapPost, err);
+    }
+
+    return post;
+}
+
+    private Integer handleIntegerValue(Map<String, Object> map, String key) {
+        return Optional.ofNullable(map.get(key))//return null if no key or no value
+                .map(Object::toString)
+                .map(Integer::parseInt)
+                .orElse(0); 
+}
+
+    private Long handleLongValue(Map<String, Object> map, String key) { 
+        return Optional.ofNullable(map.get(key)) //return null if no key or no value
+            .map(Object::toString)
+            .map(Long::valueOf)
+            .orElse(null);
+    }
+
     
     @Override
     public List<Post> refreshFeed(Long userId, Preferences preferences){
@@ -222,7 +297,6 @@ private List<Long> getFolloweeIds(Long userId) {
         
         applyPreferences(allPosts, preferences);
         return allPosts;
-        }
-        
+        }       
 
 }
