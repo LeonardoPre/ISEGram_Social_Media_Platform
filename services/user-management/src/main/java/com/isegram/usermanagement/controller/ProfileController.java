@@ -32,6 +32,9 @@ public class ProfileController {
     @Autowired
     private ProfileService profileService;
 
+    @Autowired
+    private ProfileRepository profileRepository;
+
     // Get all profiles.
 
     @GetMapping("/profiles")
@@ -85,6 +88,21 @@ public class ProfileController {
 
     // -- ADD UNFOLLOW LOGIC --
 
+    // Get the followees of a given profile.
+
+    @GetMapping("/profiles/{id}/following")
+    public ResponseEntity<List<ProfileResponse>> getFollowees(@PathVariable("id") int id) {
+        Profile userProfile = profileRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Profile with id " + id + " is not found."));
+
+        List<ProfileResponse> followees = userProfile.getFollowing().stream()
+                .map(profile -> new ProfileResponse(profile.getProfileId(), profile.getFirstName(),
+                        profile.getLastName()))
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(followees);
+    }
+
     // Update a profile by its ID.
 
     @PutMapping("/profiles/{id}")
@@ -110,21 +128,5 @@ public class ProfileController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
         }
     }
-    @Autowired
-    private ProfileRepository profileRepository;
-
-    //following relation between two users 
-    @GetMapping("/profiles/{id}/following")
-    public ResponseEntity<List<ProfileResponse>> getFollowees(@PathVariable("id") int id) {
-    Profile userProfile = profileRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Profile with id " + id + " is not found."));
-
-    List<ProfileResponse> followees = userProfile.getFollowing().stream()
-            .map(profile -> new ProfileResponse(profile.getProfileId(), profile.getFirstName(), profile.getLastName()))
-            .collect(Collectors.toList());
-
-    return ResponseEntity.ok(followees);
-}
-
 
 }
