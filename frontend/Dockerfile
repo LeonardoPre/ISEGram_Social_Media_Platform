@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY package.json .
 
-RUN yarn install --network-timeout 1000000
+RUN yarn install
 
 RUN yarn global add serve
 
