@@ -1,9 +1,7 @@
 package com.isegram.usermanagement.service;
 
 import java.time.LocalDateTime;
-import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -236,18 +234,27 @@ public class ProfileService {
         profileRepository.deleteById(id);
     }
 
-    public List<ProfileResponse> getFollowees(int userId) { //to get the followees of a user
-    
-    Profile userProfile = profileRepository.findById(userId)
-            .orElseThrow(() -> new RuntimeException("Profile with id " + userId + " not found."));
+    public List<ProfileResponse> getFollowees(int id) {
 
-    return userProfile.getFollowing().stream()
-            .map(followee -> {
-                ProfileResponse res = new ProfileResponse();
-                res.setId(followee.getProfileId());
-                res.setFirstName(followee.getFirstName());
-                res.setLastName(followee.getLastName());
-                res.setAvatarUrl(followee.getAvatarUrl());
-                return res;
-            }).collect(Collectors.toList());
-}}
+        Profile userProfile = profileRepository.findById(
+                id)
+                .orElseThrow(() -> new RuntimeException("Profile with id " + id + " not found."));
+
+        return userProfile.getFollowing().stream()
+                .map(followee -> {
+                    ProfileResponse profileResponse = new ProfileResponse();
+
+                    profileResponse.setId(followee.getProfileId());
+                    profileResponse.setFirstName(followee.getFirstName());
+                    profileResponse.setLastName(followee.getLastName());
+                    profileResponse.setBio(followee.getBio());
+                    profileResponse.setAvatarUrl(followee.getAvatarUrl());
+                    profileResponse.setWebsite(followee.getWebsite());
+                    profileResponse.setLocation(followee.getLocation());
+                    profileResponse.setPrivacyStatus(followee.getPrivacyStatus());
+                    profileResponse.setCreatedAt(followee.getCreatedAt());
+                    profileResponse.setUpdatedAt(followee.getUpdatedAt());
+                    return profileResponse;
+                }).collect(Collectors.toList());
+    }
+}

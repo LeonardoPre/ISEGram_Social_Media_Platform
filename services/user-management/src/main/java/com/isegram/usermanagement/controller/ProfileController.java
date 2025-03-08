@@ -92,15 +92,10 @@ public class ProfileController {
 
     @GetMapping("/profiles/{id}/following")
     public ResponseEntity<List<ProfileResponse>> getFollowees(@PathVariable("id") int id) {
-        Profile userProfile = profileRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Profile with id " + id + " is not found."));
 
-        List<ProfileResponse> followees = userProfile.getFollowing().stream()
-                .map(profile -> new ProfileResponse(profile.getProfileId(), profile.getFirstName(),
-                        profile.getLastName()))
-                .collect(Collectors.toList());
+        List<ProfileResponse> followees = profileService.getFollowees(id);
 
-        return ResponseEntity.ok(followees);
+        return ResponseEntity.status(HttpStatus.OK).body(followees);
     }
 
     // Update a profile by its ID.

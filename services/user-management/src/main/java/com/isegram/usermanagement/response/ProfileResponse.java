@@ -4,16 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class ProfileResponse {
-    public ProfileResponse(Integer id, String firstName, String lastName) {
-        this.id = id;
-    
-        this.lastName = lastName;
-        this.firstName = firstName;
-    }
 
-    public ProfileResponse() {
-    }
-    
     private int id;
 
     private int accountId;
