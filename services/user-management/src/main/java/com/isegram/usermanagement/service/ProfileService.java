@@ -234,4 +234,27 @@ public class ProfileService {
         profileRepository.deleteById(id);
     }
 
+    public List<ProfileResponse> getFollowees(int id) {
+
+        Profile userProfile = profileRepository.findById(
+                id)
+                .orElseThrow(() -> new RuntimeException("Profile with id " + id + " not found."));
+
+        return userProfile.getFollowing().stream()
+                .map(followee -> {
+                    ProfileResponse profileResponse = new ProfileResponse();
+
+                    profileResponse.setId(followee.getProfileId());
+                    profileResponse.setFirstName(followee.getFirstName());
+                    profileResponse.setLastName(followee.getLastName());
+                    profileResponse.setBio(followee.getBio());
+                    profileResponse.setAvatarUrl(followee.getAvatarUrl());
+                    profileResponse.setWebsite(followee.getWebsite());
+                    profileResponse.setLocation(followee.getLocation());
+                    profileResponse.setPrivacyStatus(followee.getPrivacyStatus());
+                    profileResponse.setCreatedAt(followee.getCreatedAt());
+                    profileResponse.setUpdatedAt(followee.getUpdatedAt());
+                    return profileResponse;
+                }).collect(Collectors.toList());
+    }
 }
