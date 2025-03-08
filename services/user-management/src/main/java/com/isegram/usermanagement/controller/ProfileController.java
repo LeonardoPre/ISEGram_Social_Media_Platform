@@ -66,7 +66,7 @@ public class ProfileController {
 
     // Follow a profile.
 
-    @PostMapping("/{id}/follow")
+    @PostMapping("/profiles/{id}/follow")
     ResponseEntity<String> followProfile(@PathVariable("id") int id,
             @RequestBody FollowRequest followRequest) {
 
