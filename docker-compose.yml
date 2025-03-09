@@ -1,4 +1,4 @@
-version: "3.8"
+# version: "3.8"
 services:
 
   api-gateway:
@@ -127,7 +127,6 @@ services:
       - user-service
       - post-service
       - newsfeed-service
-
 
 #adding the activitypub service
   activitypub-service:
