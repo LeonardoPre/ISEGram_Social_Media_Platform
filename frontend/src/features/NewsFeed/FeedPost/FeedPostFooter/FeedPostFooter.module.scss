@@ -10,9 +10,11 @@
     display: grid;
     grid-template-columns: 20% auto;
     gap: 1rem;
+    height: 2.5rem;
   }
 
   .timestamps {
     align-self: end;
+    font-size: 0.6rem;
   }
 }

@@ -2,6 +2,7 @@ package com.isegram.usermanagement.controller;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -14,6 +15,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.isegram.usermanagement.entity.Profile;
+import com.isegram.usermanagement.repository.ProfileRepository;
 import com.isegram.usermanagement.request.CreateProfileRequest;
 import com.isegram.usermanagement.request.FollowRequest;
 import com.isegram.usermanagement.request.UpdateProfileRequest;
@@ -28,6 +31,9 @@ public class ProfileController {
 
     @Autowired
     private ProfileService profileService;
+
+    @Autowired
+    private ProfileRepository profileRepository;
 
     // Get all profiles.
 
@@ -81,7 +87,7 @@ public class ProfileController {
 
     // Follow a profile.
 
-    @PostMapping("/{id}/follow")
+    @PostMapping("/profiles/{id}/follow")
     ResponseEntity<String> followProfile(@PathVariable("id") int id,
             @RequestBody FollowRequest followRequest) {
 
@@ -99,6 +105,16 @@ public class ProfileController {
     }
 
     // -- ADD UNFOLLOW LOGIC --
+
+    // Get the followees of a given profile.
+
+    @GetMapping("/profiles/{id}/following")
+    public ResponseEntity<List<ProfileResponse>> getFollowees(@PathVariable("id") int id) {
+
+        List<ProfileResponse> followees = profileService.getFollowees(id);
+
+        return ResponseEntity.status(HttpStatus.OK).body(followees);
+    }
 
     // Update a profile by its ID.
 

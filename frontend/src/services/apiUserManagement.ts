@@ -1,7 +1,14 @@
-import { Account, Profile } from '../types/userService';
+import {
+  Account,
+  ProfileRequest,
+  Profile,
+  ProfileCreationResponse,
+  ProfileCreationError,
+  ProfileCreationSuccess,
+} from '../types/userService';
 
-const API_BASE_URL_ACCOUNTS = 'http://localhost:8081/accounts';
-const API_BASE_URL_PROFILES = 'http://localhost:8081/profiles';
+const API_BASE_URL_ACCOUNTS: string = import.meta.env.VITE_API_BASE_URL_ACCOUNTS;
+const API_BASE_URL_PROFILES: string = import.meta.env.VITE_API_BASE_URL_PROFILES;
 
 // Accounts
 
@@ -21,6 +28,19 @@ export async function getAllAccounts(): Promise<Account[]> {
 export async function getAccountById(accountId: number): Promise<Account> {
   try {
     const response = await fetch(`${API_BASE_URL_ACCOUNTS}/${accountId}`);
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    const data: Account = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error('Error during the GET request:', error);
+    throw error;
+  }
+}
+
+export async function getAccountByEmail(accountIdEmail: string): Promise<Account> {
+  try {
+    const response = await fetch(`${API_BASE_URL_ACCOUNTS}/by-email?email=${accountIdEmail}`);
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
     const data: Account = await response.json();
 
@@ -76,6 +96,35 @@ export async function getProfileById(profileId: number): Promise<Profile> {
   } catch (error) {
     console.error('Error during the GET request:', error);
     throw error;
+  }
+}
+
+export async function postProfile(newProfile: ProfileRequest): Promise<ProfileCreationResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL_PROFILES}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newProfile),
+    });
+    if (!response.ok) {
+      const { error } = await response.json();
+      const profileCreationResponse: ProfileCreationError = { type: 'error', error };
+      return profileCreationResponse;
+    }
+
+    const profile: Profile = await response.json();
+    const profileCreationResponse: ProfileCreationSuccess = { type: 'success', profile };
+
+    return profileCreationResponse;
+  } catch (error) {
+    let errorMessage = 'An unknown error occurred';
+
+    if (error instanceof Error && error.name === 'TypeError')
+      errorMessage = 'Unable to reach the server.';
+
+    const profileCreationResponse: ProfileCreationError = { type: 'error', error: errorMessage };
+
+    return profileCreationResponse;
   }
 }
 

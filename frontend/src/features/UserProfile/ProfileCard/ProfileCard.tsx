@@ -1,5 +1,6 @@
 // import { BiLock } from 'react-icons/bi';
 import { User } from '../../../types/userService';
+import { ProfileImageWrapper } from '../../../ui';
 import styles from './ProfileCard.module.scss';
 
 type Props = {
@@ -27,9 +28,7 @@ export function ProfileCard({ loggedUser }: Props) {
         {privacyStatus}
       </div>
 
-      <div className={styles.imgWrapper}>
-        <img className={styles.profileImage} src={avatarUrl} alt="Profile Pic" />
-      </div>
+      <ProfileImageWrapper avatarUrl={avatarUrl} sizeImage="large" />
 
       <div className={styles.infoWrapper}>
         <p className={styles.profileName}>

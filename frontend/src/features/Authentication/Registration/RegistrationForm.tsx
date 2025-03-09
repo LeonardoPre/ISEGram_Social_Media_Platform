@@ -1,123 +1,98 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { EmailInput } from '../InputCredentials/EmailInput';
 import { PasswordInput } from '../InputCredentials/PasswordInput';
-import { Button } from '../InputCredentials/FormButton';
-import styles from '../Form.module.scss';
+import { Button } from '../../../ui';
 import { Link, useNavigate } from 'react-router-dom';
+import { UsernameInput } from '../InputCredentials/UsernameInput';
+import { RootState, useAppDispatch } from '../../../redux/store';
+import { registerNewUser, setError } from '../../../redux/slices/authenticationSlice';
+import { RegistrationCredentials } from '../../../types/authenticationService';
+import { useSelector } from 'react-redux';
+import styles from '../Form.module.scss';
 
-type Props = {
-  serviceUrl: string;
-};
+export function RegistrationForm() {
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const { error } = useSelector((store: RootState) => store.authentication);
 
-export function RegistrationForm({ serviceUrl }: Props) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [emailError, setEmailError] = useState('');
-  const [passwordError, setPasswordError] = useState('');
-  const [submitClicked, setSubmitClicked] = useState(false);
-  // const [successMessage, setSuccessMessage] = useState('');
-
-  const [tempEmail, setTempEmail] = useState('');
-  const [tempPassword, setTempPassword] = useState('');
-  const [tempConfirmPassword, setTempConfirmPassword] = useState('');
-
-  const navigate = useNavigate();
-  const resource = serviceUrl + '/user/register';
-
-  const handleTempEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setTempEmail(e.target.value);
-    if (!validateEmail(e.target.value)) {
-      setEmailError('Invalid email address');
-    } else {
-      setEmailError('');
-    }
-  };
-
-  const handleTempPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setTempPassword(e.target.value);
-  };
-
-  const handleTempConfirmPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setTempConfirmPassword(e.target.value);
-  };
+  const [username, setUsername] = useState('');
 
   const validateEmail = (email: string) => {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(String(email).toLowerCase());
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!validateEmail(tempEmail)) {
-      setEmailError('Invalid email address');
-      return;
-    }
-    if (tempPassword !== tempConfirmPassword) {
-      setPasswordError('Passwords do not match');
-      return;
-    } else {
-      setPasswordError('');
-    }
-    setEmail(tempEmail);
-    setPassword(tempPassword);
-    setSubmitClicked(true);
-  };
 
-  useEffect(() => {
-    if (submitClicked) {
-      fetch(resource, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then((data) => {
-          console.log(data);
-          navigate('/login');
-        })
-        .catch((error) => console.error('Error:', error))
-        .finally(() => setSubmitClicked(false));
+    if (!validateEmail(email)) {
+      dispatch(setError('Invalid Email Format!'));
+      return;
     }
-  }, [submitClicked, email, password, resource]);
+
+    const newUserCredentials: RegistrationCredentials = { email, password, username };
+
+    const isUserRegistered = await dispatch(registerNewUser(newUserCredentials));
+
+    if (isUserRegistered) {
+      //TODO: Dispatch success message
+
+      navigate('/create-profile');
+    } else {
+      //TODO: Dispact error
+
+      console.error('User cannot be registered!');
+    }
+  }
 
   return (
-    <div className={styles.card}>
-      <h3 className={styles.maintext}>Create a new Account</h3>
-      <form onSubmit={handleSubmit}>
+    <div className={styles.formWrapper}>
+      <p className={styles.title}>Register</p>
+
+      <form className={styles.form} onSubmit={handleSubmit} id="registration-form">
         <EmailInput
-          id="emailForm"
-          label="Email address"
-          placeholder="Enter email"
-          value={tempEmail}
-          onChange={handleTempEmailChange}
+          id="email-input"
+          placeholder="✉️ Enter your email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+          }}
         />
-        {emailError && <div className={styles.error}>{emailError}</div>}
+
         <PasswordInput
-          id="passwordForm"
-          label="Password"
-          placeholder="Password"
-          value={tempPassword}
-          onChange={handleTempPasswordChange}
+          id="password-input"
+          placeholder="🔑 Choose a password"
+          value={password}
+          onChange={(e) => {
+            setPassword(e.target.value);
+          }}
         />
-        <PasswordInput
-          id="confirmPasswordForm"
-          label="Confirm Password"
-          placeholder="Confirm Password"
-          value={tempConfirmPassword}
-          onChange={handleTempConfirmPasswordChange}
+
+        <UsernameInput
+          id="username-input"
+          placeholder="✨ Choose a cool username"
+          value={username}
+          onChange={(e) => {
+            setUsername(e.target.value);
+          }}
         />
-        {passwordError && <div className={styles.error}>{passwordError}</div>}
-        {/* {successMessage && <div className={styles.success}>{successMessage}</div>} */}
+
+        {error && <div className={styles.error}>{error}</div>}
+
         <div className={styles.buttonContainer}>
-          <Button label="Register" type="submit" className={`${styles.submit} btn btn-primary`} />
-          <Link to="/login" className={`${styles.link} link-opacity-75-hover`}>
-            Already have an account? Login
-          </Link>
+          <Button
+            type="submit"
+            form="registration-form"
+            style={{ borderRadius: '0.5rem', fontSize: '1rem' }}>
+            Register
+          </Button>
+          <Button style={{ borderRadius: '0.5rem', fontSize: '1rem' }}>
+            <Link to="/login" className={styles.link}>
+              Already have an account? Login
+            </Link>
+          </Button>
         </div>
       </form>
     </div>

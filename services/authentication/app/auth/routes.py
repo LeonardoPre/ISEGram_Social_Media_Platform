@@ -30,16 +30,16 @@ def register():
     username = request.json.get('username')
 
     if not email or not password or not username:
-        return jsonify({'error': 'An email, a password, and a username are required'}), 400
+        return jsonify({'error': 'An email, a password, and a username are required.'}), 400
 
     if not re.match(r"[^@]+@[^@]+\.[^@]+", email):
         return jsonify({'error': 'Invalid email'}), 400
 
     user = User.query.filter_by(email=email).first()
     if user:
-        return jsonify({'error': 'Email already exists'}), 400
+        return jsonify({'error': 'This email has already been taken.'}), 400
 
-    user = User(email=email)
+    user = User(email=email, username=username)
     user.set_password(password)
 
     try:
@@ -62,7 +62,7 @@ def register():
     except requests.exceptions.RequestException as e:
         db.session.delete(user)
         db.session.commit()
-        return jsonify({'error': 'Failed to create account in User Management Service', 'details': str(e)}), 500
+        return jsonify({'error': 'Failed to create account in User Management Service.'}), 500
     
     # TODO: Fix bug
     
@@ -82,8 +82,10 @@ def login():
     password = request.json.get('password')
 
     user = User.query.filter_by(email=email).first()
-    if user is None or not user.check_password(password):
-        return jsonify({'error': 'Unauthorized'}), 401
+
+    if user is None: return jsonify({"error": "Mhh ... No account found with those details."}), 404
+    
+    if not user.check_password(password): return jsonify({'error': 'Invalid email or password. Please try again.'}), 401
     
     # Commented out until email verification is fixed.
 
@@ -125,9 +127,14 @@ def verify():
     """
     current_user = get_jwt_identity()
     user = User.query.filter_by(email=current_user).first_or_404("User not found")
-    if not user.is_confirmed:
-        return jsonify({'error': 'Email not confirmed'}), 401
-    return jsonify({'message': 'Token is valid', 'user': current_user}), 200
+
+    # Commented out until email verification is fixed.
+
+    # if not user.is_confirmed:
+    #     return jsonify({'error': 'Email not confirmed'}), 401
+    
+    return jsonify({'message': 'Token is valid', 'user': {"email": current_user, "username": user.username}}), 200
+
 
 
 @auth_bp.route('/password/reset', methods=['POST'])

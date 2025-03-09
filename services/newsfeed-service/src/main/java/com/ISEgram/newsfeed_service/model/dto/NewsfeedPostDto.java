@@ -5,7 +5,7 @@ public class NewsfeedPostDto {
     private Long userId;
     private String body;
     private String createdAt;
-    private Integer likescount;
+    private Integer likesCount;
     private Integer commentsCount;
     public static Object builder() {
         return null;

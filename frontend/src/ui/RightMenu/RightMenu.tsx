@@ -4,6 +4,6 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function RightMenu({ children }: Props) {
+export function RightMenu({ children }: Props) {
   return <div className={styles.rightMenu}>{children}</div>;
 }

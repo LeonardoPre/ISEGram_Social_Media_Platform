@@ -1,0 +1,23 @@
+.input {
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #495057;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 2px solid #ced4da;
+  border-radius: 0.5rem;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+
+  &:focus {
+    color: var(--color-contrast-600);
+    background-color: #fff;
+    border-color: var(--color-contrast-600);
+    outline: none;
+  }
+}

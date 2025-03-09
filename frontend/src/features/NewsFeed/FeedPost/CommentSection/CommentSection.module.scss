@@ -19,22 +19,26 @@
     }
   }
 
-  .addComment {
-    border: none;
-    background-color: inherit;
-    flex-grow: 1;
+  .addCommentForm {
+    display: flex;
 
-    &:focus {
-      outline: none;
-      border-color: var(--color-contrast-700);
-      transition:
-        border-color 0.5s,
-        transform 0.5s;
-    }
+    .addCommentInput {
+      border: none;
+      background-color: inherit;
+      flex-grow: 1;
 
-    &::placeholder {
-      font-style: italic;
-      opacity: 0.8;
+      &:focus {
+        outline: none;
+        border-color: var(--color-contrast-700);
+        transition:
+          border-color 0.5s,
+          transform 0.5s;
+      }
+
+      &::placeholder {
+        font-style: italic;
+        opacity: 0.8;
+      }
     }
   }
 }

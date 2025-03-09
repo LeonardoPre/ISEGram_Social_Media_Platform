@@ -1,6 +1,4 @@
-# version: "3.8"
 services:
-
   api-gateway:
     build:
       context: ./services/api-gateway
@@ -14,18 +12,14 @@ services:
       - post-service
       - newsfeed-service
 
-
   post-service-db:
     image: postgres
-    container_name: post-service-db
     restart: always
-    environment:
-      POSTGRES_DB: post_management
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-      POSTGRES_ROOT_PASSWORD: password
+    container_name: post-service-db
     ports:
-      - 5433:5432
+      - ${POST_SERVICE_DB_PORT}:5432
+    env_file:
+      - ./envs/post-service.env
     volumes:
       - post-service-db-data:/var/lib/postgresql/data
 
@@ -34,26 +28,21 @@ services:
       context: ./services/post-management
       dockerfile: Dockerfile
     container_name: post-service
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://post-service-db:5432/post_management
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: password
     ports:
-      - "8082:8082"
+      - "${POST_SERVICE_PORT}:${POST_SERVICE_PORT}"
+    env_file:
+      - ./envs/post-service.env
     depends_on:
       - post-service-db
 
   authentication-service-db:
     image: postgres
-    container_name: authentication-service-db
     restart: always
-    environment:
-      POSTGRES_DB: auth_management
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-      POSTGRES_ROOT_PASSWORD: password
+    container_name: authentication-service-db
     ports:
-      - 5434:5432
+      - ${AUTH_SERVICE_DB_PORT}:5432
+    env_file:
+      - ./envs/auth-service.env
     volumes:
       - authentication-service-db-data:/var/lib/postgresql/data
 
@@ -62,28 +51,22 @@ services:
       context: ./services/authentication
       dockerfile: Dockerfile
     container_name: authentication-service
-    restart: always
-    environment:
-      FLASK_APP: run.py
-      FLASK_ENV: production
-      DATABASE_URI: postgresql://postgres:password@authentication-service-db:5432/auth_management
     ports:
-      - "5001:5001"
+      - "${AUTH_SERVICE_PORT}:${AUTH_SERVICE_PORT}"
+    env_file:
+      - ./envs/auth-service.env
     depends_on:
       - authentication-service-db
     entrypoint: ["/app/entrypoint.sh"]
 
   user-service-db:
     image: postgres
-    container_name: user-service-db
     restart: always
-    environment:
-      POSTGRES_DB: user_management
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-      POSTGRES_ROOT_PASSWORD: password
+    container_name: user-service-db
     ports:
-      - 5432:5432
+      - ${USER_SERVICE_DB_PORT}:5432
+    env_file:
+      - ./envs/user-service.env
     volumes:
       - user-service-db-data:/var/lib/postgresql/data
 
@@ -92,12 +75,10 @@ services:
       context: ./services/user-management
       dockerfile: Dockerfile
     container_name: user-service
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://user-service-db:5432/user_management
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: password
     ports:
-      - "8081:8081"
+      - "${USER_SERVICE_PORT}:${USER_SERVICE_PORT}"
+    env_file:
+      - ./envs/user-service.env
     depends_on:
       - user-service-db
 
@@ -110,6 +91,7 @@ services:
       - "8083:8081"
     environment:
       - POST_MANAGEMENT_SERVICE_URL=http://post-service:8082/posts
+      - USER_MANAGEMENT_SERVICE_URL=http://user-service:8081
     depends_on:
       - post-service
     links:
@@ -121,7 +103,9 @@ services:
       dockerfile: Dockerfile
     container_name: frontend
     ports:
-      - "3000:3000"
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
+    env_file:
+      - .env
     depends_on:
       - authentication-service
       - user-service

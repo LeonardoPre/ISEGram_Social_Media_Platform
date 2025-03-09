@@ -34,7 +34,7 @@ public class LikeController {
         PostEntity postEntity = optionalPostEntity.get();
 
         //check if like already exists and deny the request if so
-        if(likeService.checkIfLikeAlreadyExists(postEntity, likeEntity.getUser_id()) > 0){
+        if(likeService.checkIfLikeAlreadyExists(postEntity, likeEntity.getProfileId()) > 0){
             return new ResponseEntity<>(HttpStatus.CONFLICT);
         }
 

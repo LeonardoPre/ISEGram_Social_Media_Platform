@@ -1,12 +1,20 @@
-import { createSlice, UnknownAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction, UnknownAction } from '@reduxjs/toolkit';
 import { Dispatch } from 'react';
-import { Account, Profile, User } from '../../types/userService';
 import {
-  getAccountById,
+  Account,
+  ProfileRequest,
+  Profile,
+  User,
+  ProfileCreationResponse,
+} from '../../types/userService';
+import {
+  getAccountByEmail,
   getProfileById,
+  postProfile,
   updateAccountById,
   updateProfileById,
 } from '../../services/apiUserManagement';
+import { AppDispatch } from '../store';
 
 // Initialize the state.
 
@@ -49,7 +57,7 @@ const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    loadUser(state, action) {
+    loadUser(state, action: PayloadAction<User>) {
       // Account infos:
       state.account.id = action.payload.account.id;
       state.account.profileId = action.payload.account.profileId;
@@ -109,21 +117,21 @@ const userSlice = createSlice({
   },
 });
 
-// Custom action creators returning thunks:
+// Custom thunk action creator:
 
-export function loadUser(accountId: number) {
+export function loadUser(accountEmail: string) {
   return async function (dispatch: Dispatch<UnknownAction>) {
     try {
-      const accoutData = await getAccountById(accountId);
+      const account: Account = await getAccountByEmail(accountEmail);
 
-      if (!accoutData.profileId) {
-        console.error('No profileId found for account:', accountId);
+      if (!account.profileId) {
+        console.error('No profileId found for account: ', accountEmail);
         return;
       }
 
-      const profileData = await getProfileById(accoutData.profileId);
+      const profile: Profile = await getProfileById(account.profileId);
 
-      const userData: User = { account: accoutData, profile: profileData };
+      const userData: User = { account: account, profile: profile };
 
       dispatch({ type: 'user/loadUser', payload: userData });
     } catch (error) {
@@ -148,6 +156,36 @@ export function updateUser(updatedUser: User) {
     const updatedUser: User = { account: updatedAccount, profile: updatedProfile };
 
     dispatch({ type: 'user/updateUser', payload: updatedUser });
+  };
+}
+
+export function createProfile(newProfile: ProfileRequest) {
+  return async function (dispatch: AppDispatch) {
+    try {
+      const profileCreationResponse: ProfileCreationResponse = await postProfile(newProfile);
+
+      if ('error' in profileCreationResponse) throw new Error(profileCreationResponse.error);
+
+      // TODO: Dispatch success message (Notification service slice).
+      // ...
+
+      console.log('createdProfile: ', profileCreationResponse);
+
+      localStorage.removeItem('createProfileForAccountId');
+
+      return true;
+    } catch (error) {
+      let errorMessage = 'Login failed!';
+
+      if (error instanceof Error) errorMessage = error.message;
+
+      dispatch({
+        type: 'authentication/setError',
+        payload: errorMessage,
+      });
+
+      return false;
+    }
   };
 }
 

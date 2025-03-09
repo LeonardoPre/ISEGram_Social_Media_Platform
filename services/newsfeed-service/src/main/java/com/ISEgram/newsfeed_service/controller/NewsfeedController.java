@@ -1,6 +1,5 @@
 package com.ISEgram.newsfeed_service.controller;
 
-import com.ISEgram.newsfeed_service.model.dto.NewsfeedPostDto;
 import com.ISEgram.newsfeed_service.services.NewsfeedService;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,11 +16,12 @@ import org.openapitools.model.Post;
 import org.openapitools.model.Preferences;
 
 import java.util.List;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @RestController
 public class NewsfeedController{
-
+    private static final Logger log = LoggerFactory.getLogger(NewsfeedController.class);
     private NewsfeedService newsfeedService;
 
     @Autowired
@@ -75,6 +75,8 @@ public class NewsfeedController{
 
         Preferences preferences = new Preferences();
         preferences.setSort(Preferences.SortEnum.fromValue(sort));
+
+        log.info("Refreshing the feed for userId={}, sort={}", userId, sort);
 
         List<Post> newFeed = newsfeedService.refreshFeed(userId, preferences);
         return ResponseEntity.ok(newFeed);

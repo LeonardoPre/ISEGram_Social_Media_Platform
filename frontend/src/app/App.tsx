@@ -1,43 +1,53 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from '../redux/store';
-import { loadUser } from '../redux/slices/userSlice';
-import { Profile, Homepage, PageNotFound, Login, Register, CheckAuth } from '../pages';
-import styles from './App.module.css';
-import AuthProvider from '../hooks/AuthProvider';
-import PrivateRoute from '../routes/PrivateRoute';
+import { Profile, Homepage, PageNotFound, Login, Register } from '../pages';
 import { User } from '../types/userService';
 import { RootState } from '../redux/store';
+import { verifyTokenFromStorage } from '../redux/slices/authenticationSlice';
+import { AuthenticatedUser } from '../types/authenticationService';
+import { loadUser } from '../redux/slices/userSlice';
+import { CreateProfile } from '../pages/CreateProfile/CreateProfile';
+import styles from './App.module.scss';
 
-// Simulate user after auth.
-const accountId = 1;
+// TODO:
+// Fix Homepage view.
+// Add loading screens for images
+// Enhance error handling.
 
 export default function App() {
   const dispatch = useAppDispatch();
 
   const user: User = useSelector((store: RootState) => store.user);
+  const { isTokenVerified, email }: AuthenticatedUser = useSelector(
+    (store: RootState) => store.authentication
+  );
 
   useEffect(() => {
-    // TODO: Change for when the user gets updated ...
-    if (!user.account.id) dispatch(loadUser(accountId));
-  }, [user, dispatch]);
+    dispatch(verifyTokenFromStorage());
+    if (email) dispatch(loadUser(email));
+  }, [dispatch, email]);
 
   return (
     <div className={styles.app}>
       <BrowserRouter>
-        <AuthProvider>
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/*" element={<PageNotFound />} />
-            <Route element={<PrivateRoute />}>
-              <Route path="/auth" element={<CheckAuth />} />
-              <Route path="/" element={<Homepage loggedUser={user} />} />
-              <Route path="/profile" element={<Profile loggedUser={user} />} />
-            </Route>
-          </Routes>
-        </AuthProvider>
+        <Routes>
+          <Route path="/login" element={isTokenVerified ? <Navigate to="/" /> : <Login />} />
+          <Route path="/register" element={isTokenVerified ? <Navigate to="/" /> : <Register />} />
+          <Route path="/create-profile" element={<CreateProfile />} />
+          <Route path="/*" element={<PageNotFound />} />
+
+          {/* Private Routes */}
+          <Route
+            path="/"
+            element={isTokenVerified ? <Homepage loggedUser={user} /> : <Navigate to="/login" />}
+          />
+          <Route
+            path="/profile"
+            element={isTokenVerified ? <Profile loggedUser={user} /> : <Navigate to="/login" />}
+          />
+        </Routes>
       </BrowserRouter>
     </div>
   );
