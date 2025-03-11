@@ -14,13 +14,11 @@ interface Message {
   chatId: number;
 }
 
-export const Messaging: React.FC = () => {
+const Messaging: React.FC = () => {
   const [chats, setChats] = useState<Chat[]>([
     { id: 1, name: 'Leo', lastMessage: 'Hello' },
     { id: 2, name: 'Bob', lastMessage: 'Hi' },
   ]);
-  //
-  //setChats([...chats, { id: chats.length + 1, name: 'Alice', lastMessage: 'Hey' }]);
 
   const [messages, setMessages] = useState<Message[]>([
     { id: 1, text: 'Hello', sender: 'Leo', chatId: 1 },
@@ -43,6 +41,15 @@ export const Messaging: React.FC = () => {
     }
   };
 
+  const handleCreateChat = (email: string) => {
+    const newChat: Chat = {
+      id: chats.length + 1,
+      name: email,
+      lastMessage: '',
+    };
+    setChats([...chats, newChat]);
+  };
+
   const toggleChatWindow = () => {
     setIsChatWindowMinimized(!isChatWindowMinimized);
   };
@@ -57,6 +64,7 @@ export const Messaging: React.FC = () => {
       selectedChatId={selectedChatId}
       onSelectChat={handleSelectChat}
       onSendMessage={handleSendMessage}
+      onCreateChat={handleCreateChat}
       isChatWindowMinimized={isChatWindowMinimized}
       toggleChatWindow={toggleChatWindow}
     />
