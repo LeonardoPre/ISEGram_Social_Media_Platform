@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from '../redux/store';
 import { Profile, Homepage, PageNotFound, Login, Register, Messaging } from '../pages';
+import styles from './App.module.scss';
+import { Profile, Homepage, PageNotFound, Login, Register, Messaging } from '../pages';
 import { User } from '../types/userService';
 import { RootState } from '../redux/store';
 import { verifyTokenFromStorage } from '../redux/slices/authenticationSlice';
@@ -38,6 +40,7 @@ export default function App() {
           <Route path="/register" element={isTokenVerified ? <Navigate to="/" /> : <Register />} />
           <Route path="/create-profile" element={<CreateProfile />} />
           <Route path="/*" element={<PageNotFound />} />
+          <Route path="/messaging" element={<Messaging />} />
 
           {/* Private Routes */}
           <Route
