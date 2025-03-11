@@ -15,7 +15,6 @@ import com.isegram.usermanagement.repository.AccountRepository;
 import com.isegram.usermanagement.repository.ProfileRepository;
 import com.isegram.usermanagement.request.CreateProfileRequest;
 import com.isegram.usermanagement.request.UpdateProfileRequest;
-import com.isegram.usermanagement.response.AccountResponse;
 import com.isegram.usermanagement.response.ProfileResponse;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -70,9 +69,7 @@ public class ProfileService {
                     return profileResponse;
                 })
                 .collect(Collectors.toList());
-
     }
-    
 
     public Optional<ProfileResponse> getProfileById(int id) {
         Optional<Profile> profile = profileRepository.findById(id);
@@ -109,7 +106,6 @@ public class ProfileService {
             return profileResponse;
         });
     }
-
     //get profile by account id (for activity pub)
     public Optional<ProfileResponse> getProfileByAccountId(int accountId) {
         Optional<Profile> profile = profileRepository.findByAccountId(accountId);
@@ -143,7 +139,6 @@ public class ProfileService {
             return profileResponse;
         });
     }
-       
 
     @Transactional
     public ProfileResponse createProfile(@Valid CreateProfileRequest createRequest) {
@@ -272,27 +267,4 @@ public class ProfileService {
         profileRepository.deleteById(id);
     }
 
-    public List<ProfileResponse> getFollowees(int id) {
-
-        Profile userProfile = profileRepository.findById(
-                id)
-                .orElseThrow(() -> new RuntimeException("Profile with id " + id + " not found."));
-
-        return userProfile.getFollowing().stream()
-                .map(followee -> {
-                    ProfileResponse profileResponse = new ProfileResponse();
-
-                    profileResponse.setId(followee.getProfileId());
-                    profileResponse.setFirstName(followee.getFirstName());
-                    profileResponse.setLastName(followee.getLastName());
-                    profileResponse.setBio(followee.getBio());
-                    profileResponse.setAvatarUrl(followee.getAvatarUrl());
-                    profileResponse.setWebsite(followee.getWebsite());
-                    profileResponse.setLocation(followee.getLocation());
-                    profileResponse.setPrivacyStatus(followee.getPrivacyStatus());
-                    profileResponse.setCreatedAt(followee.getCreatedAt());
-                    profileResponse.setUpdatedAt(followee.getUpdatedAt());
-                    return profileResponse;
-                }).collect(Collectors.toList());
-    }
 }

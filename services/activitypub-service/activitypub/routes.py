@@ -14,9 +14,11 @@ def get_account_by_username(username):
     Endpoint: GET /accounts/username/{username}
     """
     url = f"{USER_MANAGEMENT_ACCOUNT_URL}/username/{username}"
+    print(f"Fetching account data from {url}")  # Debugging output
     try:
         response = requests.get(url)
         response.raise_for_status()
+        print(f"Response from account service: {response.json()}")  # Debugging outpu
     except requests.exceptions.RequestException as e:
         abort(500, description=f"Error fetching account data for '{username}': {e}")
     return response.json()
@@ -26,11 +28,14 @@ def get_profile_by_account_id(account_id):
     Fetch profile data using the account's id.
     Endpoint: GET /account/{id}
     """
-    url = f"{USER_MANAGEMENT_ACCOUNT_URL}/account/{account_id}"
+    url = f"{USER_MANAGEMENT_PROFILE_URL}/account/{account_id}"
+    print(f"Fetching profile data from {url}")  # Debugging output
     try:
         response = requests.get(url)
         response.raise_for_status()
+        print(f"Response from profile service: {response.json()}")  # Debugging output
     except requests.exceptions.RequestException as e:
+        print(f"Error fetching profile data: {e}")  # Debugging output
         abort(500, description=f"Error fetching profile data for account id '{account_id}': {e}")
     return response.json()
 
@@ -60,11 +65,11 @@ def actor(username):
         "preferredUsername": username_value,
         "name": f"{profile_data.get('firstName', '')} {profile_data.get('lastName', '')}".strip(),
         "summary": profile_data.get("bio", ""),
-        "icon": [{
+        "icon": {
             "type": "Image",
             "mediaType": "image/jpeg",
             "url": profile_data.get("avatarUrl", "")
-        }],
+        },
         "inbox": f"https://example.com/users/{username_value}/inbox",
         "outbox": f"https://example.com/users/{username_value}/outbox",
         "followers": f"https://example.com/users/{username_value}/followers",
