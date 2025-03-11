@@ -57,10 +57,11 @@ def actor(username):
     # Use the username from account data (fallback to the URL parameter if missing)
     username_value = account_data.get("username", username)
     
+    BASE_URL = "http://localhost:8080"
     # Combine the data into the ActivityPub actor object.
     actor_object = {
         "@context": "https://www.w3.org/ns/activitystreams",
-        "id": f"https://example.com/users/{username_value}",
+        "id": f"{BASE_URL}/users/{username_value}",
         "type": "Person",
         "preferredUsername": username_value,
         "name": f"{profile_data.get('firstName', '')} {profile_data.get('lastName', '')}".strip(),
@@ -70,10 +71,10 @@ def actor(username):
             "mediaType": "image/jpeg",
             "url": profile_data.get("avatarUrl", "")
         },
-        "inbox": f"https://example.com/users/{username_value}/inbox",
-        "outbox": f"https://example.com/users/{username_value}/outbox",
-        "followers": f"https://example.com/users/{username_value}/followers",
-        "following": f"https://example.com/users/{username_value}/following"
-    }
+        "inbox": f"{BASE_URL}/users/{username_value}/inbox",
+        "outbox": f"{BASE_URL}/users/{username_value}/outbox",
+        "followers": f"{BASE_URL}/users/{username_value}/followers",
+        "following": f"{BASE_URL}/users/{username_value}/following"
+}
     return jsonify(actor_object)
 
