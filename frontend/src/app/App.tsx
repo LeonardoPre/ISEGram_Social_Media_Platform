@@ -4,14 +4,12 @@ import { useSelector } from 'react-redux';
 import { useAppDispatch } from '../redux/store';
 import { Profile, Homepage, PageNotFound, Login, Register, Messaging } from '../pages';
 import styles from './App.module.scss';
-import { Profile, Homepage, PageNotFound, Login, Register, Messaging } from '../pages';
 import { User } from '../types/userService';
 import { RootState } from '../redux/store';
 import { verifyTokenFromStorage } from '../redux/slices/authenticationSlice';
 import { AuthenticatedUser } from '../types/authenticationService';
 import { loadUser } from '../redux/slices/userSlice';
 import { CreateProfile } from '../pages/CreateProfile/CreateProfile';
-import styles from './App.module.scss';
 
 // TODO:
 // Fix Homepage view.
