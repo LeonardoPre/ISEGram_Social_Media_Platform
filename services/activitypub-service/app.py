@@ -1,11 +1,13 @@
 from flask import Flask
 from activitypub import activitypub_bp
+from activitypub.webfinger import webfinger_bp
 import os
 
 app = Flask(__name__)
 
 # Register the blueprint with a URL prefix (optional)
 app.register_blueprint(activitypub_bp)
+app.register_blueprint(webfinger_bp)
 
 @app.route('/')
 def index():

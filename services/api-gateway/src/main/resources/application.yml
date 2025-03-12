@@ -68,4 +68,13 @@ spring:
               args:
                 name: ISEgram-Powered-By
                 value: PP Microservices | Gruppe 2
+        - id: activitypub-webfinger
+          uri: http://activitypub-service:5002
+          predicates:
+            - Path=/.well-known/webfinger
+          ilters:
+            - name: AddResponseHeader
+              args:
+                name: ISEgram-Powered-By
+                value: PP Microservices | Gruppe 2
 
