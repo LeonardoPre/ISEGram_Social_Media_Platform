@@ -11,10 +11,12 @@ RUN pip install --upgrade pip && pip install -r requirements.txt
 # Copy the rest of your application code
 COPY . .
 
-# Expose the port that your Flask app uses (default is 5000)
-EXPOSE 5002
+ENV FLASK_APP=app.py
+ENV FLASK_RUN_HOST=0.0.0.0
+ENV FLASK_RUN_PORT=5002
 
-# Set environment variables if needed. For example, if you want to use
+EXPOSE ${FLASK_RUN_PORT}
+
 # the user-service container, you might set USER_MGMT_SERVICE_URL there.
 ENV USER_MGMT_SERVICE_URL="http://user-service:8081"
 
