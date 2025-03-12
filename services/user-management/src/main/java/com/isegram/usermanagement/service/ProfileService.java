@@ -44,6 +44,7 @@ public class ProfileService {
                     profileResponse.setAccountId(profile.getAccount().getId());
                     profileResponse.setFirstName(profile.getFirstName());
                     profileResponse.setLastName(profile.getLastName());
+                    if (profile.getAccount() != null) {profileResponse.setUsername(profile.getAccount().getUsername());}
                     profileResponse.setBio(profile.getBio());
                     profileResponse.setAvatarUrl(profile.getAvatarUrl());
                     profileResponse.setWebsite(profile.getWebsite());
@@ -106,15 +107,16 @@ public class ProfileService {
             return profileResponse;
         });
     }
-    //get profile by account id (for activity pub)
-    public Optional<ProfileResponse> getProfileByAccountId(int accountId) {
-        Optional<Profile> profile = profileRepository.findByAccountId(accountId);
+    //get profile by username (for ActivityPub)
+    public Optional<ProfileResponse> getProfileByUsername(String username) {
+        Optional<Profile> profile = profileRepository.findByAccountUsername(username);
         return profile.map(prof -> {
             ProfileResponse profileResponse = new ProfileResponse();
             profileResponse.setId(prof.getProfileId());
             profileResponse.setAccountId(prof.getAccount().getId());
             profileResponse.setFirstName(prof.getFirstName());
             profileResponse.setLastName(prof.getLastName());
+            if (prof.getAccount() != null) {profileResponse.setUsername(prof.getAccount().getUsername());}
             profileResponse.setBio(prof.getBio());
             profileResponse.setAvatarUrl(prof.getAvatarUrl());
             profileResponse.setWebsite(prof.getWebsite());
