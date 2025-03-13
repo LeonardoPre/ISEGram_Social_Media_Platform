@@ -18,7 +18,7 @@ interface Message {
   message: string;
 }
 
-export const Chat: React.FC = () => {
+export const Messaging: React.FC = () => {
   const [chats, setChats] = useState<Chat[]>([]);
 
   const [messages, setMessages] = useState<Message[]>([]);
@@ -179,4 +179,4 @@ export const Chat: React.FC = () => {
   );
 };
 
-export default Chat;
+export default Messaging;
