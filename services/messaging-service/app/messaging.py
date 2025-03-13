@@ -30,6 +30,8 @@ users = {}
 
 
 #Restful
+
+
 @app.route('/messages', methods=['GET'])
 def get_messages():
     """
@@ -47,21 +49,16 @@ def get_messages():
     print("\n\n\n")
     return jsonify([message.as_dict for message in messages])
 
-@app.route('/messages/all', methods=['GET'])
-def get_all_messages():
-    """Get all messages of the database"""
-    #for debugging
-    messages = Message.query.all()
-    return jsonify([message.as_dict for message in messages])
-
 @app.route('/messages/user', methods=['GET'])
 def get_all_messages_user():
     """Get all messages of the database for a specific user"""
     #for debugging
     user = request.args.get('user')
+    print(user)
     messages = Message.query.filter(
         (Message.from_uid == user) | (Message.to_uid == user)
-    )
+    ).all()
+    print([message.as_dict for message in messages])
     return jsonify([message.as_dict for message in messages])
 
 @app.route('/messages/all', methods=['GET'])
