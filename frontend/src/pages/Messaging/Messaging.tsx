@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import ChatBar from '../../features/Messaging/ChatBar/ChatBar';
 
 interface Chat {
@@ -24,6 +24,8 @@ export const Messaging: React.FC = () => {
     { id: 1, text: 'Hello', sender: 'Leo', chatId: 1 },
     { id: 2, text: 'Hi', sender: 'Bob', chatId: 2 },
   ]);
+
+  useEffect(() => {}, []);
 
   const [selectedChatId, setSelectedChatId] = useState<number | null>(null);
   const [isChatWindowMinimized, setIsChatWindowMinimized] = useState<boolean>(false);
