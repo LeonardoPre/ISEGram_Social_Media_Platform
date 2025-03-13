@@ -1,16 +1,13 @@
 import React from 'react';
 import './ChatWindow.css';
+import { Message } from '../types';
 
-interface Message {
-  id: number;
-  text: string;
-  sender: string;
-}
+const currUser = 'user_1@gmail.com';
 
 interface ChatWindowProps {
   chatName: string;
   messages: Message[];
-  onSendMessage: (message: string) => void;
+  onSendMessage: (message: string, recipient: string, username: string) => void;
 }
 
 export const ChatWindow: React.FC<ChatWindowProps> = ({ chatName, messages, onSendMessage }) => {
@@ -18,7 +15,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ chatName, messages, onSe
 
   const handleSendMessage = () => {
     if (message.trim()) {
-      onSendMessage(message);
+      onSendMessage(message, chatName, currUser);
       setMessage('');
     }
   };
@@ -38,8 +35,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ chatName, messages, onSe
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`chat-message ${msg.sender === 'You' ? 'sent' : 'received'}`}>
-            <strong>{msg.sender}:</strong> {msg.text}
+            className={`chat-message ${msg.username === currUser ? 'sent' : 'received'}`}>
+            <strong>{msg.username}:</strong> {msg.message}
           </div>
         ))}
       </div>

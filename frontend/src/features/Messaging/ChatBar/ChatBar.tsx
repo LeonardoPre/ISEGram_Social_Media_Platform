@@ -3,24 +3,14 @@ import './ChatBar.css';
 import ChatWindow from '../ChatWindow/ChatWindow';
 import plusIcon from '../../../assets/icons8-plus.svg';
 
-interface Chat {
-  id: number;
-  name: string;
-  lastMessage: string;
-}
-
-interface Message {
-  id: number;
-  text: string;
-  sender: string;
-}
+import { Chat, Message } from '../types';
 
 interface ChatBarProps {
   chats: Chat[];
   messages: Message[];
-  selectedChatId: number | null;
-  onSelectChat: (chatId: number) => void;
-  onSendMessage: (message: string) => void;
+  selectedChat: Chat | null;
+  onSelectChat: (chat: Chat) => void;
+  onSendMessage: (message: string, recipient: string, username: string) => void;
   onCreateChat: (email: string) => void;
   isChatWindowMinimized: boolean;
   toggleChatWindow: () => void;
@@ -29,7 +19,7 @@ interface ChatBarProps {
 const ChatBar: React.FC<ChatBarProps> = ({
   chats,
   messages,
-  selectedChatId,
+  selectedChat,
   onSelectChat,
   onSendMessage,
   onCreateChat,
@@ -39,10 +29,9 @@ const ChatBar: React.FC<ChatBarProps> = ({
   const [searchTerm, setSearchTerm] = useState('');
   const [showForm, setShowForm] = useState(false);
   const [newChatEmail, setNewChatEmail] = useState('');
-  const selectedChat = chats.find((chat) => chat.id === selectedChatId);
 
   const filteredChats = chats.filter((chat) =>
-    chat.name.toLowerCase().includes(searchTerm.toLowerCase())
+    chat.partner.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const handleCreateChat = (e: React.FormEvent) => {
@@ -83,8 +72,8 @@ const ChatBar: React.FC<ChatBarProps> = ({
       )}
       <div className="chat-list">
         {filteredChats.map((chat) => (
-          <div key={chat.id} className="chat-item" onClick={() => onSelectChat(chat.id)}>
-            <div className="chat-name">{chat.name}</div>
+          <div key={chat.id} className="chat-item" onClick={() => onSelectChat(chat)}>
+            <div className="chat-name">{chat.partner}</div>
             <div className="chat-last-message">{chat.lastMessage}</div>
           </div>
         ))}
@@ -96,7 +85,7 @@ const ChatBar: React.FC<ChatBarProps> = ({
           </button>
           {!isChatWindowMinimized && (
             <ChatWindow
-              chatName={selectedChat.name}
+              chatName={selectedChat.partner}
               messages={messages}
               onSendMessage={onSendMessage}
             />
