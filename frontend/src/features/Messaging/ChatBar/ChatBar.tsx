@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './ChatBar.css';
 import ChatWindow from '../ChatWindow/ChatWindow';
 import plusIcon from '../../../assets/icons8-plus.svg';
@@ -30,9 +30,16 @@ const ChatBar: React.FC<ChatBarProps> = ({
   const [showForm, setShowForm] = useState(false);
   const [newChatEmail, setNewChatEmail] = useState('');
 
-  const filteredChats = chats.filter((chat) =>
-    chat.partner.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const [filteredChats, setFilteredChats] = useState<Chat[]>([]);
+
+  //TODO: Change this to the current user's email
+  const currUser = 'user_1@gmail.com';
+
+  useEffect(() => {
+    setFilteredChats(
+      chats.filter((chat) => chat.partner.toLowerCase().includes(searchTerm.toLowerCase()))
+    );
+  }, [chats, searchTerm, messages]);
 
   const handleCreateChat = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +59,7 @@ const ChatBar: React.FC<ChatBarProps> = ({
         />
         <input
           type="text"
-          placeholder="Search..."
+          placeholder="Search Chat..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="search-input"
@@ -74,7 +81,13 @@ const ChatBar: React.FC<ChatBarProps> = ({
         {filteredChats.map((chat) => (
           <div key={chat.id} className="chat-item" onClick={() => onSelectChat(chat)}>
             <div className="chat-name">{chat.partner}</div>
-            <div className="chat-last-message">{chat.lastMessage}</div>
+            <div className="chat-last-message">
+              {chat.lastMessage === ''
+                ? ' '
+                : chat.sender === currUser
+                  ? `You: ${chat.lastMessage}`
+                  : `${chat.sender}: ${chat.lastMessage}`}
+            </div>
           </div>
         ))}
       </div>

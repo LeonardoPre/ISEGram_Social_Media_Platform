@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import ChatBar from '../../features/Messaging/ChatBar/ChatBar';
+import { io } from 'socket.io-client';
 
 //TODO change this
 const currUser = 'user_1@gmail.com';
@@ -7,6 +8,7 @@ interface Chat {
   id: number;
   partner: string;
   lastMessage: string;
+  sender: string;
 }
 
 interface Message {
@@ -16,47 +18,47 @@ interface Message {
   message: string;
 }
 
-export const Messaging: React.FC = () => {
-  const [chats, setChats] = useState<Chat[]>([
-    { id: 1, partner: 'user_2@gmail.com', lastMessage: 'Hello' },
-  ]);
+export const Chat: React.FC = () => {
+  const [chats, setChats] = useState<Chat[]>([]);
 
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 1,
-      recipient: 'user_1@gmail.com',
-      username: 'user_2@gmail.com',
-      message: 'Hello',
-    },
-    {
-      id: 2,
-      recipient: 'user_2@gmail.com',
-      username: 'user_1@gmail.com',
-      message: 'Hello back',
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [selectedChat, setSelectedChat] = useState<Chat | null>(null);
+  const [isChatWindowMinimized, setIsChatWindowMinimized] = useState<boolean>(false);
 
   useEffect(() => {
     const url = `http://127.0.0.1:5005/messages/user?user=${currUser}`;
     fetch(url)
       .then((response) => response.json())
       .then((data) => {
-        setMessages(data);
+        console.log('Fetched messages:', data);
+        const newMessages = data.map((msg: any) => ({
+          id: msg.id,
+          username: msg.from_uid,
+          recipient: msg.to_uid,
+          message: msg.message_text,
+        }));
+
+        setMessages(newMessages);
+
+        console.log('messages:', newMessages);
 
         // Extract chats from messages
         const chatMap: { [key: string]: Chat } = {};
-        data.forEach((msg: Message) => {
+        newMessages.forEach((msg: Message) => {
           const partner = msg.username === currUser ? msg.recipient : msg.username;
           if (!chatMap[partner]) {
             chatMap[partner] = {
               id: Object.keys(chatMap).length + 1,
               partner: partner,
               lastMessage: msg.message,
+              sender: msg.username,
             };
           } else {
             chatMap[partner].lastMessage = msg.message;
+            chatMap[partner].sender = msg.username;
           }
         });
+        console.log('chatMap:', chatMap);
         setChats(Object.values(chatMap));
       })
       .catch((error) => {
@@ -64,12 +66,45 @@ export const Messaging: React.FC = () => {
       });
   }, []);
 
-  const [selectedChat, setSelectedChat] = useState<Chat | null>(null);
-  const [isChatWindowMinimized, setIsChatWindowMinimized] = useState<boolean>(false);
+  const socketRef = useRef<any>(null);
 
-  const handleSelectChat = (chat: Chat) => {
-    setSelectedChat(chat);
-  };
+  useEffect(() => {
+    const socket = io(`ws://127.0.0.1:5005?email=${currUser}`);
+
+    socketRef.current = socket;
+
+    socket.on('connect', () => {
+      console.log('Connected to server');
+    });
+
+    socket.on('private_message', (msg: any) => {
+      setMessages((prevMessages) => {
+        const newMessage: Message = {
+          id: prevMessages.length + 1,
+          username: msg.from,
+          recipient: currUser,
+          message: msg.message,
+        };
+        console.log('Received message:', newMessage);
+        console.log('messages', messages);
+        return [...prevMessages, newMessage];
+      });
+      setChats((prevChats) => {
+        const partner = msg.from;
+        const newChats = prevChats.map((chat) => {
+          if (chat.partner === partner) {
+            return { ...chat, lastMessage: msg.message, sender: msg.from };
+          }
+          return chat;
+        });
+        return newChats;
+      });
+    });
+
+    return () => {
+      socket.disconnect();
+    };
+  }, []);
 
   const handleNewMessage = (message: string, recipient: string, username: string) => {
     if (selectedChat !== null) {
@@ -82,14 +117,37 @@ export const Messaging: React.FC = () => {
           message: message,
         },
       ]);
+      setChats((prevChats) => {
+        const partner = recipient;
+        const newChats = prevChats.map((chat) => {
+          if (chat.partner === partner) {
+            return { ...chat, lastMessage: message, sender: username };
+          }
+          return chat;
+        });
+        return newChats;
+      });
+      socketRef.current.emit('private_message', {
+        username: username,
+        recipient: recipient,
+        message: message,
+      });
     }
   };
 
+  const handleSelectChat = (chat: Chat) => {
+    setSelectedChat(chat);
+  };
+
   const handleCreateChat = (email: string) => {
+    if (chats.find((chat) => chat.partner === email)) {
+      return;
+    }
     const newChat: Chat = {
       id: chats.length + 1,
       partner: email,
       lastMessage: '',
+      sender: '',
     };
     setChats([...chats, newChat]);
   };
@@ -100,7 +158,11 @@ export const Messaging: React.FC = () => {
 
   const filteredMessages =
     selectedChat !== null
-      ? messages.filter((msg) => msg.username === selectedChat.partner || msg.username === currUser)
+      ? messages.filter(
+          (msg) =>
+            (msg.username === selectedChat.partner && msg.recipient === currUser) ||
+            (msg.username === currUser && msg.recipient === selectedChat.partner)
+        )
       : [];
 
   return (
@@ -117,4 +179,4 @@ export const Messaging: React.FC = () => {
   );
 };
 
-export default Messaging;
+export default Chat;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import './ChatWindow.css';
 import { Message } from '../types';
 
@@ -12,6 +12,7 @@ interface ChatWindowProps {
 
 export const ChatWindow: React.FC<ChatWindowProps> = ({ chatName, messages, onSendMessage }) => {
   const [message, setMessage] = React.useState('');
+  const chatHistoryRef = useRef<HTMLDivElement>(null);
 
   const handleSendMessage = () => {
     if (message.trim()) {
@@ -26,12 +27,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ chatName, messages, onSe
     }
   };
 
+  useEffect(() => {
+    if (chatHistoryRef.current) {
+      chatHistoryRef.current.scrollTop = chatHistoryRef.current.scrollHeight;
+    }
+  }, [messages]);
+
   return (
-    <div className="chat-window">
+    <div className="chat-window half-screen">
       <div className="chat-header">
         <h2>{chatName}</h2>
       </div>
-      <div className="chat-history">
+      <div className="chat-history" ref={chatHistoryRef}>
         {messages.map((msg) => (
           <div
             key={msg.id}
