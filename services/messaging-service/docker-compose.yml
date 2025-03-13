@@ -15,19 +15,19 @@ services:
       - ./postgres/data:/docker-entrypoint-initdb.d
       - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
 
-  # messaging:
-  #   build:
-  #     context: .
-  #     dockerfile: Dockerfile
-  #   container_name: messaging-service
-  #   restart: always
-  #   environment:
-  #     FLASK_APP: ${FLASK_APP}
-  #     FLASK_RUN_HOST: ${FLASK_RUN_HOST}
-  #     FLASK_RUN_PORT: ${FLASK_RUN_PORT}
-  #     #DATABASE_URI: postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/${POSTGRES_DB}
-  #   ports:
-  #     - "5005:5005"
-  #   depends_on:
-  #     - postgresql
-  #   command: sh ./bootstrap.sh
+  messaging:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: messaging-service
+    restart: always
+    environment:
+      FLASK_APP: ${FLASK_APP}
+      FLASK_RUN_HOST: ${FLASK_RUN_HOST}
+      FLASK_RUN_PORT: ${FLASK_RUN_PORT}
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@messaging-service-db:5432/${POSTGRES_DB}
+    ports:
+      - "5005:5005"
+    depends_on:
+      - postgresql
+    command: sh ./bootstrap.sh
