@@ -1,12 +1,13 @@
 import os
 import requests
-from flask import Blueprint, jsonify, abort
+from flask import Blueprint, jsonify, abort, Response
 
 activitypub_bp = Blueprint('activitypub', __name__)
 
 # endpoints for account and profile services.
 USER_MANAGEMENT_PROFILE_URL = "http://user-service:8081/profiles"
-BASE_URL = "http://localhost:8080"
+# BASE_URL = "http://localhost:8080"
+BASE_URL = "https://7589-149-233-58-110.ngrok-free.app"
 
 def get_profile_by_username(username):
     """
@@ -57,7 +58,13 @@ def actor(username):
     if not profile_data:
         abort(404, description="Profile not found")
 
-    return jsonify(build_actor_object(profile_data))
+    actor_object = build_actor_object(profile_data)
+
+    return Response(
+        response=jsonify(actor_object).get_data(),
+        status=200,
+        mimetype="application/activity+json" 
+    )
 
 
 
