@@ -67,6 +67,14 @@ public class AccountController {
         return accountResponse.map(response -> ResponseEntity.ok().body(response))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
+    // Get a single account by username (for activity pub)
+    @GetMapping("/accounts/username/{username}")
+    public ResponseEntity<AccountResponse> getAccountByUsername(@PathVariable String username) {
+        Optional<AccountResponse> account = accountService.getAccountByUsername(username);
+        return account.map(ResponseEntity::ok)
+                      .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+    // ...
 
     // Create an account
 

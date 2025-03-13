@@ -21,4 +21,5 @@ public interface AccountRepository extends JpaRepository<Account, Integer> {
     Optional<Account> findByEmail(String email); // Find account by email
 
     boolean existsByEmail(String email); // Ensure uniqueness of an email
+    
 }

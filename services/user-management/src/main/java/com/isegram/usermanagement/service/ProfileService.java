@@ -44,6 +44,7 @@ public class ProfileService {
                     profileResponse.setAccountId(profile.getAccount().getId());
                     profileResponse.setFirstName(profile.getFirstName());
                     profileResponse.setLastName(profile.getLastName());
+                    if (profile.getAccount() != null) {profileResponse.setUsername(profile.getAccount().getUsername());}
                     profileResponse.setBio(profile.getBio());
                     profileResponse.setAvatarUrl(profile.getAvatarUrl());
                     profileResponse.setWebsite(profile.getWebsite());
@@ -103,6 +104,40 @@ public class ProfileService {
             profileResponse.setFollowing(followingIds);
             profileResponse.setFollowers(followersIds);
 
+            return profileResponse;
+        });
+    }
+    //get profile by username (for ActivityPub)
+    public Optional<ProfileResponse> getProfileByUsername(String username) {
+        Optional<Profile> profile = profileRepository.findByAccountUsername(username);
+        return profile.map(prof -> {
+            ProfileResponse profileResponse = new ProfileResponse();
+            profileResponse.setId(prof.getProfileId());
+            profileResponse.setAccountId(prof.getAccount().getId());
+            profileResponse.setFirstName(prof.getFirstName());
+            profileResponse.setLastName(prof.getLastName());
+            if (prof.getAccount() != null) {profileResponse.setUsername(prof.getAccount().getUsername());}
+            profileResponse.setBio(prof.getBio());
+            profileResponse.setAvatarUrl(prof.getAvatarUrl());
+            profileResponse.setWebsite(prof.getWebsite());
+            profileResponse.setLocation(prof.getLocation());
+            profileResponse.setFollowersCount(prof.getFollowersCount());
+            profileResponse.setFollowingCount(prof.getFollowingCount());
+            profileResponse.setPostsCount(prof.getPostsCount());
+            profileResponse.setPrivacyStatus(prof.getPrivacyStatus());
+            profileResponse.setCreatedAt(prof.getCreatedAt());
+            profileResponse.setUpdatedAt(prof.getUpdatedAt());
+            
+            List<Integer> followingIds = prof.getFollowing().stream()
+                    .map(Profile::getProfileId)
+                    .collect(Collectors.toList());
+            List<Integer> followersIds = prof.getFollowers().stream()
+                    .map(Profile::getProfileId)
+                    .collect(Collectors.toList());
+            
+            profileResponse.setFollowing(followingIds);
+            profileResponse.setFollowers(followersIds);
+            
             return profileResponse;
         });
     }
@@ -234,27 +269,4 @@ public class ProfileService {
         profileRepository.deleteById(id);
     }
 
-    public List<ProfileResponse> getFollowees(int id) {
-
-        Profile userProfile = profileRepository.findById(
-                id)
-                .orElseThrow(() -> new RuntimeException("Profile with id " + id + " not found."));
-
-        return userProfile.getFollowing().stream()
-                .map(followee -> {
-                    ProfileResponse profileResponse = new ProfileResponse();
-
-                    profileResponse.setId(followee.getProfileId());
-                    profileResponse.setFirstName(followee.getFirstName());
-                    profileResponse.setLastName(followee.getLastName());
-                    profileResponse.setBio(followee.getBio());
-                    profileResponse.setAvatarUrl(followee.getAvatarUrl());
-                    profileResponse.setWebsite(followee.getWebsite());
-                    profileResponse.setLocation(followee.getLocation());
-                    profileResponse.setPrivacyStatus(followee.getPrivacyStatus());
-                    profileResponse.setCreatedAt(followee.getCreatedAt());
-                    profileResponse.setUpdatedAt(followee.getUpdatedAt());
-                    return profileResponse;
-                }).collect(Collectors.toList());
-    }
 }

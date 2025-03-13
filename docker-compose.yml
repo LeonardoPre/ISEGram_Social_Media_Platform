@@ -112,6 +112,18 @@ services:
       - post-service
       - newsfeed-service
 
+  activitypub-service:
+    build:
+      context: ./services/activitypub-service
+      dockerfile: Dockerfile
+    container_name: activitypub-service
+    ports:
+      - "${ACTIVITYPUB_SERVICE_PORT}:${ACTIVITYPUB_SERVICE_PORT}"
+    environment:
+      - USER_SERVICE_URL=http://user-service:8081
+    depends_on:
+      - user-service
+
 volumes:
   post-service-db-data:
   user-service-db-data:
