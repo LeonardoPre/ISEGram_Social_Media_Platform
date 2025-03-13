@@ -178,4 +178,4 @@ def store_message_in_db(sender, recipient, message, read_status='Unread'):
     db.session.commit()
 
 if __name__ == '__main__':
-    socketio.run(app, debug=True, port=5001)
+    socketio.run(app, debug=True, port=5005)
