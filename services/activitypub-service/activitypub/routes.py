@@ -6,8 +6,7 @@ activitypub_bp = Blueprint('activitypub', __name__)
 
 # endpoints for account and profile services.
 USER_MANAGEMENT_PROFILE_URL = "http://user-service:8081/profiles"
-# BASE_URL = "http://localhost:8080"
-BASE_URL = "https://7589-149-233-58-110.ngrok-free.app"
+BASE_URL = "http://localhost:8080"
 
 def get_profile_by_username(username):
     """

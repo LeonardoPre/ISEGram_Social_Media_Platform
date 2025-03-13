@@ -72,7 +72,7 @@ spring:
           uri: http://activitypub-service:5002
           predicates:
             - Path=/.well-known/webfinger
-          ilters:
+          filters:
             - name: AddResponseHeader
               args:
                 name: ISEgram-Powered-By

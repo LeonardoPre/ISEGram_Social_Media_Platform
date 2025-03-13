@@ -21,6 +21,9 @@ POST_SERVICE_DB_PORT=5433
 # Auth Service
 AUTH_SERVICE_PORT=5001
 AUTH_SERVICE_DB_PORT=5434
+
+# Activitypub
+ACTIVITYPUB_SERVICE_PORT=5002
 ```
 
 ## Service-Specific `.env` Files
