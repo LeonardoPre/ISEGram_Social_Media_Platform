@@ -73,3 +73,20 @@
 .chat-input button:hover {
     background-color: var(--color-primary-dark);
 }
+
+.chat-window.half-screen {
+    max-height: 50vh; /* Maximum height of half the viewport height */
+    overflow: hidden; /* Ensure content does not overflow */
+    display: flex;
+    flex-direction: column;
+  }
+  
+.chat-history {
+flex-grow: 1;
+overflow-y: auto; /* Enable vertical scrolling */
+}
+  
+.chat-input {
+display: flex;
+align-items: center;
+}

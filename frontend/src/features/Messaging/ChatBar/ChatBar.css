@@ -34,11 +34,15 @@
     padding: 5px;
     border: 1px solid #ddd;
     border-radius: 4px;
-}
-
+  }
+  
+  .search-input:focus {
+    border-color: var(--color-contrast-700); 
+    outline: none; 
+  }
 .add-chat-icon {
-    width: 20px; /* Adjust the width as needed */
-    height: 20px; /* Adjust the height as needed */
+    width: 30px; /* Adjust the width as needed */
+    height: 30px; /* Adjust the height as needed */
 }
 
 .add-chat-icon:hover {
@@ -105,8 +109,8 @@
     border-top: 1px solid #ddd;
     background-color: #fff;
     transition: height 0.3s ease;
-    resize: vertical; /* Make the chat window vertically resizable */
     overflow: auto; /* Ensure content is scrollable when resized */
+    height: 50vh; /* Initial height */
 }
 
 .chat-window-container.minimized {
@@ -127,3 +131,9 @@
 .minimize-button:hover {
     background-color: var(--color-primary-dark);
 }
+
+.new-message-dot {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    margin-left: 0.5rem;
+  }
