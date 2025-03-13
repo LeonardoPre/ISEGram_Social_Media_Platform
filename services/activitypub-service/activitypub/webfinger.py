@@ -6,7 +6,8 @@ from activitypub.routes import get_profile_by_username , BASE_URL
 webfinger_bp = Blueprint('webfinger', __name__)
 
 # DOMAIN from environment variables (default to localhost), later change to the actual domain
-DOMAIN = os.getenv("DOMAIN", "localhost:8080") 
+# DOMAIN = os.getenv("DOMAIN", "localhost:8080")
+DOMAIN = os.getenv("DOMAIN", "7589-149-233-58-110.ngrok-free.app") 
 
 @webfinger_bp.route('/.well-known/webfinger', methods=['GET'])
 def webfinger():
