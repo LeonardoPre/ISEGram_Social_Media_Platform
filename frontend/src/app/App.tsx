@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from '../redux/store';
-import { Profile, Homepage, PageNotFound, Login, Register, Messaging } from '../pages';
+import { Profile, Homepage, PageNotFound, Login, Register } from '../pages';
 import styles from './App.module.scss';
 import { User } from '../types/userService';
 import { RootState } from '../redux/store';
@@ -33,12 +33,10 @@ export default function App() {
     <div className={styles.app}>
       <BrowserRouter>
         <Routes>
-          <Route path="/messaging" element={<Messaging />} />
           <Route path="/login" element={isTokenVerified ? <Navigate to="/" /> : <Login />} />
           <Route path="/register" element={isTokenVerified ? <Navigate to="/" /> : <Register />} />
           <Route path="/create-profile" element={<CreateProfile />} />
           <Route path="/*" element={<PageNotFound />} />
-          <Route path="/messaging" element={<Messaging />} />
 
           {/* Private Routes */}
           <Route
