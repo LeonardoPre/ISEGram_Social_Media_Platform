@@ -68,23 +68,6 @@ def get_all_messages():
     messages = Message.query.all()
     return jsonify([message.as_dict for message in messages])
 
-@app.route('/messages/user', methods=['GET'])
-def get_all_messages_user():
-    """Get all messages of the database for a specific user"""
-    #for debugging
-    user = request.args.get('user')
-    messages = Message.query.filter(
-        (Message.from_uid == user) | (Message.to_uid == user)
-    )
-    return jsonify([message.as_dict for message in messages])
-
-@app.route('/messages/all', methods=['GET'])
-def get_all_messages():
-    """Get all messages of the database"""
-    #for debugging
-    messages = Message.query.all()
-    return jsonify([message.as_dict for message in messages])
-
 @app.route('/userstatus/all', methods=['GET'])
 def get_all_user_status():
     """Get all user status of the database"""
