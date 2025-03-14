@@ -30,6 +30,8 @@ users = {}
 
 
 #Restful
+
+
 @app.route('/messages', methods=['GET'])
 def get_messages():
     """
@@ -45,6 +47,18 @@ def get_messages():
     ).all()
     print([type(message.as_dict) for message in messages])
     print("\n\n\n")
+    return jsonify([message.as_dict for message in messages])
+
+@app.route('/messages/user', methods=['GET'])
+def get_all_messages_user():
+    """Get all messages of the database for a specific user"""
+    #for debugging
+    user = request.args.get('user')
+    print(user)
+    messages = Message.query.filter(
+        (Message.from_uid == user) | (Message.to_uid == user)
+    ).all()
+    print([message.as_dict for message in messages])
     return jsonify([message.as_dict for message in messages])
 
 @app.route('/messages/all', methods=['GET'])
@@ -181,4 +195,4 @@ def store_message_in_db(sender, recipient, message, read_status='Unread'):
     db.session.commit()
 
 if __name__ == '__main__':
-    socketio.run(app, debug=True, port=5001)
+    socketio.run(app, debug=True, port=5005)
