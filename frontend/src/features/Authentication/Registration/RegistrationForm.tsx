@@ -11,7 +11,9 @@ import { useSelector } from 'react-redux';
 import styles from '../Form.module.scss';
 
 export function RegistrationForm() {
-  //const navigate = useNavigate();
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const { error } = useSelector((store: RootState) => store.authentication);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
