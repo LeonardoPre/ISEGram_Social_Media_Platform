@@ -1,22 +1,27 @@
 import React, { useEffect, useRef } from 'react';
 import './ChatWindow.css';
 import { Message } from '../../../types/Messaging';
-
-const currUser = 'user_1@gmail.com';
+import { User } from '../../../types/userService';
 
 interface ChatWindowProps {
   chatName: string;
   messages: Message[];
+  loggedUser: User;
   onSendMessage: (message: string, recipient: string, username: string) => void;
 }
 
-export const ChatWindow: React.FC<ChatWindowProps> = ({ chatName, messages, onSendMessage }) => {
+export const ChatWindow: React.FC<ChatWindowProps> = ({
+  chatName,
+  messages,
+  onSendMessage,
+  loggedUser,
+}) => {
   const [message, setMessage] = React.useState('');
   const chatHistoryRef = useRef<HTMLDivElement>(null);
 
   const handleSendMessage = () => {
     if (message.trim()) {
-      onSendMessage(message, chatName, currUser);
+      onSendMessage(message, chatName, loggedUser.account.email);
       setMessage('');
     }
   };
@@ -42,7 +47,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ chatName, messages, onSe
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`chat-message ${msg.username === currUser ? 'sent' : 'received'}`}>
+            className={`chat-message ${msg.username === loggedUser.account.email ? 'sent' : 'received'}`}>
             <strong>{msg.username}:</strong> {msg.message}
           </div>
         ))}

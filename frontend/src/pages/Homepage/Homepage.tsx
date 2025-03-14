@@ -4,6 +4,7 @@ import { ProfileCard } from '../../features/UserProfile';
 import { Feed } from '../../features/NewsFeed';
 import { SuggestionsList } from '../../features/UserSuggestions/SuggestionsList/SuggestionsList';
 import { LeftMenu, RightMenu, Divider } from '../../ui';
+import { ChatPanel } from '../../features/Messaging/ChatPanel/ChatPanel';
 import { User } from '../../types/userService';
 import styles from './Homepage.module.scss';
 
@@ -14,7 +15,7 @@ type Props = {
 export function Homepage({ loggedUser }: Props) {
   return (
     <div className={styles.homepage}>
-      <LeftMenu />
+      <ChatPanel loggedUser={loggedUser} />
       <Feed />
       <RightMenu>
         <NavLink className={styles.navLink} to="/profile">

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './ChatBar.css';
 import ChatWindow from '../ChatWindow/ChatWindow';
 import plusIcon from '../../../assets/icons8-plus.svg';
+import { User } from '../../../types/userService';
 
 import { Chat, Message } from '../../../types/Messaging';
 
@@ -14,6 +15,7 @@ interface ChatBarProps {
   onCreateChat: (email: string) => void;
   isChatWindowMinimized: boolean;
   toggleChatWindow: () => void;
+  loggedUser: User;
 }
 
 const ChatBar: React.FC<ChatBarProps> = ({
@@ -25,6 +27,7 @@ const ChatBar: React.FC<ChatBarProps> = ({
   onCreateChat,
   isChatWindowMinimized,
   toggleChatWindow,
+  loggedUser,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showForm, setShowForm] = useState(false);
@@ -100,6 +103,7 @@ const ChatBar: React.FC<ChatBarProps> = ({
             <ChatWindow
               chatName={selectedChat.partner}
               messages={messages}
+              loggedUser={loggedUser}
               onSendMessage={onSendMessage}
             />
           )}

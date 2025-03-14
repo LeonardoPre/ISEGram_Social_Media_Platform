@@ -2,19 +2,25 @@ import React, { useEffect, useState, useRef } from 'react';
 import ChatBar from '../ChatBar/ChatBar';
 import { io } from 'socket.io-client';
 import { Chat, Message } from '../../../types/Messaging';
+import { User } from '../../../types/userService';
 
-//TODO change this
-const currUser = 'user_1@gmail.com';
+const VITE_API_BASE_URL_Messaging: string = import.meta.env.VITE_API_BASE_URL_Messaging;
+const VITE_API_BASE_URL_SOCKET: string = import.meta.env.VITE_API_BASE_URL_SOCKET;
 
-export const ChatPanel: React.FC = () => {
+type Props = {
+  loggedUser: User;
+};
+
+export const ChatPanel: React.FC<Props> = ({ loggedUser }: Props) => {
   const [chats, setChats] = useState<Chat[]>([]);
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [selectedChat, setSelectedChat] = useState<Chat | null>(null);
   const [isChatWindowMinimized, setIsChatWindowMinimized] = useState<boolean>(false);
 
+  const loggedUserEmail = loggedUser.account.email;
   useEffect(() => {
-    const url = `http://127.0.0.1:5005/messages/user?user=${currUser}`;
+    const url = `${VITE_API_BASE_URL_Messaging}/user?user=${loggedUserEmail}`;
     fetch(url)
       .then((response) => response.json())
       .then((data) => {
@@ -33,7 +39,7 @@ export const ChatPanel: React.FC = () => {
         // Extract chats from messages
         const chatMap: { [key: string]: Chat } = {};
         newMessages.forEach((msg: Message) => {
-          const partner = msg.username === currUser ? msg.recipient : msg.username;
+          const partner = msg.username === loggedUserEmail ? msg.recipient : msg.username;
           if (!chatMap[partner]) {
             chatMap[partner] = {
               id: Object.keys(chatMap).length + 1,
@@ -57,7 +63,7 @@ export const ChatPanel: React.FC = () => {
   const socketRef = useRef<any>(null);
 
   useEffect(() => {
-    const socket = io(`ws://127.0.0.1:5005?email=${currUser}`);
+    const socket = io(`${VITE_API_BASE_URL_SOCKET}?email=${loggedUserEmail}`);
 
     socketRef.current = socket;
 
@@ -70,7 +76,7 @@ export const ChatPanel: React.FC = () => {
         const newMessage: Message = {
           id: prevMessages.length + 1,
           username: msg.from,
-          recipient: currUser,
+          recipient: loggedUserEmail,
           message: msg.message,
         };
         console.log('Received message:', newMessage);
@@ -148,8 +154,8 @@ export const ChatPanel: React.FC = () => {
     selectedChat !== null
       ? messages.filter(
           (msg) =>
-            (msg.username === selectedChat.partner && msg.recipient === currUser) ||
-            (msg.username === currUser && msg.recipient === selectedChat.partner)
+            (msg.username === selectedChat.partner && msg.recipient === loggedUserEmail) ||
+            (msg.username === loggedUserEmail && msg.recipient === selectedChat.partner)
         )
       : [];
 
@@ -163,6 +169,7 @@ export const ChatPanel: React.FC = () => {
       onCreateChat={handleCreateChat}
       isChatWindowMinimized={isChatWindowMinimized}
       toggleChatWindow={toggleChatWindow}
+      loggedUser={loggedUser}
     />
   );
 };
