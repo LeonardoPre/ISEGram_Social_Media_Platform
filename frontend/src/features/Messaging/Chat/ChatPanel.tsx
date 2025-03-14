@@ -1,24 +1,12 @@
 import React, { useEffect, useState, useRef } from 'react';
-import ChatBar from '../../features/Messaging/ChatBar/ChatBar';
+import ChatBar from '../ChatBar/ChatBar';
 import { io } from 'socket.io-client';
+import { Chat, Message } from '../../../types/Messaging';
 
 //TODO change this
 const currUser = 'user_1@gmail.com';
-interface Chat {
-  id: number;
-  partner: string;
-  lastMessage: string;
-  sender: string;
-}
 
-interface Message {
-  id: number;
-  username: string;
-  recipient: string;
-  message: string;
-}
-
-export const Messaging: React.FC = () => {
+export const ChatPanel: React.FC = () => {
   const [chats, setChats] = useState<Chat[]>([]);
 
   const [messages, setMessages] = useState<Message[]>([]);
@@ -179,4 +167,4 @@ export const Messaging: React.FC = () => {
   );
 };
 
-export default Messaging;
+export default ChatPanel;
