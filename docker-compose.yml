@@ -134,7 +134,7 @@ services:
       - ./envs/messaging-service.env
     volumes:
       - messaging-service-db-data:/var/lib/postgresql/data
-      - ./services/messaging-service/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./services/messaging-service/postgres/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
 
   messaging-service:
     build:
@@ -147,6 +147,7 @@ services:
       - ./envs/messaging-service.env
     depends_on:
       - messaging-service-db
+    command: ["./bootstrap.sh"]
 
 volumes:
   post-service-db-data:

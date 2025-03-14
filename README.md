@@ -24,6 +24,10 @@ AUTH_SERVICE_DB_PORT=5434
 
 # Activitypub
 ACTIVITYPUB_SERVICE_PORT=5002
+
+#Messaging Service
+MESSAGING_SERVICE_PORT=5005
+MESSAGING_SERVICE_DB_PORT=5435
 ```
 
 ## Service-Specific `.env` Files
@@ -72,6 +76,22 @@ POSTGRES_PASSWORD=<POSTGRES_PASSWORD>
 POSTGRES_ROOT_PASSWORD=<POSTGRES_ROOT_PASSWORD>
 ```
 
+### `envs/messaging-service.env`
+
+```ini
+# Messaging Service
+POSTGRES_DB=messaging
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=password
+POSTGRES_ROOT_PASSWORD=password
+POSTGRES_PORT=5432
+
+FLASK_APP=messaging.py
+FLASK_RUN_HOST=0.0.0.0
+FLASK_RUN_PORT=5005
+DATABASE_URL=postgresql://postgres:password@messaging-service-db:5432/messaging
+```
+
 ## Frontend `.env` Files
 
 The frontend folder contains multiple environment files depending on the deployment mode.
@@ -114,6 +134,7 @@ VITE_API_BASE_URL_AUTH=http://localhost:5001/user
    git clone <repository-url>
    cd <project-folder>
    ```
+
 2. **Create the `.env` files** as described above if they are not present.
 
 3. **Ensure Docker is installed** and running on your machine.
@@ -122,17 +143,20 @@ VITE_API_BASE_URL_AUTH=http://localhost:5001/user
 
 - To start the services without Locust, run the following command:
 
-   ```sh
-   docker compose -f docker-compose.yml up
-   ```
-   This will start only the services without the locust container.
+  ```sh
+  docker compose -f docker-compose.yml up
+  ```
+
+  This will start only the services without the locust container.
 
 - To start all services, including Locust, run the following command:
 
-   ```sh 
-   docker compose up
-   ```
-   This will start all services, including the locust container for load testing.
+  ```sh
+  docker compose up
+  ```
+
+  This will start all services, including the locust container for load testing.
+
 5. **Access the frontend** at `http://localhost:3000`.
 
 ## Troubleshooting
@@ -142,6 +166,7 @@ VITE_API_BASE_URL_AUTH=http://localhost:5001/user
   ```sh
   docker ps
   ```
+
 - If ports are already in use, change them in the root `.env` file and update corresponding service configurations.
 
 With these steps, you should have your project up and running. Happy coding!
