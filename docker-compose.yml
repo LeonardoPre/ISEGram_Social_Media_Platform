@@ -124,7 +124,32 @@ services:
     depends_on:
       - user-service
 
+  messaging-service-db:
+    image: postgres
+    restart: always
+    container_name: messaging-service-db
+    ports:
+      - ${MESSAGING_SERVICE_DB_PORT}:5432
+    env_file:
+      - ./envs/messaging-service.env
+    volumes:
+      - messaging-service-db-data:/var/lib/postgresql/data
+      - ./services/messaging-service/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  messaging-service:
+    build:
+      context: ./services/messaging-service
+      dockerfile: Dockerfile
+    container_name: messaging-service
+    ports:
+      - "${MESSAGING_SERVICE_PORT}:${MESSAGING_SERVICE_PORT}"
+    env_file:
+      - ./envs/messaging-service.env
+    depends_on:
+      - messaging-service-db
+
 volumes:
   post-service-db-data:
   user-service-db-data:
   authentication-service-db-data:
+  messaging-service-db-data:

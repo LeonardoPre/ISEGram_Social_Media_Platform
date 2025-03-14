@@ -1,3 +1,3 @@
-#export DATABASE_URL="postgresql://postgres:secret!@localhost:5432/postgres"
-export FLASK_APP="messaging.py"
-flask run --port 5005
+#!/bin/sh
+
+exec flask run --host=0.0.0.0 --port=5005
