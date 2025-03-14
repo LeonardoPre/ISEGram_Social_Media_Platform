@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import './ChatWindow.css';
-import { Message } from '../types';
+import { Message } from '../../../types/Messaging';
 
 const currUser = 'user_1@gmail.com';
 

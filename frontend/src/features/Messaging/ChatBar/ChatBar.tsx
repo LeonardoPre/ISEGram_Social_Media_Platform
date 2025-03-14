@@ -3,7 +3,7 @@ import './ChatBar.css';
 import ChatWindow from '../ChatWindow/ChatWindow';
 import plusIcon from '../../../assets/icons8-plus.svg';
 
-import { Chat, Message } from '../types';
+import { Chat, Message } from '../../../types/Messaging';
 
 interface ChatBarProps {
   chats: Chat[];
